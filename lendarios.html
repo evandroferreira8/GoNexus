@@ -75,10 +75,10 @@
 <main class="wrap">
 <nav class="topline" aria-label="Navegação"><a class="brand" href="index.html">GO <span>NEXUS</span></a><a class="back" href="index.html">← Voltar ao início</a></nav>
 <div class="kicker">CATÁLOGO · POKÉMON GO</div>
-<h1>Lendários e especiais <span>que faltam.</span></h1>
-<p class="intro">Uma seleção de Pokémon lendários e especiais que ainda não haviam estreado no Pokémon GO no recorte de 27 de novembro de 2026. Pesquise por nome ou número e navegue por geração.</p>
-<section class="summary" aria-label="Resumo do catálogo"><strong>23</strong><span>Pokémon ainda não lançados<br>no recorte de 27 NOV 2026</span></section>
-<div class="filters"><input id="search" type="search" placeholder="Buscar por nome ou número…" aria-label="Buscar Pokémon"><select id="generation" aria-label="Filtrar geração"><option value="all">Todas as gerações</option><option value="7">Geração VII · Alola</option><option value="8">Geração VIII · Galar</option><option value="9">Geração IX · Paldea</option></select></div>
+<h1>Lendários, míticos e especiais <span>que faltam.</span></h1>
+<p class="intro">Uma seleção de Pokémon lendários, míticos e especiais que ainda não estrearam no Pokémon GO. Pesquise por nome ou número, filtre por categoria e navegue por geração.</p>
+<section class="summary" aria-label="Resumo do catálogo"><strong>28</strong><span>registros no catálogo<br>23 lendários e especiais · 5 míticos</span></section>
+<div class="filters"><input id="search" type="search" placeholder="Buscar por nome ou número…" aria-label="Buscar Pokémon"><select id="category" aria-label="Filtrar categoria"><option value="all">Todas as categorias</option><option value="legendary">Lendários e especiais</option><option value="mythical">Míticos</option></select><select id="generation" aria-label="Filtrar geração"><option value="all">Todas as gerações</option><option value="4">Geração IV · Sinnoh</option><option value="7">Geração VII · Alola</option><option value="8">Geração VIII · Galar</option><option value="9">Geração IX · Paldea</option></select></div>
 <div class="results-line"><span id="count">23 REGISTROS</span><span>STATUS: AINDA NÃO DISPONÍVEIS</span></div>
 <section class="legend-grid" id="grid" aria-live="polite"><button type="button" class="legend-card" data-id="772" data-name="type: null" data-gen="7">
   <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/772.png" alt="Type: Null" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/772.png'"></div>
@@ -194,17 +194,37 @@
   <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1024.png" alt="Terapagos" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1024.png'"></div>
   <div class="legend-meta"><span>#1024</span><span>GERAÇÃO 9</span></div>
   <h3>Terapagos</h3><div class="legend-bottom"><span class="region">Paldea</span><span class="status"><i></i>Ainda não lançado</span></div>
+<button type="button" class="legend-card" data-id="489" data-name="phione" data-gen="4" data-category="mythical">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/489.png" alt="Phione" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/489.png'"></div>
+  <div class="legend-meta"><span>#0489</span><span>POKÉMON MÍTICO</span></div>
+  <h3>Phione</h3><div class="legend-bottom"><span class="region">Sinnoh · Água</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button><button type="button" class="legend-card" data-id="490" data-name="manaphy" data-gen="4" data-category="mythical">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/490.png" alt="Manaphy" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/490.png'"></div>
+  <div class="legend-meta"><span>#0490</span><span>POKÉMON MÍTICO</span></div>
+  <h3>Manaphy</h3><div class="legend-bottom"><span class="region">Sinnoh · Água</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button><button type="button" class="legend-card" data-id="493" data-name="arceus" data-gen="4" data-category="mythical">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/493.png" alt="Arceus" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/493.png'"></div>
+  <div class="legend-meta"><span>#0493</span><span>POKÉMON MÍTICO</span></div>
+  <h3>Arceus</h3><div class="legend-bottom"><span class="region">Sinnoh · Normal</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button><button type="button" class="legend-card" data-id="801" data-name="magearna" data-gen="7" data-category="mythical">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/801.png" alt="Magearna" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/801.png'"></div>
+  <div class="legend-meta"><span>#0801</span><span>POKÉMON MÍTICO</span></div>
+  <h3>Magearna</h3><div class="legend-bottom"><span class="region">Alola · Aço · Fada</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button><button type="button" class="legend-card" data-id="1025" data-name="pecharunt" data-gen="9" data-category="mythical">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1025.png" alt="Pecharunt" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1025.png'"></div>
+  <div class="legend-meta"><span>#1025</span><span>POKÉMON MÍTICO</span></div>
+  <h3>Pecharunt</h3><div class="legend-bottom"><span class="region">Paldea · Veneno · Fantasma</span><span class="status"><i></i>Ainda não lançado</span></div>
 </button></section>
 <dialog id="legendDetail" class="legend-detail"><div class="legend-detail-head"><span class="kicker">FICHA DO POKÉMON</span><div class="legend-detail-nav"><button type="button" id="legendPrev" aria-label="Registro anterior">‹</button><span id="legendPosition"></span><button type="button" id="legendNext" aria-label="Próximo registro">›</button><button class="legend-close" id="legendClose" type="button" aria-label="Fechar">×</button></div></div><div id="legendDetailBody" class="legend-detail-body"><p>Carregando ficha…</p></div></dialog>
-<p class="note"><strong>Sobre este levantamento:</strong> a lista reproduz os 23 nomes e formas apresentados no infográfico de @PokePrince79, com status em 27/11/2026. Ela é um recorte de pendências, não uma Pokédex completa de todos os lendários já disponíveis. Algumas entradas são formas ou Pokémon Paradoxo agrupados pelo próprio levantamento.</p>
-<p class="footer">Imagens: Pokémon artwork via PokéAPI. Referência de disponibilidade: infográfico @PokePrince79, status em 27 nov. 2026. Pokémon e personagens pertencem à Nintendo, The Pokémon Company e Game Freak. GO Nexus é um projeto independente, sem afiliação ou endosso dessas empresas.</p>
+<p class="note"><strong>Sobre este levantamento:</strong> o catálogo reúne o recorte de 23 lendários e especiais do infográfico de @PokePrince79 e acrescenta os cinco míticos da imagem enviada: Phione, Manaphy, Arceus, Magearna e Pecharunt. As categorias são separadas para não confundir Pokémon míticos com lendários ou outras formas especiais. A disponibilidade foi conferida em 29/11/2026; trata-se de uma lista de pendências, não de uma Pokédex completa.</p>
+<p class="footer">Imagens: Pokémon artwork via PokéAPI. Referências de disponibilidade: infográfico @PokePrince79 e conferência em 29 nov. 2026. Lista de míticos pendentes: Phione, Manaphy, Arceus, Magearna e Pecharunt. Pokémon e personagens pertencem à Nintendo, The Pokémon Company e Game Freak. GO Nexus é um projeto independente, sem afiliação ou endosso dessas empresas.</p>
 </main>
 <go-nexus-footer></go-nexus-footer>
 <script>
-const search=document.getElementById('search'),generation=document.getElementById('generation'),grid=document.getElementById('grid'),count=document.getElementById('count');
+const search=document.getElementById('search'),generation=document.getElementById('generation'),category=document.getElementById('category'),grid=document.getElementById('grid'),count=document.getElementById('count');
 const normalize=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
-function render(){const q=normalize(search.value.trim()),g=generation.value;let shown=0;grid.querySelectorAll('.legend-card').forEach(card=>{const match=(!q||normalize(card.dataset.name).includes(q)||card.dataset.id.includes(q))&&(g==='all'||card.dataset.gen===g);card.hidden=!match;if(match)shown++});count.textContent=shown+' DE 23 REGISTROS';let empty=grid.querySelector('.empty');if(!shown&&!empty){empty=document.createElement('div');empty.className='empty';empty.textContent='Nenhum Pokémon encontrado. Tente outro nome ou geração.';grid.append(empty)}if(shown&&empty)empty.remove()}
-search.addEventListener('input',render);generation.addEventListener('change',render);
+function render(){const q=normalize(search.value.trim()),g=generation.value,cat=category.value;let shown=0;grid.querySelectorAll('.legend-card').forEach(card=>{const cardCategory=card.dataset.category||'legendary';const match=(!q||normalize(card.dataset.name).includes(q)||card.dataset.id.includes(q))&&(g==='all'||card.dataset.gen===g)&&(cat==='all'||cardCategory===cat);card.hidden=!match;if(match)shown++});count.textContent=shown+' DE 28 REGISTROS';let empty=grid.querySelector('.empty');if(!shown&&!empty){empty=document.createElement('div');empty.className='empty';empty.textContent='Nenhum Pokémon encontrado. Tente outro nome, categoria ou geração.';grid.append(empty)}if(shown&&empty)empty.remove();updateLegendNav()}
+search.addEventListener('input',render);generation.addEventListener('change',render);category.addEventListener('change',render);
 </script>
 <script>
 const LEG_API='https://pokeapi.co/api/v2/',LEG_ART='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/';

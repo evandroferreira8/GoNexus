@@ -212,7 +212,7 @@ function modelForms(id,inv){
  return out;
 }
 function generationLabel(id){const labels={1:'I · Kanto',2:'II · Johto',3:'III · Hoenn',4:'IV · Sinnoh',5:'V · Unova',6:'VI · Kalos',7:'VII · Alola',8:'VIII · Galar',9:'IX · Paldea'};return labels[Number(gen(id))]||'—'}
-async function openDetail(id){
+let portugueseDexCatalogPromise=null;\nfunction loadPortugueseDexCatalog(){\n if(!portugueseDexCatalogPromise) portugueseDexCatalogPromise=fetch('data/pokedex-descriptions-pt.json').then(r=>{if(!r.ok)throw Error('Catálogo ainda não publicado');return r.json()});\n return portugueseDexCatalogPromise;\n}\nasync function openDetail(id){
  activeDexId=id;
  updateDexNav();
  const token=++detailToken;
@@ -224,29 +224,42 @@ async function openDetail(id){
   const entries=(s.flavor_text_entries||[]).filter(x=>cleanFlavor(x));
   const ptBr=entries.filter(x=>x.language.name==='pt-br');
   const pt=entries.filter(x=>x.language.name==='pt');
-  const bestPortuguese=ptBr.at(-1)||pt.at(-1);
-  let flavor=cleanFlavor(bestPortuguese),flavorSource=bestPortuguese?(bestPortuguese.language.name==='pt-br'?'Texto original em português brasileiro · PokéAPI':'Texto original em português · PokéAPI'):'';
-  if(!flavor){
+  const native=ptBr.at(-1)||pt.at(-1);
+  let flavor='',flavorSource='';
+  try{
+    const catalog=await loadPortugueseDexCatalog();
+    const item=catalog?.[String(id)];
+    if(item?.text){
+      flavor=item.text;
+      flavorSource=item.status==='translated'?'Tradução para português · origem: '+String(item.sourceLanguage||'').toUpperCase():'Texto original em português · PokéAPI';
+    }else if(item?.status==='missing_description'){
+      flavor='Ainda não há uma descrição disponível nas fontes consultadas.';
+      flavorSource='Descrição ausente na PokéAPI';
+    }
+  }catch(e){}
+  if(!flavor&&native){
+    flavor=cleanFlavor(native);
+    flavorSource='Texto original em português · PokéAPI';
+  }
+  if(!flavor&&entries.length){
     const languagePriority=['en','es','fr','de','it'];
     const candidates=entries.filter(x=>languagePriority.includes(x.language.name)).sort((a,b)=>languagePriority.indexOf(a.language.name)-languagePriority.indexOf(b.language.name));
     for(const candidate of candidates){
-      const original=cleanFlavor(candidate);
-      if(!original)continue;
       try{
-        const u='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pt&dt=t&q='+encodeURIComponent(original);
+        const u='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pt&dt=t&q='+encodeURIComponent(cleanFlavor(candidate));
         const tr=await fetch(u).then(r=>r.ok?r.json():Promise.reject());
         const translated=Array.isArray(tr?.[0])?tr[0].map(x=>x?.[0]||'').join('').trim():'';
-        if(translated&&translated.toLocaleLowerCase('pt-BR')!==original.toLocaleLowerCase('pt-BR')){
+        if(translated&&translated.toLocaleLowerCase('pt-BR')!==cleanFlavor(candidate).toLocaleLowerCase('pt-BR')){
           flavor=translated;
-          flavorSource='Tradução automática para português · texto original: '+candidate.language.name.toUpperCase();
+          flavorSource='Tradução automática para português · origem: '+candidate.language.name.toUpperCase();
           break;
         }
       }catch(e){}
     }
   }
   if(!flavor){
-    flavor=entries.length?'Há uma descrição nos dados de origem, mas não foi possível obter uma versão em português.':'Ainda não há uma descrição disponível nas fontes consultadas.';
-    flavorSource=entries.length?'Tradução indisponível · texto original ocultado para evitar exibição em outro idioma':'Descrição ausente na PokéAPI';
+    flavor=entries.length?'A descrição desta espécie ainda está aguardando tradução para português.':'Ainda não há uma descrição disponível nas fontes consultadas.';
+    flavorSource=entries.length?'Tradução pendente':'Descrição ausente na PokéAPI';
   }
   const chain=s.evolution_chain?.url?await fetch(s.evolution_chain.url).then(r=>r.ok?r.json():null):null;
   if(token!==detailToken)return;

@@ -1,7 +1,12 @@
 {
   "source": "https://pokemongo.com/pt-BR/news",
-  "updated_at": "2026-11-26T04:11:30+00:00",
+  "updated_at": "2026-11-30T23:26:58+00:00",
   "items": [
+    {
+      "title": "Os Pokémon Clones contra-atacam durante o Dia de Reides Especial: Clones!",
+      "url": "https://pokemongo.com/pt-BR/news/clone-special-raid-day-2026",
+      "image": "https://lh3.googleusercontent.com/aG9yK7gdGOfhtN-f24ejvJ5EnURdM8-aIBflBnO1Zt7iOm4sbKtMj06Duu9YO5UEh87wZMZFGhtaHkbU8CB9HS7I30hu8hXGG8DCXkTvTrEb"
+    },
     {
       "title": "O Pokémon Agente Secreto está em uma missão importante. Preparem-se para o Dia de Batalhas Max com Inteleon Gigamax.",
       "url": "https://pokemongo.com/pt-BR/news/gigantamax-inteleon-max-battle-day-2026",
@@ -21,11 +26,6 @@
       "title": "Explore livremente com a Pesquisa Temporária de Escolha Seu Caminho durante o evento Destinos dos Sonhos.",
       "url": "https://pokemongo.com/pt-BR/news/choose-your-path-daydream-destinations-2026",
       "image": "https://lh3.googleusercontent.com/FxWwk2TaiBOgUxK6N306DVGMjaVykMUeRbWLiJUZbVLj8AtM-peHHwQXJXkxXX3biiFhJEooI2-sggHgyPsH2pGYKpYGSHkaNROajEIgtkpR"
-    },
-    {
-      "title": "Um fabul-ovo conjunto de recompensas espera por vocês no Passe GO: dezembro.",
-      "url": "https://pokemongo.com/pt-BR/news/go-pass-december-2026",
-      "image": "https://lh3.googleusercontent.com/mfgxi9NslcfD0zP17URCKOyJwMcOvr4gYcE4wrUcY9x39lAEulq2tk3PmP5y4Y0Eyw3rStlot29OuCgzXE7cp2uLTjWAw3ubXkeV-uianA0"
     }
   ]
 }

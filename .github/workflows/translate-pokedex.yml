@@ -1,0 +1,32 @@
+name: Traduzir descrições da Pokédex
+on:
+  push:
+    paths:
+      - 'scripts/translate-pokedex.mjs'
+      - '.github/workflows/translate-pokedex.yml'
+      - 'pokedex.html'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pokedex-translation
+  cancel-in-progress: false
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Percorrer as 1.025 espécies e traduzir descrições
+        run: node scripts/translate-pokedex.mjs
+      - name: Salvar catálogo em português e relatório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/pokedex-descriptions-pt.json data/pokedex-translation-report.json
+          git diff --cached --quiet || git commit -m "Adiciona descrições da Pokédex em português"
+          git push

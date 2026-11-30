@@ -220,21 +220,34 @@ async function openDetail(id){
  try{
   const [p,s,inv]=await Promise.all([fetch(API+'/pokemon/'+id).then(r=>{if(!r.ok)throw Error('pokemon');return r.json()}),fetch(API+'/pokemon-species/'+id).then(r=>{if(!r.ok)throw Error('species');return r.json()}),getModelInventory()]);
   if(token!==detailToken)return;
-  const cleanFlavor=x=>x?.flavor_text?.replace(/[\f\n\r]/g,' ').replace(/\s+/g,' ').trim()||'';
-  const ptText=s.flavor_text_entries.find(x=>x.language.name==='pt-br')||s.flavor_text_entries.find(x=>x.language.name==='pt');
-  const enText=s.flavor_text_entries.find(x=>x.language.name==='en');
-  let flavor=cleanFlavor(ptText),flavorSource=ptText?'Descrição oficial em português':'';
-  if(!flavor&&enText){
-    const original=cleanFlavor(enText);
-    try{
-      const u='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=pt&dt=t&q='+encodeURIComponent(original);
-      const tr=await fetch(u).then(r=>r.ok?r.json():Promise.reject());
-      const translated=Array.isArray(tr?.[0])?tr[0].map(x=>x?.[0]||'').join('').trim():'';
-      if(translated){flavor=translated;flavorSource='Tradução automática de uma descrição dos jogos Pokémon';}
-    }catch(e){}
-    if(!flavor){flavor=original;flavorSource='Descrição original em inglês (tradução indisponível)';}
+  const cleanFlavor=x=>x?.flavor_text?.replace(/[\\f\\n\\r]/g,' ').replace(/\\s+/g,' ').trim()||'';
+  const entries=(s.flavor_text_entries||[]).filter(x=>cleanFlavor(x));
+  const ptBr=entries.filter(x=>x.language.name==='pt-br');
+  const pt=entries.filter(x=>x.language.name==='pt');
+  const bestPortuguese=ptBr.at(-1)||pt.at(-1);
+  let flavor=cleanFlavor(bestPortuguese),flavorSource=bestPortuguese?(bestPortuguese.language.name==='pt-br'?'Texto original em português brasileiro · PokéAPI':'Texto original em português · PokéAPI'):'';
+  if(!flavor){
+    const languagePriority=['en','es','fr','de','it'];
+    const candidates=entries.filter(x=>languagePriority.includes(x.language.name)).sort((a,b)=>languagePriority.indexOf(a.language.name)-languagePriority.indexOf(b.language.name));
+    for(const candidate of candidates){
+      const original=cleanFlavor(candidate);
+      if(!original)continue;
+      try{
+        const u='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pt&dt=t&q='+encodeURIComponent(original);
+        const tr=await fetch(u).then(r=>r.ok?r.json():Promise.reject());
+        const translated=Array.isArray(tr?.[0])?tr[0].map(x=>x?.[0]||'').join('').trim():'';
+        if(translated&&translated.toLocaleLowerCase('pt-BR')!==original.toLocaleLowerCase('pt-BR')){
+          flavor=translated;
+          flavorSource='Tradução automática para português · texto original: '+candidate.language.name.toUpperCase();
+          break;
+        }
+      }catch(e){}
+    }
   }
-  if(!flavor){flavor='Ainda não há uma descrição disponível nas fontes consultadas.';flavorSource='';}
+  if(!flavor){
+    flavor=entries.length?'Há uma descrição nos dados de origem, mas não foi possível obter uma versão em português.':'Ainda não há uma descrição disponível nas fontes consultadas.';
+    flavorSource=entries.length?'Tradução indisponível · texto original ocultado para evitar exibição em outro idioma':'Descrição ausente na PokéAPI';
+  }
   const chain=s.evolution_chain?.url?await fetch(s.evolution_chain.url).then(r=>r.ok?r.json():null):null;
   if(token!==detailToken)return;
   const evo=chain?flatten(chain.chain):[];

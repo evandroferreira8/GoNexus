@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#edf2f9">
-<meta name="description" content="Consulte os Pokémon lendários e especiais que ainda não estrearam no Pokémon GO, organizados por geração.">
-<title>Lendários e especiais que faltam | GO Nexus</title>
+<meta name="description" content="Consulte os Pokémon e formas que ainda não estrearam no Pokémon GO, organizados por categoria e geração.">
+<title>Pokémon que faltam | GO Nexus</title>
 <link rel="stylesheet" href="theme.css?v=studio-depth-20261013a">
 <style>
 .page-legendaries{--ink:#102544;--muted:#60738d;--line:#d5e0ed;--blue:#245fc2;color:var(--ink);background:#edf2f9}
@@ -74,11 +74,11 @@
 <go-nexus-header></go-nexus-header>
 <main class="wrap">
 <nav class="topline" aria-label="Navegação"><a class="brand" href="index.html">GO <span>NEXUS</span></a><a class="back" href="index.html">← Voltar ao início</a></nav>
-<div class="kicker">CATÁLOGO · POKÉMON GO</div>
-<h1>Lendários, míticos e especiais <span>que faltam.</span></h1>
-<p class="intro">Uma seleção de Pokémon lendários, míticos e especiais que ainda não estrearam no Pokémon GO. Pesquise por nome ou número, filtre por categoria e navegue por geração.</p>
-<section class="summary" aria-label="Resumo do catálogo"><strong>28</strong><span>registros no catálogo<br>23 lendários e especiais · 5 míticos</span></section>
-<div class="filters"><input id="search" type="search" placeholder="Buscar por nome ou número…" aria-label="Buscar Pokémon"><select id="category" aria-label="Filtrar categoria"><option value="all">Todas as categorias</option><option value="legendary">Lendários e especiais</option><option value="mythical">Míticos</option></select><select id="generation" aria-label="Filtrar geração"><option value="all">Todas as gerações</option><option value="4">Geração IV · Sinnoh</option><option value="7">Geração VII · Alola</option><option value="8">Geração VIII · Galar</option><option value="9">Geração IX · Paldea</option></select></div>
+<div class="kicker">POKÉMON GO · LISTA DE PENDÊNCIAS</div>
+<h1>Pokémon <span>que faltam.</span></h1>
+<p class="intro">Pokémon e formas que ainda não estrearam no Pokémon GO. Pesquise por nome ou número e filtre por categoria ou geração.</p>
+<section class="summary" aria-label="Resumo do catálogo"><strong>42</strong><span>registros no catálogo<br>22 lendários e especiais · 5 míticos · 15 Gigamax</span></section>
+<div class="filters"><input id="search" type="search" placeholder="Buscar por nome ou número…" aria-label="Buscar Pokémon"><select id="category" aria-label="Filtrar categoria"><option value="all">Todas as categorias</option><option value="legendary">Lendários e especiais</option><option value="mythical">Míticos</option><option value="gigamax">Gigamax</option></select><select id="generation" aria-label="Filtrar geração"><option value="all">Todas as gerações</option><option value="4">Geração IV · Sinnoh</option><option value="7">Geração VII · Alola</option><option value="8">Geração VIII · Galar</option><option value="9">Geração IX · Paldea</option></select></div>
 <div class="results-line"><span id="count">23 REGISTROS</span><span>STATUS: AINDA NÃO DISPONÍVEIS</span></div>
 <section class="legend-grid" id="grid" aria-live="polite"><button type="button" class="legend-card" data-id="772" data-name="type: null" data-gen="7">
   <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/772.png" alt="Type: Null" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/772.png'"></div>
@@ -214,7 +214,82 @@
   <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1025.png" alt="Pecharunt" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1025.png'"></div>
   <div class="legend-meta"><span>#1025</span><span>POKÉMON MÍTICO</span></div>
   <h3>Pecharunt</h3><div class="legend-bottom"><span class="region">Paldea · Veneno · Fantasma</span><span class="status"><i></i>Ainda não lançado</span></div>
-</button></section>
+</button><button type="button" class="legend-card" data-id="133" data-name="eevee" data-gen="1" data-category="gigamax">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="eevee" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png'"></div>
+  <div class="legend-meta"><span>#0133</span><span>GIGAMAX</span></div>
+  <h3>eevee</h3><div class="legend-bottom"><span class="region">Kanto</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button>
+<button type="button" class="legend-card" data-id="809" data-name="melmetal" data-gen="7" data-category="gigamax">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/809.png" alt="melmetal" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/809.png'"></div>
+  <div class="legend-meta"><span>#0809</span><span>GIGAMAX</span></div>
+  <h3>melmetal</h3><div class="legend-bottom"><span class="region">Alola</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button>
+<button type="button" class="legend-card" data-id="892" data-name="urshifu — estilo golpe decisivo" data-gen="8" data-category="gigamax">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/892.png" alt="urshifu — estilo golpe decisivo" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/892.png'"></div>
+  <div class="legend-meta"><span>#0892</span><span>GIGAMAX</span></div>
+  <h3>urshifu — estilo golpe decisivo</h3><div class="legend-bottom"><span class="region">Galar · Golpe Decisivo</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button>
+<button type="button" class="legend-card" data-id="892" data-name="urshifu — estilo golpe fluido" data-gen="8" data-category="gigamax">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/892.png" alt="urshifu — estilo golpe fluido" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/892.png'"></div>
+  <div class="legend-meta"><span>#0892</span><span>GIGAMAX</span></div>
+  <h3>urshifu — estilo golpe fluido</h3><div class="legend-bottom"><span class="region">Galar · Golpe Fluido</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button>
+<button type="button" class="legend-card" data-id="823" data-name="corviknight" data-gen="8" data-category="gigamax">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/823.png" alt="corviknight" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/823.png'"></div>
+  <div class="legend-meta"><span>#0823</span><span>GIGAMAX</span></div>
+  <h3>corviknight</h3><div class="legend-bottom"><span class="region">Galar</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button>
+<button type="button" class="legend-card" data-id="826" data-name="orbeetle" data-gen="8" data-category="gigamax">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/826.png" alt="orbeetle" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/826.png'"></div>
+  <div class="legend-meta"><span>#0826</span><span>GIGAMAX</span></div>
+  <h3>orbeetle</h3><div class="legend-bottom"><span class="region">Galar</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button>
+<button type="button" class="legend-card" data-id="834" data-name="drednaw" data-gen="8" data-category="gigamax">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/834.png" alt="drednaw" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/834.png'"></div>
+  <div class="legend-meta"><span>#0834</span><span>GIGAMAX</span></div>
+  <h3>drednaw</h3><div class="legend-bottom"><span class="region">Galar</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button>
+<button type="button" class="legend-card" data-id="839" data-name="coalossal" data-gen="8" data-category="gigamax">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/839.png" alt="coalossal" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/839.png'"></div>
+  <div class="legend-meta"><span>#0839</span><span>GIGAMAX</span></div>
+  <h3>coalossal</h3><div class="legend-bottom"><span class="region">Galar</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button>
+<button type="button" class="legend-card" data-id="841" data-name="flapple" data-gen="8" data-category="gigamax">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/841.png" alt="flapple" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/841.png'"></div>
+  <div class="legend-meta"><span>#0841</span><span>GIGAMAX</span></div>
+  <h3>flapple</h3><div class="legend-bottom"><span class="region">Galar</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button>
+<button type="button" class="legend-card" data-id="842" data-name="appletun" data-gen="8" data-category="gigamax">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/842.png" alt="appletun" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/842.png'"></div>
+  <div class="legend-meta"><span>#0842</span><span>GIGAMAX</span></div>
+  <h3>appletun</h3><div class="legend-bottom"><span class="region">Galar</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button>
+<button type="button" class="legend-card" data-id="844" data-name="sandaconda" data-gen="8" data-category="gigamax">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/844.png" alt="sandaconda" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/844.png'"></div>
+  <div class="legend-meta"><span>#0844</span><span>GIGAMAX</span></div>
+  <h3>sandaconda</h3><div class="legend-bottom"><span class="region">Galar</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button>
+<button type="button" class="legend-card" data-id="851" data-name="centiskorch" data-gen="8" data-category="gigamax">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/851.png" alt="centiskorch" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/851.png'"></div>
+  <div class="legend-meta"><span>#0851</span><span>GIGAMAX</span></div>
+  <h3>centiskorch</h3><div class="legend-bottom"><span class="region">Galar</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button>
+<button type="button" class="legend-card" data-id="858" data-name="hatterene" data-gen="8" data-category="gigamax">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/858.png" alt="hatterene" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/858.png'"></div>
+  <div class="legend-meta"><span>#0858</span><span>GIGAMAX</span></div>
+  <h3>hatterene</h3><div class="legend-bottom"><span class="region">Galar</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button>
+<button type="button" class="legend-card" data-id="869" data-name="alcremie" data-gen="8" data-category="gigamax">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/869.png" alt="alcremie" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/869.png'"></div>
+  <div class="legend-meta"><span>#0869</span><span>GIGAMAX</span></div>
+  <h3>alcremie</h3><div class="legend-bottom"><span class="region">Galar</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button>
+<button type="button" class="legend-card" data-id="879" data-name="copperajah" data-gen="8" data-category="gigamax">
+  <div class="legend-art"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/879.png" alt="copperajah" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/879.png'"></div>
+  <div class="legend-meta"><span>#0879</span><span>GIGAMAX</span></div>
+  <h3>copperajah</h3><div class="legend-bottom"><span class="region">Galar</span><span class="status"><i></i>Ainda não lançado</span></div>
+</button>
+</section>
 <dialog id="legendDetail" class="legend-detail"><div class="legend-detail-head"><span class="kicker">FICHA DO POKÉMON</span><div class="legend-detail-nav"><button type="button" id="legendPrev" aria-label="Registro anterior">‹</button><span id="legendPosition"></span><button type="button" id="legendNext" aria-label="Próximo registro">›</button><button class="legend-close" id="legendClose" type="button" aria-label="Fechar">×</button></div></div><div id="legendDetailBody" class="legend-detail-body"><p>Carregando ficha…</p></div></dialog>
 <p class="note"><strong>Sobre este levantamento:</strong> o catálogo reúne o recorte de 23 lendários e especiais do infográfico de @PokePrince79 e acrescenta os cinco míticos da imagem enviada: Phione, Manaphy, Arceus, Magearna e Pecharunt. As categorias são separadas para não confundir Pokémon míticos com lendários ou outras formas especiais. A disponibilidade foi conferida em 29/11/2026; trata-se de uma lista de pendências, não de uma Pokédex completa.</p>
 <p class="footer">Imagens: Pokémon artwork via PokéAPI. Referências de disponibilidade: infográfico @PokePrince79 e conferência em 29 nov. 2026. Lista de míticos pendentes: Phione, Manaphy, Arceus, Magearna e Pecharunt. Pokémon e personagens pertencem à Nintendo, The Pokémon Company e Game Freak. GO Nexus é um projeto independente, sem afiliação ou endosso dessas empresas.</p>
@@ -223,7 +298,7 @@
 <script>
 const search=document.getElementById('search'),generation=document.getElementById('generation'),category=document.getElementById('category'),grid=document.getElementById('grid'),count=document.getElementById('count');
 const normalize=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
-function render(){const q=normalize(search.value.trim()),g=generation.value,cat=category.value;let shown=0;grid.querySelectorAll('.legend-card').forEach(card=>{const cardCategory=card.dataset.category||'legendary';const match=(!q||normalize(card.dataset.name).includes(q)||card.dataset.id.includes(q))&&(g==='all'||card.dataset.gen===g)&&(cat==='all'||cardCategory===cat);card.hidden=!match;if(match)shown++});count.textContent=shown+' DE 28 REGISTROS';let empty=grid.querySelector('.empty');if(!shown&&!empty){empty=document.createElement('div');empty.className='empty';empty.textContent='Nenhum Pokémon encontrado. Tente outro nome, categoria ou geração.';grid.append(empty)}if(shown&&empty)empty.remove();updateLegendNav()}
+function render(){const q=normalize(search.value.trim()),g=generation.value,cat=category.value;let shown=0;grid.querySelectorAll('.legend-card').forEach(card=>{const cardCategory=card.dataset.category||'legendary';const match=(!q||normalize(card.dataset.name).includes(q)||card.dataset.id.includes(q))&&(g==='all'||card.dataset.gen===g)&&(cat==='all'||cardCategory===cat);card.hidden=!match;if(match)shown++});count.textContent=shown+' DE '+grid.querySelectorAll('.legend-card').length+' REGISTROS';let empty=grid.querySelector('.empty');if(!shown&&!empty){empty=document.createElement('div');empty.className='empty';empty.textContent='Nenhum Pokémon encontrado. Tente outro nome, categoria ou geração.';grid.append(empty)}if(shown&&empty)empty.remove();updateLegendNav()}
 search.addEventListener('input',render);generation.addEventListener('change',render);category.addEventListener('change',render);
 </script>
 <script>

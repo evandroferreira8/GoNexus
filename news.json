@@ -1,7 +1,17 @@
 {
   "source": "https://pokemongo.com/pt-BR/news",
-  "updated_at": "2026-11-30T23:26:58+00:00",
+  "updated_at": "2026-12-02T08:02:47+00:00",
   "items": [
+    {
+      "title": "Celebrem os 10 anos do Pokémon GO em nosso estande na CCXP 2026!",
+      "url": "https://pokemongo.com/pt-BR/news/pokemon-go-at-ccxp2026",
+      "image": "https://lh3.googleusercontent.com/Ghjq6nyCdx2aUnAQmejKhP-h1vGMun7wEwcAWW7xGj9IZPwumuY17YBIkEyFhKNCzEl6cEosj3zhK3RumEbxLi7rFnHLdhXyywJzGykEBkDz"
+    },
+    {
+      "title": "Uma experiência de compra de ingressos renovada, bem a tempo para o Pokémon GO Tour: Alola!",
+      "url": "https://pokemongo.com/pt-BR/news/live-events-ticketing-improvements-2026",
+      "image": ""
+    },
     {
       "title": "Os Pokémon Clones contra-atacam durante o Dia de Reides Especial: Clones!",
       "url": "https://pokemongo.com/pt-BR/news/clone-special-raid-day-2026",
@@ -16,16 +26,6 @@
       "title": "Preparem-se para o Evento de Celebração de Pokémon Champions!",
       "url": "https://pokemongo.com/pt-BR/news/pokemon-champions-celebration-event-2026",
       "image": "https://lh3.googleusercontent.com/9c67O7XVZjVfvANIgmgMm2lqhIXp_5UGC1sYS9TAVvhbzBsE59bsRSS6nR-DSoqylugJSXcvX6RGZvpTRUG5CiL-B1vFOyj9JO4Gq3muoAJW"
-    },
-    {
-      "title": "Dê um mergulho no evento Paraíso Tropical no Pokémon GO!",
-      "url": "https://pokemongo.com/pt-BR/news/tropical-paradise-2026",
-      "image": "https://lh3.googleusercontent.com/Xm5QFepUKlbitWVqkoEagfdpPBIe5aUjss60XUhm906VD8qBcckn4LeWbbgCf_wuVyMwbMgIeeO66cxrGEhT-niFpxq-_ASpDHP5eJDtitg"
-    },
-    {
-      "title": "Explore livremente com a Pesquisa Temporária de Escolha Seu Caminho durante o evento Destinos dos Sonhos.",
-      "url": "https://pokemongo.com/pt-BR/news/choose-your-path-daydream-destinations-2026",
-      "image": "https://lh3.googleusercontent.com/FxWwk2TaiBOgUxK6N306DVGMjaVykMUeRbWLiJUZbVLj8AtM-peHHwQXJXkxXX3biiFhJEooI2-sggHgyPsH2pGYKpYGSHkaNROajEIgtkpR"
     }
   ]
 }

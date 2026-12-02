@@ -115,11 +115,23 @@ body.season-page{background:#f4f1e7;color:#19334b}
 .sd-date em{color:#d45f50}
 .sd-footer{color:#667d8d}
 @media(max-width:760px){.sd-hero{min-height:650px}.sd-hero:after{background:linear-gradient(180deg,#173e6815 0%,#173e6850 34%,#102f50f2 82%)}.sd-hero-copy{padding-top:285px}.sd-section-head{display:block}.sd-section-head p{margin-top:9px}}
+
+/* Navegação global GO Nexus: breadcrumb, rodapé e barra inferior mobile */
+.gn-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:14px 0 12px;padding:0;color:#60758a;font:500 .72rem/1.6 var(--gn-code,monospace)}
+.gn-breadcrumb a{color:#147da9;text-decoration:none}
+.gn-breadcrumb a:hover{text-decoration:underline}
+.gn-breadcrumb .gn-slash{color:#a2afc1}
+.gn-breadcrumb .gn-current{color:#395274}
+.gn-back-to-top{position:fixed;right:13px;bottom:17px;z-index:950;display:grid;place-items:center;min-width:48px;min-height:48px;padding:0 12px;border:1px solid #bfcfe5;border-radius:999px;background:#fff;box-shadow:0 6px 25px #132d4c22;color:#1652b5;font:700 .75rem var(--gn-font);cursor:pointer}
+.gn-back-to-top[hidden]{display:none!important}
+@media(max-width:768px){body.season-page{padding-bottom:80px}.gn-back-to-top{bottom:84px}}
+
 </style>
 </head>
 <body class="season-page" data-studio-page>
 <go-nexus-header></go-nexus-header>
 <main class="season-wrap" id="topo">
+<div class="gn-breadcrumb" aria-label="Caminho de navegação"><a href="index.html">Início</a><span class="gn-slash" aria-hidden="true">/</span><span class="gn-current" aria-current="page">Temporada Destinos dos Sonhos</span></div>
 <section class="sd-hero" aria-labelledby="seasonTitle">
 <div class="sd-hero-copy">
 <span class="sd-kicker">GO NEXUS APRESENTA · NOVA TEMPORADA</span>
@@ -178,6 +190,7 @@ body.season-page{background:#f4f1e7;color:#19334b}
 </section>
 <footer class="sd-footer"><span>GO NEXUS · TEMPORADA DESTINOS DOS SONHOS</span><span><a href="eventos.html">Outros eventos</a> · <a href="agenda.html">Agenda GO</a> · <a href="index.html">Início</a></span></footer>
 </main>
+<go-nexus-footer></go-nexus-footer>
 <script>
 (function(){
 var now=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Fortaleza'}).format(new Date());
@@ -185,5 +198,6 @@ var node=document.getElementById('seasonStatus');
 node.textContent=now<'2026-12-01'?'A TEMPORADA COMEÇA EM BREVE':now<'2027-03-01'?'TEMPORADA EM ANDAMENTO':'TEMPORADA ENCERRADA';
 })();
 </script>
+<script src="nav.js?v=season-global-navigation-20261202"></script>
 </body>
 </html>

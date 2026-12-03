@@ -49,6 +49,20 @@
 .home-season-cta{display:inline-flex;align-items:center;gap:18px;margin-top:22px;padding:12px 16px;border-radius:11px;background:#f8d978;color:#172a42;font-size:.78rem;font-weight:900}
 .home-season-cta b{font-size:1.1rem}
 @media(max-width:600px){.home-other-events{margin-bottom:9px;padding:11px 13px}.home-season-banner{min-height:380px;margin-bottom:19px;border-radius:19px}.home-season-banner:before{background-position:58% top}.home-season-banner:after{background:linear-gradient(180deg,#07172c22 0%,#07172ca8 36%,#07172cf5 83%),linear-gradient(90deg,#07172c55,transparent)}.home-season-copy{justify-content:flex-end;padding:24px 20px}.home-season-title{font-size:2.65rem}.home-season-line{font-size:.82rem}}
+
+/* GO Tour Alola — destaque editorial logo após a temporada */
+.home-gotour-feature{position:relative;isolation:isolate;display:flex;min-height:260px;overflow:hidden;margin:0 0 27px;border:1px solid #b7d7d1;border-radius:22px;background:#073b48;color:#fff;text-decoration:none;box-shadow:0 14px 34px #103d4a20}
+.home-gotour-feature:before{content:"";position:absolute;z-index:-2;inset:0;background:url("https://lh3.googleusercontent.com/AJMo-ox4p65oUcb3pUlPf1KeA4DfkT_cNTHbnjeN8-jDZMWYfI7KQcaO7pq2UtWGQ3CJkSMp3BhEmojZemkexbpsm11syhY1-35RL3vcadGQ=s0-e365") center/cover}
+.home-gotour-feature:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#062c39f5 0%,#073846d9 43%,#07384622 100%),linear-gradient(0deg,#062c3980,transparent 60%)}
+.home-gotour-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;max-width:610px;padding:28px 32px}
+.home-gotour-kicker{color:#ffe27a;font:900 .64rem var(--gn-code,monospace);letter-spacing:.15em}
+.home-gotour-title{display:block;margin:12px 0 8px;font-size:clamp(1.9rem,5vw,3.2rem);font-weight:950;line-height:.96;letter-spacing:-.065em}
+.home-gotour-title em{color:#8ee2ce;font-style:normal}
+.home-gotour-line{max-width:420px;color:#e1f1eb;font-size:.86rem;line-height:1.5}
+.home-gotour-cta{display:inline-flex;align-items:center;gap:16px;margin-top:18px;padding:11px 15px;border-radius:10px;background:#ffe27a;color:#183744;font-size:.76rem;font-weight:900}
+.home-gotour-cta b{font-size:1.1rem}
+@media(max-width:600px){.home-gotour-feature{min-height:355px;margin-bottom:20px;border-radius:18px}.home-gotour-feature:before{background-position:57% center}.home-gotour-feature:after{background:linear-gradient(180deg,#062c3910 0%,#062c3970 35%,#062c39f5 82%),linear-gradient(90deg,#062c3940,transparent)}.home-gotour-copy{justify-content:flex-end;padding:22px 19px}.home-gotour-title{font-size:2.45rem}.home-gotour-line{font-size:.8rem}}
+
 </style>
 </head>
 <body class="page-home">
@@ -98,6 +112,14 @@
    <strong class="home-season-title">Destinos <em>dos Sonhos</em></strong>
    <span class="home-season-line">Uma nova jornada começa. Descubra os destaques, novidades e eventos da temporada.</span>
    <span class="home-season-cta">Explorar temporada <b aria-hidden="true">↗</b></span>
+  </span>
+ </a>
+ <a class="home-gotour-feature" href="gotour-alola.html" aria-label="Explorar Pokémon GO Tour Alola Global 2027">
+  <span class="home-gotour-copy">
+   <span class="home-gotour-kicker">ESPECIAL GO NEXUS · 27 E 28 FEV 2027</span>
+   <strong class="home-gotour-title">Aloha, <em>Alola!</em></strong>
+   <span class="home-gotour-line">Uma jornada por ilhas, habitats e encontros especiais. Descubra o que esperar do GO Tour Global e prepare seu fim de semana.</span>
+   <span class="home-gotour-cta">Entrar na jornada <b aria-hidden="true">↗</b></span>
   </span>
  </a>
  <section class="gn-section" id="ferramentas" aria-labelledby="essenciaisTitulo">

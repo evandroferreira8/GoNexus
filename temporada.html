@@ -140,6 +140,15 @@ body.season-page{background:#f4f1e7;color:#19334b}
 .sd-research-card li{padding:10px 0;border-top:1px solid #cddbd7;color:#506a7d;font-size:.8rem;line-height:1.4}
 .sd-research-note{margin:14px 0 0;color:#60758a;font-size:.72rem;line-height:1.5}
 @media(max-width:760px){.sd-research-grid{grid-template-columns:1fr}.sd-research-card summary{padding:14px}.sd-research-card li{font-size:.78rem}}
+
+.sd-reward-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;padding-top:9px;border-top:1px solid #cddbd7}
+.sd-reward{display:flex;flex-direction:column;align-items:center;gap:3px;width:56px;min-width:0;text-align:center}
+.sd-reward img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 3px 4px #173e6818)}
+.sd-reward span{color:#526b7e;font-size:.57rem;line-height:1.15;font-weight:800}
+.sd-research-card li{padding:11px 0}
+.sd-research-card li[data-rewards]::marker{color:#d45f50}
+@media(max-width:760px){.sd-reward{width:49px}.sd-reward img{width:43px;height:43px}.sd-reward span{font-size:.54rem}}
+
 </style>
 </head>
 <body class="season-page" data-studio-page>
@@ -207,29 +216,49 @@ body.season-page{background:#f4f1e7;color:#19334b}
 <header class="sd-section-head"><div><span class="sd-eyebrow">DEZEMBRO DE 2026 — FEVEREIRO DE 2027</span><h2>Pesquisa de Campo sazonal</h2></div><p>Confira as tarefas disponíveis durante Destinos dos Sonhos. Toque em cada categoria para consultar os objetivos.</p></header>
 <div class="sd-research-grid">
 <details class="sd-research-card" open><summary><span>Captura</span><small>7 tarefas</small></summary><ul>
-<li>Capture 7 Pokémon</li><li>Capture um Pokémon do tipo Dragão</li><li>Capture 7 espécies diferentes de Pokémon</li><li>Capture 10 Pokémon do tipo Normal</li><li>Capture 5 Pokémon com clima favorável</li><li>Capture 10 Pokémon do tipo Voador</li><li>Capture 10 Pokémon do tipo Gelo</li>
+<li data-rewards="129,759,917">Capture 7 Pokémon</li><li data-rewards="147,371,610">Capture um Pokémon do tipo Dragão</li><li data-rewards="54,119,183,216,271,434,510,554,692,702,742,928">Capture 7 espécies diferentes de Pokémon</li><li data-rewards="52,161,216,234,506,572,831">Capture 10 Pokémon do tipo Normal</li><li data-rewards="37,60,278,449,459,524,582">Capture 5 Pokémon com clima favorável</li><li data-rewards="16,84,193,278,519,527,731">Capture 10 Pokémon do tipo Voador</li><li data-rewards="220,361,363,459,582">Capture 10 Pokémon do tipo Gelo</li>
 </ul></details>
 <details class="sd-research-card" open><summary><span>Arremessos</span><small>8 tarefas</small></summary><ul>
-<li>Faça 10 arremessos de bola curva</li><li>Faça 10 arremessos bons</li><li>Faça 2 arremessos excelentes</li><li>Faça 3 arremessos excelentes consecutivos</li><li>Faça 3 arremessos ótimos</li><li>Faça 3 arremessos ótimos consecutivos</li><li>Faça 5 arremessos de bola curva ótimos consecutivos</li><li>Faça 5 arremessos bons</li>
+<li data-rewards="125,126,296,333,343,353,397,587,597,915">Faça 10 arremessos de bola curva</li><li data-rewards="21,129,276,320,333,399,661,734,759,917">Faça 10 arremessos bons</li><li data-rewards="374">Faça 2 arremessos excelentes</li><li data-rewards="246,374,443">Faça 3 arremessos excelentes consecutivos</li><li data-rewards="138,140,366,605,688">Faça 3 arremessos ótimos</li><li data-rewards="345,347">Faça 3 arremessos ótimos consecutivos</li><li data-rewards="327,327">Faça 5 arremessos de bola curva ótimos consecutivos</li><li data-rewards="50,10105,185">Faça 5 arremessos bons</li>
 </ul></details>
 <details class="sd-research-card"><summary><span>Exploração</span><small>6 tarefas</small></summary><ul>
-<li>Explore 2 km</li><li>Choque um Ovo</li><li>Choque 2 Ovos</li><li>Gire 3 Poképaradas ou Ginásios</li><li>Gire 5 Poképaradas ou Ginásios</li><li>Tire uma foto de um Pokémon selvagem</li>
+<li data-rewards="58,60,96,10231,100,108,177,228,339,507">Explore 2 km</li><li data-rewards="103,123,166,168,185,290,408,410,415,531,568,677,926">Choque um Ovo</li><li data-rewards="215,303,349">Choque 2 Ovos</li><li data-rewards="84,223,280,304">Gire 3 Poképaradas ou Ginásios</li><li data-rewards="27,58,10203,10165,79,206,215,10123,361,399,449,568,580,751,819,824,835,917,932">Gire 5 Poképaradas ou Ginásios</li><li data-rewards="328,453,546">Tire uma foto de um Pokémon selvagem</li>
 </ul></details>
 <details class="sd-research-card"><summary><span>Batalhas</span><small>3 tarefas</small></summary><ul>
-<li>Vença uma Reide</li><li>Vença uma Reide de três estrelas ou superior</li><li>Vença 5 Reides</li>
+<li data-rewards="82,131,134,135,136,143,221,329,364,375,444,520">Vença uma Reide</li><li data-rewards="564,566">Vença uma Reide de três estrelas ou superior</li><li data-rewards="103,105,142">Vença 5 Reides</li>
 </ul></details>
 <details class="sd-research-card"><summary><span>Equipe GO Rocket</span><small>1 tarefa</small></summary><ul>
-<li>Derrote um Recruta da Equipe GO Rocket</li>
+<li data-rewards="52,592,686">Derrote um Recruta da Equipe GO Rocket</li>
 </ul></details>
 <details class="sd-research-card"><summary><span>Treinamento</span><small>4 tarefas</small></summary><ul>
-<li>Evolua um Pokémon</li><li>Fortaleça um Pokémon 3 vezes</li><li>Fortaleça um Pokémon 5 vezes</li><li>Fortaleça um Pokémon 7 vezes</li>
+<li data-rewards="78,133,224,326,332,523,660">Evolua um Pokémon</li><li data-rewards="1,4,7">Fortaleça um Pokémon 3 vezes</li><li data-rewards="495,498,501">Fortaleça um Pokémon 5 vezes</li><li data-rewards="722,725,728">Fortaleça um Pokémon 7 vezes</li>
 </ul></details>
 <details class="sd-research-card"><summary><span>Companheiro e amizade</span><small>4 tarefas</small></summary><ul>
-<li>Ganhe 2 doces caminhando com seu companheiro</li><li>Ganhe 3 doces caminhando com seu companheiro</li><li>Envie 3 presentes e adicione um adesivo a cada um</li><li>Faça uma troca de Pokémon</li>
+<li data-rewards="39,427,431,659,667,702">Ganhe 2 doces caminhando com seu companheiro</li><li data-rewards="10180,618">Ganhe 3 doces caminhando com seu companheiro</li><li data-rewards="35,39,133,176">Envie 3 presentes e adicione um adesivo a cada um</li><li data-rewards="271,274,404,603">Faça uma troca de Pokémon</li>
 </ul></details>
 </div>
 <p class="sd-research-note">As tarefas e os encontros possíveis correspondem à pesquisa sazonal divulgada para dezembro de 2026 a fevereiro de 2027. As recompensas podem variar conforme a tarefa.</p>
 </section>
+
+<script>
+(function(){
+ const dexNames={
+ 1:"Bulbasaur",4:"Charmander",7:"Squirtle",16:"Pidgey",21:"Spearow",27:"Sandshrew",35:"Clefairy",37:"Vulpix",39:"Jigglypuff",50:"Diglett",52:"Meowth",54:"Psyduck",58:"Growlithe",60:"Poliwag",78:"Rapidash",79:"Slowpoke",82:"Magneton",84:"Doduo",96:"Drowzee",100:"Voltorb",103:"Exeggutor de Alola",105:"Marowak de Alola",108:"Lickitung",119:"Seaking",123:"Scyther",125:"Electabuzz",126:"Magmar",129:"Magikarp",131:"Lapras",133:"Eevee",134:"Vaporeon",135:"Jolteon",136:"Flareon",138:"Omanyte",140:"Kabuto",142:"Aerodactyl",143:"Snorlax",147:"Dratini",161:"Sentret",166:"Ledian",168:"Ariados",176:"Togetic",177:"Natu",183:"Marill",185:"Sudowoodo",193:"Yanma",206:"Dunsparce",215:"Sneasel",216:"Teddiursa",220:"Swinub",221:"Piloswine",223:"Remoraid",224:"Octillery",228:"Houndour",234:"Stantler",246:"Larvitar",271:"Lombre",274:"Nuzleaf",276:"Taillow",278:"Wingull",280:"Ralts",290:"Nincada",296:"Makuhita",303:"Mawile",304:"Aron",320:"Wailmer",326:"Grumpig",327:"Spinda",328:"Trapinch",329:"Vibrava",332:"Cacturne",333:"Swablu",339:"Barboach",343:"Baltoy",345:"Lileep",347:"Anorith",349:"Feebas",353:"Shuppet",361:"Snorunt",363:"Spheal",364:"Sealeo",366:"Clamperl",371:"Bagon",374:"Beldum",375:"Metang",397:"Staravia",399:"Bidoof",404:"Luxio",408:"Cranidos",410:"Shieldon",415:"Combee",427:"Buneary",434:"Stunky",443:"Gible",444:"Gabite",449:"Hippopotas",453:"Croagunk",459:"Snover",495:"Snivy",498:"Tepig",501:"Oshawott",506:"Lillipup",507:"Herdier",510:"Liepard",519:"Pidove",520:"Tranquill",523:"Zebstrika",524:"Roggenrola",527:"Woobat",531:"Audino",546:"Cottonee",554:"Darumaka",564:"Tirtouga",566:"Archen",568:"Trubbish",572:"Minccino",582:"Vanillite",587:"Emolga",592:"Frillish",597:"Ferroseed",603:"Eelektrik",605:"Elgyem",610:"Axew",618:"Stunfisk",659:"Bunnelby",660:"Diggersby",661:"Fletchling",667:"Litleo",677:"Espurr",686:"Inkay",688:"Binacle",692:"Clauncher",702:"Dedenne",722:"Rowlet",725:"Litten",728:"Popplio",731:"Pikipek",734:"Yungoos",742:"Cutiefly",751:"Dewpider",759:"Stufful",819:"Skwovet",824:"Blipbug",831:"Wooloo",835:"Yamper",915:"Lechonk",917:"Tarountula",926:"Fidough",928:"Smoliv",932:"Nacli",10105:"Diglett de Alola",10123:"Zigzagoon de Galar",10165:"Slowpoke de Galar",10180:"Stunfisk de Galar",10203:"Growlithe de Hisui",10231:"Voltorb de Hisui"
+ };
+ document.querySelectorAll('#pesquisa-campo li[data-rewards]').forEach(function(item){
+  const ids=item.dataset.rewards.split(',');
+  const box=document.createElement('div');box.className='sd-reward-list';box.setAttribute('aria-label','Possíveis encontros como recompensa');
+  ids.forEach(function(id){
+   const card=document.createElement('span');card.className='sd-reward';
+   const img=document.createElement('img');img.loading='lazy';img.alt=dexNames[id]||'Pokémon';img.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+id+'.png';
+   const name=document.createElement('span');name.textContent=dexNames[id]||'Pokémon';
+   card.append(img,name);box.append(card);
+  });
+  item.append(box);
+ });
+})();
+</script>
+
 <footer class="sd-footer"><span>GO NEXUS · TEMPORADA DESTINOS DOS SONHOS</span><span><a href="eventos.html">Outros eventos</a> · <a href="agenda.html">Agenda GO</a> · <a href="index.html">Início</a></span></footer>
 </main>
 <go-nexus-footer></go-nexus-footer>

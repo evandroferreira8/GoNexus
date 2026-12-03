@@ -90,6 +90,74 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
  .al-hero{min-height:640px;border-radius:17px}.al-hero:before{background-position:57% center}.al-hero:after{background:linear-gradient(180deg,#092a3a00 0%,#092a3a66 32%,#092331f2 78%),linear-gradient(90deg,#09233140,transparent)}.al-hero-copy{padding:270px 20px 24px}.al-hero h1{font-size:clamp(3.4rem,16vw,5.6rem)!important}.al-lede{font-size:.9rem}.al-grid{grid-template-columns:1fr}.al-head{display:block}.al-head p{margin-top:8px}.al-habitat{grid-template-columns:1fr}.al-habitat img{height:155px}.al-raid-grid,.al-checklist{grid-template-columns:1fr}.al-ticket{grid-template-columns:1fr}.al-ticket .price{white-space:normal}
 }
 @media(prefers-reduced-motion:no-preference){.al-hero{animation:al-in .65s ease both}@keyframes al-in{from{opacity:.4;transform:translateY(9px)}to{opacity:1;transform:none}}}
+
+/* Revisão editorial e mobile-first */
+.al-hero{min-height:600px;background:#073b48}
+.al-hero:before{background-image:url("https://lh3.googleusercontent.com/AJMo-ox4p65oUcb3pUlPf1KeA4DfkT_cNTHbnjeN8-jDZMWYfI7KQcaO7pq2UtWGQ3CJkSMp3BhEmojZemkexbpsm11syhY1-35RL3vcadGQ=s0-e365");background-position:center;background-size:cover}
+.al-hero:after{background:linear-gradient(90deg,#062b38f2 0%,#073b48b8 38%,#073b4820 78%),linear-gradient(0deg,#062b38a8,transparent 55%)}
+.al-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.78fr);gap:24px;align-items:center;margin:0 0 22px;padding:clamp(20px,4vw,36px);border:1px solid #d3dfd5;border-radius:20px;background:#fffdf5}
+.al-story-copy .al-eyebrow{display:block;margin-bottom:9px}
+.al-story h2{margin:0 0 10px!important;color:#143c48!important;font-size:clamp(1.7rem,4vw,2.7rem)!important;line-height:1;letter-spacing:-.06em}
+.al-story p{max-width:610px;margin:0;color:#58717a;font-size:.9rem;line-height:1.7}
+.al-story-art{width:100%;height:230px;object-fit:cover;border-radius:14px}
+.al-chapter{display:flex;align-items:center;gap:12px;margin:30px 0 12px;color:#0c827b}
+.al-chapter b{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:#0c827b;color:#fff;font:900 .7rem var(--gn-code,monospace)}
+.al-chapter span{font:900 .65rem var(--gn-code,monospace);letter-spacing:.15em;text-transform:uppercase}
+.al-section{scroll-margin-top:22px}
+.al-habitat{grid-template-columns:minmax(150px, .42fr) 1fr;gap:18px;padding:0;overflow:hidden}
+.al-habitat img{height:100%;min-height:210px;max-height:280px;border-radius:0;object-fit:cover}
+.al-habitat>div{padding:18px 18px 18px 0}
+.al-habitat h3{font-size:1.22rem!important}
+.al-species{gap:6px}
+.al-chip{font-size:.7rem}
+.al-nav{position:sticky;top:0;z-index:5;margin:0 -2px 18px;padding:9px 2px 12px;background:#f4f1e6ee;backdrop-filter:blur(12px)}
+.al-nav a{border-radius:999px;padding:10px 14px}
+.al-card{border-radius:16px;padding:18px}
+.al-raid{border-radius:15px}
+.al-poke{min-width:0}
+.al-ticket{border-radius:17px}
+.al-footer{margin-top:22px}
+@media(max-width:760px){
+ .al-wrap{width:min(100% - 22px,620px)}
+ .al-breadcrumb{margin:10px 2px;font-size:.65rem}
+ .al-hero{min-height:610px;margin:9px 0 14px;border-radius:18px}
+ .al-hero:before{background-position:56% 35%;background-size:auto 100%}
+ .al-hero:after{background:linear-gradient(180deg,#062b3800 0%,#062b3840 25%,#062b38d9 61%,#062b38fa 100%)}
+ .al-hero-copy{padding:300px 20px 22px}
+ .al-hero h1{font-size:clamp(3.3rem,16vw,5.2rem)!important;line-height:.86}
+ .al-lede{font-size:.88rem;line-height:1.55}
+ .al-pills{gap:6px;margin-top:16px}
+ .al-pills span{padding:7px 9px;font-size:.64rem}
+ .al-actions{gap:8px;margin-top:18px}
+ .al-btn{min-height:43px;padding:0 13px;font-size:.74rem}
+ .al-nav{margin:0 -5px 12px;padding:9px 5px 12px}
+ .al-nav a{padding:9px 12px;font-size:.69rem}
+ .al-story{grid-template-columns:1fr;gap:14px;padding:19px;border-radius:17px}
+ .al-story-art{height:190px;order:-1}
+ .al-story p{font-size:.84rem;line-height:1.65}
+ .al-chapter{margin:23px 0 10px}
+ .al-section{margin:12px 0 16px;padding:17px;border-radius:16px}
+ .al-head{margin-bottom:14px}
+ .al-head p{font-size:.76rem;line-height:1.55}
+ .al-grid{grid-template-columns:1fr;gap:9px}
+ .al-card{padding:16px}
+ .al-card .art{height:130px}
+ .al-habitat{grid-template-columns:1fr;gap:0}
+ .al-habitat img{height:205px;min-height:0;max-height:none;width:100%}
+ .al-habitat>div{padding:15px}
+ .al-chip{font-size:.67rem}
+ .al-chip img{width:27px;height:27px}
+ .al-raid-grid,.al-checklist{grid-template-columns:1fr}
+ .al-raid{padding:14px}
+ .al-poke{flex:1 1 145px}
+ .al-ticket{grid-template-columns:1fr;padding:17px}
+ .al-ticket .price{white-space:normal}
+ .al-stats{grid-template-columns:1fr}
+ .al-footer{font-size:.66rem}
+}
+@media(min-width:761px) and (max-width:980px){.al-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.al-story{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:no-preference){.al-habitat img{transition:transform .35s ease}.al-habitat:hover img{transform:scale(1.025)}}
+
 </style>
 </head>
 <body class="alola-page" data-studio-page>
@@ -105,8 +173,18 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 <div class="al-actions"><a class="al-btn primary" href="#habitats">Explorar habitats ↘</a><a class="al-btn ghost" href="#checklist">Meu checklist</a></div>
 </div>
 </section>
-<nav class="al-nav" aria-label="Navegação do evento"><a href="#novidades">Novidades</a><a href="#reides">Reides</a><a href="#habitats">Habitats</a><a href="#ovos">Ovos</a><a href="#pesquisa">Pesquisa</a><a href="#bonus">Bônus</a><a href="#ingresso">Ingresso</a><a href="#checklist">Checklist</a></nav>
+<section class="al-story" aria-labelledby="alStoryTitle">
+ <div class="al-story-copy">
+  <span class="al-eyebrow">CAPÍTULO 01 · O CHAMADO DAS ILHAS</span>
+  <h2 id="alStoryTitle">Dois dias para viver Alola.</h2>
+  <p>Imagine começar a manhã entre palmeiras, encontrar Pokémon que só aparecem em determinados momentos e terminar o dia encarando lendários em Reides. O GO Tour transforma o mapa em uma viagem pela região de Alola — e cada horário abre uma nova parte dessa história.</p>
+  <p style="margin-top:10px">A aventura é global e gratuita: basta abrir o jogo entre 10h e 18h, nos dias 27 e 28 de fevereiro de 2027. O ingresso opcional acrescenta caminhos e recompensas, mas não é necessário para participar.</p>
+ </div>
+ <img class="al-story-art" src="https://lh3.googleusercontent.com/h05c7l_mb39OlDfCLePcRFvCzXzbov-1dYk2Xt9QGKYGYBo9Hdx6RzY7CkXx8uhQ5QN3T3iI8csQpX8Rb_zsW5rwaHaFxf-TkSzS04NBAdA=s0-e365" alt="Arte oficial do habitat de surfe de Alola" loading="lazy">
+</section>
+<nav class="al-nav" aria-label="Navegação do evento"><a href="#novidades">Estreias</a><a href="#habitats">Ilhas</a><a href="#ovos">Ovos</a><a href="#pesquisa">Missões</a><a href="#reides">Reides</a><a href="#bonus">Bônus</a><a href="#ingresso">Seu caminho</a><a href="#checklist">Preparação</a></nav>
 
+<div class="al-chapter"><b>02</b><span>Novos encontros · o que muda em Alola</span></div>
 <section class="al-section dark" id="novidades">
 <header class="al-head"><div><span class="al-eyebrow">O QUE ESTÁ CHEGANDO</span><h2>Estreias que merecem atenção</h2></div><p>As principais novidades anunciadas para a edição global. O evento acontece em qualquer lugar, sem ingresso obrigatório.</p></header>
 <div class="al-grid">
@@ -116,11 +194,12 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 </div>
 </section>
 
+<div class="al-chapter"><b>06</b><span>Quando os ginásios chamam · Reides</span></div>
 <section class="al-section" id="reides">
 <header class="al-head"><div><span class="al-eyebrow">BATALHAS EM GINÁSIOS</span><h2>Reides de sábado e domingo</h2></div><p>Os Pokémon de Reide mudam entre os dois dias. Confira os lendários e os Pikachu com trajes temáticos.</p></header>
 <div class="al-raid-grid">
 <article class="al-raid"><h3>SÁBADO · 27 DE FEVEREIRO</h3><div class="al-pokemon-row">
-<div class="al-poke"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt=""><span>Pikachu com boné do Elio</span></div>
+<div class="al-poke"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt=""><span>Pikachu com boné do Elio</span></div><div class="al-poke"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt=""><span>Pikachu com chapéu do Elio</span></div><div class="al-poke"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt=""><span>Pikachu com chapéu da Selene</span></div>
 <div class="al-poke"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/772.png" alt=""><span>Tipo Nulo</span></div>
 <div class="al-poke"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/785.png" alt=""><span>Tapu Koko</span></div>
 <div class="al-poke"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/786.png" alt=""><span>Tapu Lele</span></div>
@@ -129,7 +208,7 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 <div class="al-poke"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/792.png" alt=""><span>Lunala</span></div>
 </div></article>
 <article class="al-raid"><h3>DOMINGO · 28 DE FEVEREIRO</h3><div class="al-pokemon-row">
-<div class="al-poke"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt=""><span>Pikachu com gorro da Selene</span></div>
+<div class="al-poke"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt=""><span>Pikachu com gorro da Selene</span></div><div class="al-poke"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt=""><span>Pikachu com boné do Elio</span></div><div class="al-poke"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt=""><span>Pikachu com chapéu do Elio</span></div><div class="al-poke"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt=""><span>Pikachu com chapéu da Selene</span></div>
 <div class="al-poke"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/772.png" alt=""><span>Tipo Nulo</span></div>
 <div class="al-poke"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/785.png" alt=""><span>Tapu Koko</span></div>
 <div class="al-poke"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/786.png" alt=""><span>Tapu Lele</span></div>
@@ -138,25 +217,27 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 <div class="al-poke"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/791.png" alt=""><span>Solgaleo</span></div>
 </div></article>
 </div>
-<p class="al-note">Pikachu com trajes: boné do Elio e chapéu do Elio no sábado; gorro da Selene e chapéu da Selene no domingo. A lista oficial também indica Reides de uma e cinco estrelas.</p>
+<p class="al-note">Os quatro Pikachu com trajes inspirados em Elio e Selene podem aparecer durante o evento. As Reides de uma estrela incluem Pikachu; as de cinco estrelas incluem Tipo Nulo e os Tapus, além de Lunala no sábado e Solgaleo no domingo.</p>
 </section>
 
+<div class="al-chapter"><b>03</b><span>Explore as ilhas · quatro habitats em rotação</span></div>
 <section class="al-section" id="habitats">
 <header class="al-head"><div><span class="al-eyebrow">QUATRO AMBIENTES · ROTAÇÃO HORÁRIA</span><h2>Explore os habitats de Alola</h2></div><p>Os habitats aparecem duas vezes por dia. Os horários abaixo seguem o horário local do evento.</p></header>
 <div class="al-tabs" role="group" aria-label="Filtrar dia dos habitats"><button class="al-tab" type="button" data-day="all" aria-pressed="true">Todos os dias</button><button class="al-tab" type="button" data-day="sat" aria-pressed="false">Sábado 27</button><button class="al-tab" type="button" data-day="sun" aria-pressed="false">Domingo 28</button></div>
 <div id="habitatList">
-<article class="al-habitat" data-days="sat sun"><img loading="lazy" src="https://lh3.googleusercontent.com/AJMo-ox4p65oUcb3pUlPf1KeA4DfkT_cNTHbnjeN8-jDZMWYfI7KQcaO7pq2UtWGQ3CJkSMp3BhEmojZemkexbpsm11syhY1-35RL3vcadGQ=s0-e365" alt="Ambiente tropical de Alola"><div><span class="al-time">10h–11h · 14h–15h</span><h3>Campo de Treinamento Magistral</h3><div class="al-species">
+<article class="al-habitat" data-days="sat sun"><img loading="lazy" src="https://lh3.googleusercontent.com/8KbcHWvZzC-PfSr5TbUtPNRegYLq3rIsna0yrXoKZDnR_jwpksGD1jqbk1rvYOQ6V5glICFu8LY02Ru1gbJ_sM-IkI4yLBJAv1xQBuqF7pU=s0-e365" alt="Ambiente tropical de Alola"><div><span class="al-time">10h–11h · 14h–15h</span><h3>Campo de Treinamento Magistral</h3><div class="al-species">
 <span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/19.png" alt="">Rattata de Alola</span><span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/88.png" alt="">Grimer de Alola</span><span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/105.png" alt="">Marowak de Alola</span><span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/722.png" alt="">Rowlet</span><span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/725.png" alt="">Litten</span><span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/728.png" alt="">Popplio</span><span class="al-chip">Pikipek · Yungoos · Crabrawler · Stufful · Passimian · Komala</span></div></div></article>
-<article class="al-habitat" data-days="sat sun"><img loading="lazy" src="https://lh3.googleusercontent.com/AJMo-ox4p65oUcb3pUlPf1KeA4DfkT_cNTHbnjeN8-jDZMWYfI7KQcaO7pq2UtWGQ3CJkSMp3BhEmojZemkexbpsm11syhY1-35RL3vcadGQ=s0-e365" alt="Recife e praia de Alola"><div><span class="al-time">11h–12h · 15h–16h</span><h3>Recife Rochoso Abundante</h3><div class="al-species">
+<article class="al-habitat" data-days="sat sun"><img loading="lazy" src="https://lh3.googleusercontent.com/4C9eHn10qVCWpxJKl3MOkNnKAihe_ndcAO4u81uknJ6AVIOCBpeBO7JbHBieJ4UiVVhli9QNyQeF8zyG6L-ismkn36uUVfDICPBnjXg4zFM=s0-e365" alt="Recife e praia de Alola"><div><span class="al-time">11h–12h · 15h–16h</span><h3>Recife Rochoso Abundante</h3><div class="al-species">
 <span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/74.png" alt="">Geodude de Alola</span><span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/105.png" alt="">Marowak de Alola</span><span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/722.png" alt="">Rowlet</span><span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/725.png" alt="">Litten</span><span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/728.png" alt="">Popplio</span><span class="al-chip">Mareanie · Dewpider · Fomantis · Wimpod · Bruxish</span></div></div></article>
-<article class="al-habitat" data-days="sat sun"><img loading="lazy" src="https://lh3.googleusercontent.com/AJMo-ox4p65oUcb3pUlPf1KeA4DfkT_cNTHbnjeN8-jDZMWYfI7KQcaO7pq2UtWGQ3CJkSMp3BhEmojZemkexbpsm11syhY1-35RL3vcadGQ=s0-e365" alt="Paisagem ensolarada de Alola"><div><span class="al-time">12h–13h · 16h–17h</span><h3>Mini Mercado Medonho</h3><div class="al-species">
+<article class="al-habitat" data-days="sat sun"><img loading="lazy" src="https://lh3.googleusercontent.com/OgUpKsJ6i8DhZzIQpk-B5GZhrQSOHu5Zbn5DRTvsudyE3ncE6Hdfq6ydbUMmWfXOpFqrnVyvbhFvsVZfx7ogI52bO3UVUQmt6fbrBYPn4Fk=s0-e365" alt="Paisagem ensolarada de Alola"><div><span class="al-time">12h–13h · 16h–17h</span><h3>Mini Mercado Medonho</h3><div class="al-species">
 <span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/26.png" alt="">Raichu de Alola</span><span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/27.png" alt="">Sandshrew de Alola</span><span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/37.png" alt="">Vulpix de Alola</span><span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/52.png" alt="">Meowth de Alola</span><span class="al-chip">Rowlet · Litten · Popplio · Grubbin · Sandygast · Togedemaru · Mimikyu</span></div></div></article>
-<article class="al-habitat" data-days="sat sun"><img loading="lazy" src="https://lh3.googleusercontent.com/AJMo-ox4p65oUcb3pUlPf1KeA4DfkT_cNTHbnjeN8-jDZMWYfI7KQcaO7pq2UtWGQ3CJkSMp3BhEmojZemkexbpsm11syhY1-35RL3vcadGQ=s0-e365" alt="Cenário tropical ao entardecer"><div><span class="al-time">13h–14h · 17h–18h</span><h3>Quiosque de Surfe Paradisíaco</h3><div class="al-species">
+<article class="al-habitat" data-days="sat sun"><img loading="lazy" src="https://lh3.googleusercontent.com/h05c7l_mb39OlDfCLePcRFvCzXzbov-1dYk2Xt9QGKYGYBo9Hdx6RzY7CkXx8uhQ5QN3T3iI8csQpX8Rb_zsW5rwaHaFxf-TkSzS04NBAdA=s0-e365" alt="Cenário tropical ao entardecer"><div><span class="al-time">13h–14h · 17h–18h</span><h3>Quiosque de Surfe Paradisíaco</h3><div class="al-species">
 <span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/26.png" alt="">Raichu de Alola</span><span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/50.png" alt="">Diglett de Alola</span><span class="al-chip"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/103.png" alt="">Exeggutor de Alola</span><span class="al-chip">Rowlet · Litten · Popplio · Fofinho · Mudbray · Morelull · Bounsweet · Oranguru · Jangmo-o</span></div></div></article>
 </div>
 <p class="al-note">Com sorte, alguns Pokémon dos habitats poderão ser encontrados em sua forma Brilhante. As listas e os horários foram organizados a partir do anúncio oficial.</p>
 </section>
 
+<div class="al-chapter"><b>04</b><span>O que a jornada pode revelar · ovos</span></div>
 <section class="al-section" id="ovos">
 <header class="al-head"><div><span class="al-eyebrow">CHANCES DE ECLOSÃO</span><h2>Pokémon nos Ovos</h2></div><p>O evento terá três grupos de Ovos. Comfey aparece na lista de 10 km e estreia em sua forma Brilhante.</p></header>
 <div class="al-grid">
@@ -166,6 +247,7 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 </div>
 </section>
 
+<div class="al-chapter"><b>05</b><span>Uma história para investigar · pesquisas</span></div>
 <section class="al-section" id="pesquisa">
 <header class="al-head"><div><span class="al-eyebrow">MISSÕES E ENCONTROS</span><h2>Pesquisas do evento</h2></div><p>Há conteúdo gratuito para todos e uma pesquisa especial exclusiva para quem adquirir o ingresso global.</p></header>
 <div class="al-grid">
@@ -175,6 +257,7 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 </div>
 </section>
 
+<div class="al-chapter"><b>07</b><span>Pequenas vantagens para aproveitar melhor</span></div>
 <section class="al-section" id="bonus">
 <header class="al-head"><div><span class="al-eyebrow">BÔNUS GLOBAIS</span><h2>Benefícios para todo mundo</h2></div><p>Os bônus gratuitos ficam ativos durante os dias do evento, das 0h às 23h59, horário local, salvo indicação diferente.</p></header>
 <div class="al-grid">
@@ -184,6 +267,7 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 </div>
 </section>
 
+<div class="al-chapter"><b>08</b><span>Escolha seu caminho · Sol ou Lua</span></div>
 <section class="al-section dark" id="ingresso">
 <header class="al-head"><div><span class="al-eyebrow">EXPERIÊNCIA APRIMORADA</span><h2>O que o ingresso desbloqueia</h2></div><p>O evento global é gratuito. O ingresso opcional acrescenta pesquisas, bônus e chances maiores de encontros Brilhantes.</p></header>
 <div class="al-ticket"><div><h3>Ingresso GO Tour: Alola Global</h3><p>Pesquisa magistral de Poipole Brilhante, pesquisa temporária com escolha entre Versão Sol e Versão Lua, maior chance de Brilhantes, Incenso com duração dobrada e até nove Passes de Reide gratuitos por dia.</p><p style="margin-top:8px">A pesquisa temporária de versão fica disponível de sábado, 27/02, às 10h, até domingo, 28/02, às 17h59.</p></div><div class="price">US$ 14,99*<br><a class="al-btn primary" style="margin-top:10px" href="https://store.pokemongo.com/" target="_blank" rel="noopener noreferrer">Ver loja oficial ↗</a></div></div>
@@ -193,8 +277,13 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 <article class="al-card night"><small>INCENSO</small><h3>Unown A, L, M, N, O, S e U</h3><p>Encontros de Incenso, incluindo Incenso de Aventura Diária, estarão disponíveis para titulares de ingresso.</p><img class="art" loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/201.png" alt="Unown"></article>
 </div>
 <p class="al-note" style="color:#b7d0d1">*Preço anunciado: US$ 14,99 ou valor equivalente na moeda local. Consulte a Loja online para o preço vigente no Brasil. A chance de encontrar Brilhantes aumenta, mas não há garantia de encontro.</p>
+<div class="al-ticket" style="margin-top:12px">
+ <div><h3>Uma transformação especial em Alola</h3><p>Quem tiver ingresso também poderá evoluir alguns Pokémon para suas formas de Alola durante os dois dias, entre 0h e 23h59: Pikachu para Raichu de Alola, Exeggcute para Exeggutor de Alola e Cubone para Marowak de Alola.</p></div>
+ <div class="price">EXCLUSIVO<br>DO INGRESSO</div>
+</div>
 </section>
 
+<div class="al-chapter"><b>09</b><span>Antes da partida · prepare sua mochila</span></div>
 <section class="al-section" id="checklist">
 <header class="al-head"><div><span class="al-eyebrow">SEU PLANO DE JOGO</span><h2>Checklist GO Tour</h2></div><p>Marque seus objetivos durante a preparação e o evento. O progresso fica salvo neste navegador.</p></header>
 <div class="al-progress-meta"><span>Seu progresso</span><strong id="progressText">0 de 12 concluídos</strong></div><div class="al-progress"><span id="progressBar"></span></div>
@@ -216,7 +305,7 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 </section>
 
 <section class="al-section">
-<header class="al-head"><div><span class="al-eyebrow">ANTES DE SAIR</span><h2>Jogue com sua comunidade</h2></div><p>Combine encontros, organize grupos de Reide e compartilhe seus objetivos com outros Treinadores.</p></header>
+<header class="al-head"><div><span class="al-eyebrow">ANTES DE SAIR</span><h2>A aventura fica melhor em grupo</h2></div><p>Uma jornada fica mais divertida quando é compartilhada. Combine encontros, organize grupos de Reide e divida seus objetivos com outros Treinadores.</p></header>
 <div class="al-grid">
 <article class="al-card featured"><small>COMUNIDADE</small><h3>Encontre seu grupo</h3><p>Organize seu fim de semana com a comunidade local e combine horários para Reides e trocas.</p></article>
 <article class="al-card"><small>PLANEJAMENTO</small><h3>Confira a Agenda GO</h3><p>Acompanhe outros eventos e atividades do Pokémon GO no GO Nexus.</p><a href="agenda.html" style="display:inline-block;margin-top:12px;color:#087f78;font-size:.75rem;font-weight:900">Abrir Agenda GO ↗</a></article>

@@ -1,137 +1,403 @@
-/* GO NEXUS — ALOLA MOBILE STABILIZATION
-   Single-purpose override loaded after all legacy page styles. */
-html,body{max-width:100%;overflow-x:clip}
-body.alola-page{padding-bottom:84px!important}
-body.alola-page .al-wrap{width:min(1240px,calc(100% - 28px));min-width:0}
-body.alola-page .al-hero{width:100vw;max-width:100vw}
-body.alola-page #habitatList{display:grid;grid-template-columns:1fr;gap:12px;min-width:0}
-body.alola-page #habitatList>.al-habitat{
- display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;
- align-items:stretch!important;gap:0!important;width:100%!important;min-width:0!important;
- height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;
- padding:0!important;margin:0!important;border-radius:16px!important;
-}
-body.alola-page #habitatList>.al-habitat[hidden]{display:none!important}
-body.alola-page #habitatList>.al-habitat>img{
- display:block!important;position:static!important;float:none!important;
- width:100%!important;height:clamp(108px,30vw,170px)!important;
- min-width:0!important;min-height:0!important;max-height:none!important;
- margin:0!important;padding:0!important;object-fit:cover!important;object-position:center 48%!important;
- border:0!important;border-radius:0!important;
-}
-body.alola-page #habitatList>.al-habitat>div{
- display:block!important;position:static!important;width:100%!important;min-width:0!important;
- height:auto!important;min-height:0!important;max-height:none!important;
- margin:0!important;padding:13px 14px 15px!important;overflow:visible!important;
-}
-body.alola-page #habitatList .al-time{display:inline-flex!important;width:max-content!important;max-width:100%;margin:0 0 7px!important}
-body.alola-page #habitatList .al-habitat h3{margin:0 0 10px!important;line-height:1.15!important;overflow-wrap:anywhere}
-body.alola-page #habitatList .al-species{
- display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
- align-items:stretch!important;gap:6px!important;width:100%!important;min-width:0!important;
-}
-body.alola-page #habitatList .al-chip{
- display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
- gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;
- min-height:38px!important;height:auto!important;max-height:none!important;
- margin:0!important;padding:4px 7px!important;overflow:hidden!important;
- border-radius:9px!important;white-space:normal!important;overflow-wrap:anywhere!important;
- font-size:clamp(10px,2.8vw,12px)!important;line-height:1.2!important;
-}
-body.alola-page #habitatList .al-chip img{
- display:block!important;position:static!important;flex:0 0 27px!important;
- width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;
- max-width:27px!important;max-height:27px!important;margin:0!important;padding:0!important;
- object-fit:contain!important;border-radius:50%!important;
-}
-body.alola-page #habitatList .al-chip:not(:has(img)){grid-column:1/-1!important;min-height:32px!important}
-body.alola-page .al-nav{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
-body.alola-page .al-section,body.alola-page .al-story,body.alola-page .al-route{min-width:0}
-@media(max-width:420px){
- body.alola-page .al-wrap{width:calc(100% - 22px)}
- body.alola-page #habitatList{gap:9px}
- body.alola-page #habitatList>.al-habitat>img{height:112px!important}
- body.alola-page #habitatList>.al-habitat>div{padding:11px 11px 12px!important}
- body.alola-page #habitatList .al-habitat h3{font-size:1rem!important}
- body.alola-page #habitatList .al-species{gap:5px!important}
- body.alola-page #habitatList .al-chip{min-height:35px!important;padding:3px 5px!important;font-size:10px!important}
- body.alola-page #habitatList .al-chip img{flex-basis:24px!important;width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;max-width:24px!important;max-height:24px!important}
-}
-@media(max-width:340px){
- body.alola-page #habitatList .al-species{grid-template-columns:1fr!important}
- body.alola-page #habitatList .al-chip:not(:has(img)){grid-column:auto!important}
-}
+/* GO NEXUS · GO TOUR ALOLA
+   Camada final de direção visual: hierarquia, ritmo, largura e responsividade.
+   Mantém o conteúdo e os componentes existentes; normaliza a apresentação da página. */
 
-
-/* REFINO FINAL · abertura e encerramento do especial GO Tour */
+body.alola-page{
+  --al-space-1:6px;
+  --al-space-2:10px;
+  --al-space-3:16px;
+  --al-space-4:24px;
+  --al-space-5:36px;
+  --al-space-6:52px;
+  padding-bottom:88px!important;
+  overflow-x:clip;
+}
+body.alola-page .al-wrap{
+  width:min(1160px,calc(100% - 40px));
+  min-width:0;
+}
+body.alola-page :is(.al-countdown,.al-hero,.al-story,.al-route,.al-nav,.al-section,.al-footer){
+  min-width:0;
+}
+body.alola-page .al-breadcrumb{
+  margin:14px 0 12px;
+  font-size:.68rem;
+  line-height:1.4;
+}
 body.alola-page .al-countdown{
-  margin:12px 0 10px;
-  border-radius:18px;
-  box-shadow:0 8px 24px #123b4518;
-}
-body.alola-page .al-footer{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:10px 18px;
-  padding:18px 4px 22px;
-  border-top:1px solid #d8cfb7;
-  line-height:1.55;
+  gap:24px;
+  margin:0 0 14px;
+  padding:16px 22px;
+  border:1px solid #b9d8ca;
+  border-radius:16px;
+  background:linear-gradient(110deg,#103d4b,#0b2d3b);
+  box-shadow:0 8px 22px #123b4516;
 }
-body.alola-page .al-footer span:last-child{
+body.alola-page .al-countdown-copy{gap:4px}
+body.alola-page .al-countdown-copy strong{font-size:1.08rem}
+body.alola-page .al-countdown-date{font-size:.68rem}
+body.alola-page .al-countdown-clock{gap:clamp(8px,1.5vw,17px)}
+body.alola-page .al-countdown-clock b{font-size:clamp(1.7rem,3vw,2.25rem)}
+body.alola-page .al-hero{
+  width:100%;
+  max-width:none;
+  min-height:clamp(540px,62vw,700px);
+  margin:0 0 28px;
+  border-radius:22px;
+}
+body.alola-page .al-hero:before{background-position:center 48%;background-size:cover}
+body.alola-page .al-hero:after{
+  background:linear-gradient(90deg,#052c3def 0%,#052c3d9c 38%,#052c3d08 78%),
+             linear-gradient(0deg,#052c3db8 0%,transparent 58%);
+}
+body.alola-page .al-hero-copy{
   display:flex;
-  flex-wrap:wrap;
-  gap:6px 10px;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  min-height:inherit;
+  max-width:720px;
+  padding:clamp(32px,5vw,66px);
 }
-body.alola-page go-nexus-footer{
-  display:block;
-  margin-top:-22px;
+body.alola-page .al-kicker{font-size:.68rem}
+body.alola-page .al-hero h1{
+  margin:20px 0 14px!important;
+  font-size:clamp(4rem,8vw,7.3rem)!important;
+  line-height:.82;
 }
+body.alola-page .al-lede{max-width:500px;font-size:1rem;line-height:1.58}
+body.alola-page .al-pills{gap:7px;margin-top:20px}
+body.alola-page .al-pills span{font-size:.68rem;padding:8px 11px}
+body.alola-page .al-actions{gap:10px;margin-top:22px}
+body.alola-page .al-btn{min-height:46px;padding:0 18px;font-size:.78rem}
+body.alola-page .al-story{
+  grid-template-columns:minmax(0,1.08fr) minmax(260px,.82fr);
+  gap:clamp(20px,3vw,34px);
+  align-items:center;
+  margin:0 0 30px;
+  padding:clamp(22px,3.5vw,38px);
+  border-radius:22px;
+}
+body.alola-page .al-story-copy{min-width:0}
+body.alola-page .al-story h2{
+  max-width:560px;
+  margin:0 0 12px!important;
+  font-size:clamp(2rem,3.5vw,3rem)!important;
+  line-height:.98;
+}
+body.alola-page .al-story p{font-size:.9rem;line-height:1.68}
+body.alola-page .al-story-art{height:260px;max-width:100%;object-fit:contain}
+body.alola-page .al-route{margin:0 0 28px;padding:4px 0 0}
+body.alola-page .al-route-head{margin-bottom:18px}
+body.alola-page .al-route-head h2{
+  font-size:clamp(1.8rem,3.4vw,2.8rem);
+  line-height:1;
+}
+body.alola-page .al-route-head p{font-size:.82rem;line-height:1.6}
+body.alola-page .al-route-grid{gap:12px}
+body.alola-page .al-route-stop{padding:0 8px 14px}
+body.alola-page .al-route-stop img{width:clamp(110px,12vw,156px);height:clamp(110px,12vw,156px)}
+body.alola-page .al-route-stop strong{font-size:.86rem}
+body.alola-page .al-nav{
+  position:sticky;
+  top:0;
+  z-index:30;
+  display:flex;
+  gap:7px;
+  margin:0 0 28px;
+  padding:10px;
+  border:1px solid #e1d8c2;
+  border-radius:16px;
+  background:#f7f0dff2;
+  box-shadow:0 8px 22px #174b3a10;
+  backdrop-filter:blur(14px);
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+}
+body.alola-page .al-nav a{padding:9px 13px;font-size:.68rem;white-space:nowrap}
+body.alola-page .al-chapter{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:38px 0 13px;
+}
+body.alola-page .al-chapter b{width:34px;height:34px;font-size:.68rem}
+body.alola-page .al-chapter span{font-size:.63rem;letter-spacing:.13em;line-height:1.45}
+body.alola-page .al-section{
+  margin:0 0 26px;
+  padding:clamp(20px,3vw,34px);
+  border-radius:22px;
+}
+body.alola-page .al-head{
+  align-items:end;
+  gap:22px;
+  margin-bottom:20px;
+}
+body.alola-page .al-head h2{
+  font-size:clamp(1.8rem,3.5vw,2.8rem)!important;
+  line-height:.98;
+}
+body.alola-page .al-head p{max-width:390px;font-size:.8rem;line-height:1.6}
+body.alola-page .al-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body.alola-page .al-card{min-width:0;padding:18px;border-radius:16px}
+body.alola-page .al-card small{font-size:.6rem}
+body.alola-page .al-card h3{font-size:1.08rem!important;line-height:1.12}
+body.alola-page .al-card p{font-size:.76rem;line-height:1.55}
+body.alola-page .al-card .art{height:132px}
+body.alola-page .al-habitat{
+  display:grid!important;
+  grid-template-columns:minmax(180px,.42fr) minmax(0,1fr)!important;
+  gap:0!important;
+  padding:0!important;
+  margin:0 0 12px!important;
+  border-radius:17px!important;
+  overflow:hidden!important;
+}
+body.alola-page #habitatList{display:grid;gap:0}
+body.alola-page .al-habitat>img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:205px!important;
+  max-height:none!important;
+  object-fit:cover!important;
+}
+body.alola-page .al-habitat>div{padding:19px 20px!important;min-width:0}
+body.alola-page .al-habitat h3{font-size:1.18rem!important;line-height:1.15}
+body.alola-page .al-species{display:flex!important;flex-wrap:wrap;gap:6px!important}
+body.alola-page .al-chip{
+  display:flex!important;
+  align-items:center!important;
+  width:auto!important;
+  min-height:34px!important;
+  max-width:100%!important;
+  padding:4px 8px 4px 5px!important;
+  border-radius:99px!important;
+  font-size:.66rem!important;
+  line-height:1.2!important;
+}
+body.alola-page .al-chip img{
+  flex:0 0 25px!important;
+  width:25px!important;height:25px!important;
+  min-width:25px!important;min-height:25px!important;
+  max-width:25px!important;max-height:25px!important;
+}
+body.alola-page .al-chip:not(:has(img)){width:100%!important;border-radius:9px!important}
+body.alola-page .al-raid-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body.alola-page .al-raid{min-width:0;padding:16px;border-radius:16px}
+body.alola-page .al-poke{min-width:0;flex:1 1 145px;font-size:.7rem}
+body.alola-page .al-poke img{flex:none;width:38px;height:38px}
+body.alola-page .al-ticket{grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:22px;border-radius:18px}
+body.alola-page .al-ticket h3{font-size:1.35rem!important}
+body.alola-page .al-ticket p{font-size:.78rem;line-height:1.58}
+body.alola-page .al-checklist{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body.alola-page .al-check{min-width:0;padding:11px;font-size:.74rem;line-height:1.45}
+body.alola-page .al-footer{
+  display:flex;
+  justify-content:space-between;
+  gap:10px 18px;
+  margin:30px 0 0;
+  padding:18px 4px 24px;
+  border-top:1px solid #d8cfb7;
+  font-size:.68rem;
+  line-height:1.5;
+}
+body.alola-page .al-footer span:last-child{display:flex;flex-wrap:wrap;gap:6px 10px}
+body.alola-page go-nexus-footer{display:block;margin-top:0}
+body.alola-page .gn-back-to-top{right:16px;bottom:96px}
+
+/* Tablets: duas colunas sem comprimir texto ou ilustrações. */
+@media(min-width:761px) and (max-width:1020px){
+  body.alola-page .al-wrap{width:calc(100% - 32px)}
+  body.alola-page .al-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.alola-page .al-story{grid-template-columns:1fr .8fr}
+  body.alola-page .al-habitat{grid-template-columns:155px minmax(0,1fr)!important}
+  body.alola-page .al-habitat>img{min-height:190px!important}
+}
+
+/* Mobile: uma coluna para conteúdo editorial e ritmo vertical uniforme. */
 @media(max-width:760px){
+  body.alola-page{padding-bottom:88px!important}
+  body.alola-page .al-wrap{width:calc(100% - 28px);max-width:620px}
+  body.alola-page .al-breadcrumb{margin:9px 1px 10px;font-size:.62rem;white-space:nowrap;overflow:hidden}
   body.alola-page .al-countdown{
     display:grid;
-    gap:12px;
-    margin:9px 0 8px;
-    padding:14px 15px 15px;
-    border-radius:15px;
+    gap:11px;
+    margin:0 0 10px;
+    padding:13px 15px 14px;
+    border-radius:14px;
   }
-  body.alola-page .al-countdown-copy{gap:3px}
-  body.alola-page .al-countdown-kicker{font-size:.58rem}
-  body.alola-page .al-countdown-copy strong{font-size:1rem}
-  body.alola-page .al-countdown-date{font-size:.62rem}
-  body.alola-page .al-countdown-clock{gap:4px}
-  body.alola-page .al-countdown-clock b{font-size:clamp(1.55rem,7.6vw,2rem)}
-  body.alola-page .al-countdown-clock span{font-size:.5rem}
-  body.alola-page .al-hero{margin-top:0;min-height:clamp(570px,76svh,660px)}
-  body.alola-page .al-hero-copy{padding:0 20px 25px}
+  body.alola-page .al-countdown-kicker{font-size:.56rem}
+  body.alola-page .al-countdown-copy strong{font-size:.96rem}
+  body.alola-page .al-countdown-date{font-size:.61rem}
+  body.alola-page .al-countdown-clock{justify-content:space-between;gap:4px}
+  body.alola-page .al-countdown-clock div{min-width:0;flex:1}
+  body.alola-page .al-countdown-clock b{font-size:clamp(1.5rem,7.5vw,2rem)}
+  body.alola-page .al-countdown-clock span{font-size:.48rem}
+  body.alola-page .al-hero{
+    width:100vw;
+    min-height:clamp(570px,78svh,680px);
+    margin:0 0 18px;
+    border-radius:0;
+  }
+  body.alola-page .al-hero:before{background-size:cover;background-position:57% 40%}
+  body.alola-page .al-hero:after{
+    background:linear-gradient(180deg,#052c3d00 8%,#052c3d28 34%,#052c3dcf 65%,#052c3df7 100%);
+  }
+  body.alola-page .al-hero-copy{
+    min-height:inherit;
+    justify-content:flex-end;
+    padding:0 22px 28px;
+  }
+  body.alola-page .al-kicker{font-size:.57rem;letter-spacing:.13em}
   body.alola-page .al-hero h1{
-    max-width:100%;
-    font-size:clamp(3.05rem,14.2vw,4.35rem)!important;
-    line-height:.86;
-    letter-spacing:-.075em;
     margin:13px 0 10px!important;
+    font-size:clamp(3.3rem,15vw,5.1rem)!important;
+    line-height:.84;
+    letter-spacing:-.08em;
   }
-  body.alola-page .al-kicker{font-size:.58rem;letter-spacing:.13em}
-  body.alola-page .al-lede{max-width:340px;font-size:.84rem;line-height:1.5}
-  body.alola-page .al-pills{max-width:360px}
-  body.alola-page .al-actions{grid-template-columns:1fr 1fr;gap:8px}
-  body.alola-page .al-btn{min-height:44px;padding:0 10px;font-size:.68rem}
-  /* Cartões finais em coluna única: sem espaço vazio à direita */
-  body.alola-page main>.al-section:last-of-type .al-grid{
+  body.alola-page .al-lede{max-width:360px;font-size:.84rem;line-height:1.48}
+  body.alola-page .al-pills{gap:5px;margin-top:13px}
+  body.alola-page .al-pills span{padding:6px 8px;font-size:.56rem}
+  body.alola-page .al-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
+  body.alola-page .al-btn{min-height:44px;padding:0 9px;font-size:.66rem;text-align:center}
+  body.alola-page .al-story{
+    grid-template-columns:1fr;
+    gap:10px;
+    margin-bottom:22px;
+    padding:17px;
+    border-radius:17px;
+  }
+  body.alola-page .al-story-art{order:-1;width:100%;height:145px;object-fit:contain}
+  body.alola-page .al-story h2{font-size:1.9rem!important;margin-bottom:8px!important}
+  body.alola-page .al-story p{font-size:.78rem;line-height:1.52}
+  body.alola-page .al-story p+p{margin-top:8px!important}
+  body.alola-page .al-route{margin:0 0 20px;padding:0}
+  body.alola-page .al-route-head{display:block;margin-bottom:12px}
+  body.alola-page .al-route-head h2{font-size:1.75rem;line-height:.98}
+  body.alola-page .al-route-head p{margin-top:7px;font-size:.73rem;line-height:1.5}
+  body.alola-page .al-route-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  body.alola-page .al-route-grid:before{display:none}
+  body.alola-page .al-route-stop{
+    padding:8px 6px 11px;
+    border:1px solid #ddd6bf;
+    border-radius:14px;
+    background:#fff9eb;
+  }
+  body.alola-page .al-route-stop img{width:100%;height:105px;max-width:125px}
+  body.alola-page .al-route-stop b{width:25px;height:25px;margin:-5px 0 5px;font-size:.6rem}
+  body.alola-page .al-route-stop strong{font-size:.7rem;line-height:1.15}
+  body.alola-page .al-route-stop small{font-size:.56rem}
+  body.alola-page .al-nav{
+    top:0;
+    gap:6px;
+    margin:0 -2px 21px;
+    padding:7px;
+    border-radius:13px;
+  }
+  body.alola-page .al-nav a{padding:8px 11px;font-size:.62rem}
+  body.alola-page .al-chapter{gap:9px;margin:27px 0 10px}
+  body.alola-page .al-chapter b{width:29px;height:29px;font-size:.6rem}
+  body.alola-page .al-chapter span{font-size:.55rem;letter-spacing:.09em}
+  body.alola-page .al-section{
+    margin:0 0 18px;
+    padding:17px 14px;
+    border-radius:17px;
+  }
+  body.alola-page .al-head{display:block;margin-bottom:13px}
+  body.alola-page .al-head h2{font-size:1.8rem!important;line-height:.98}
+  body.alola-page .al-head p{margin-top:7px;font-size:.73rem;line-height:1.5}
+  body.alola-page .al-grid{grid-template-columns:1fr;gap:9px}
+  body.alola-page .al-card{padding:15px;border-radius:14px}
+  body.alola-page .al-card small{font-size:.56rem}
+  body.alola-page .al-card h3{font-size:1rem!important;line-height:1.12;margin:7px 0 5px!important}
+  body.alola-page .al-card p{font-size:.73rem;line-height:1.5}
+  body.alola-page .al-card .art{height:112px;margin-top:7px}
+  body.alola-page .al-habitat{
     grid-template-columns:1fr!important;
-    gap:9px;
+    gap:0!important;
+    margin-bottom:9px!important;
+    border-radius:14px!important;
   }
-  body.alola-page main>.al-section:last-of-type .al-card{
-    padding:15px 16px;
+  body.alola-page .al-habitat>img{
+    width:100%!important;
+    height:128px!important;
+    min-height:128px!important;
+    max-height:128px!important;
+    object-fit:cover!important;
   }
+  body.alola-page .al-habitat>div{padding:12px 12px 14px!important}
+  body.alola-page .al-habitat h3{font-size:1.03rem!important;margin:0 0 8px!important}
+  body.alola-page .al-time{font-size:.58rem;padding:5px 8px;margin-bottom:7px}
+  body.alola-page .al-species{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+  body.alola-page .al-chip{
+    width:100%!important;
+    min-height:35px!important;
+    gap:5px!important;
+    padding:4px 6px!important;
+    border-radius:9px!important;
+    font-size:.59rem!important;
+  }
+  body.alola-page .al-chip img{
+    flex:0 0 23px!important;
+    width:23px!important;height:23px!important;
+    min-width:23px!important;min-height:23px!important;
+    max-width:23px!important;max-height:23px!important;
+  }
+  body.alola-page .al-chip:not(:has(img)){grid-column:1/-1!important}
+  body.alola-page .al-note{font-size:.65rem;line-height:1.45}
+  body.alola-page .al-tabs{gap:5px;margin-bottom:10px}
+  body.alola-page .al-tab{min-height:34px;padding:0 10px;font-size:.64rem}
+  body.alola-page .al-raid-grid{grid-template-columns:1fr;gap:9px}
+  body.alola-page .al-raid{padding:13px;border-radius:14px}
+  body.alola-page .al-raid h3{font-size:.88rem!important}
+  body.alola-page .al-pokemon-row{gap:6px}
+  body.alola-page .al-poke{flex:1 1 135px;padding:6px;font-size:.64rem}
+  body.alola-page .al-poke img{width:32px;height:32px}
+  body.alola-page .al-ticket{grid-template-columns:1fr;gap:12px;padding:15px;border-radius:15px}
+  body.alola-page .al-ticket h3{font-size:1.15rem!important}
+  body.alola-page .al-ticket p{font-size:.72rem;line-height:1.5}
+  body.alola-page .al-ticket .price{font-size:1rem;white-space:normal}
+  body.alola-page .al-checklist{grid-template-columns:1fr;gap:6px}
+  body.alola-page .al-check{padding:9px;font-size:.68rem;line-height:1.4}
+  body.alola-page .al-check input{width:17px;height:17px}
+  body.alola-page .al-progress-meta{font-size:.65rem}
   body.alola-page .al-footer{
     display:grid;
     grid-template-columns:1fr;
-    gap:8px;
-    margin-top:18px;
-    padding:15px 3px 20px;
-    font-size:.65rem;
+    gap:7px;
+    margin:22px 0 0;
+    padding:15px 3px 19px;
+    font-size:.64rem;
   }
   body.alola-page .al-footer span:last-child{gap:5px 9px}
-  body.alola-page go-nexus-footer{margin-top:-28px}
+  body.alola-page go-nexus-footer{margin-top:0}
+  body.alola-page .gn-back-to-top{right:12px;bottom:94px}
+}
+
+/* Pequenos aparelhos: preservar leitura, sem comprimir cartões. */
+@media(max-width:380px){
+  body.alola-page .al-wrap{width:calc(100% - 22px)}
+  body.alola-page .al-hero{min-height:570px}
+  body.alola-page .al-hero h1{font-size:3.2rem!important}
+  body.alola-page .al-pills span{font-size:.53rem}
+  body.alola-page .al-route-stop img{height:90px}
+  body.alola-page .al-species{grid-template-columns:1fr!important}
+  body.alola-page .al-chip:not(:has(img)){grid-column:auto!important}
+}
+
+/* Acessibilidade e estados de foco */
+body.alola-page :is(.al-nav a,.al-btn,.al-tab,.al-route-stop,.al-footer a):focus-visible{
+  outline:3px solid #0c827b;
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  body.alola-page *,body.alola-page *::before,body.alola-page *::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
 }

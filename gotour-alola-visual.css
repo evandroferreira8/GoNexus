@@ -218,3 +218,77 @@ html,body{max-width:100%;overflow-x:clip}
   .al-habitat{grid-template-columns:92px minmax(0,1fr)}
   .al-hero h1{font-size:3.15rem!important}
 }
+
+/* CORREÇÃO DE EMERGÊNCIA · cartões de habitat e imagens */
+.al-habitat{
+ display:block!important;
+ min-width:0!important;
+ overflow:hidden!important;
+}
+.al-habitat>img{
+ display:block!important;
+ width:100%!important;
+ height:clamp(90px,18vw,150px)!important;
+ min-height:0!important;
+ max-height:150px!important;
+ padding:0!important;
+ margin:0!important;
+ object-fit:cover!important;
+ object-position:center 48%!important;
+ border-radius:0!important;
+}
+.al-habitat>div{
+ display:block!important;
+ min-width:0!important;
+ padding:14px 16px 16px!important;
+}
+.al-species{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:start!important;
+ gap:6px!important;
+ min-width:0!important;
+}
+.al-chip{
+ display:flex!important;
+ flex:initial!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:40px!important;
+ height:auto!important;
+ max-width:100%!important;
+ padding:5px 8px!important;
+ border-radius:10px!important;
+ overflow:hidden!important;
+ white-space:normal!important;
+ line-height:1.2!important;
+}
+.al-chip img{
+ display:block!important;
+ flex:0 0 28px!important;
+ width:28px!important;
+ min-width:28px!important;
+ max-width:28px!important;
+ height:28px!important;
+ min-height:28px!important;
+ max-height:28px!important;
+ margin:0!important;
+ padding:0!important;
+ object-fit:contain!important;
+ border-radius:50%!important;
+}
+.al-habitat .al-time{display:inline-flex!important;width:max-content!important;max-width:100%}
+@media(max-width:760px){
+ .al-habitat{display:block!important}
+ .al-habitat>img{height:104px!important;min-height:104px!important;max-height:104px!important}
+ .al-habitat>div{padding:11px 12px 13px!important}
+ .al-habitat h3{font-size:1.05rem!important;line-height:1.15!important;margin:0 0 8px!important}
+ .al-species{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+ .al-chip{min-height:36px!important;padding:4px 6px!important;font-size:.61rem!important}
+ .al-chip img{flex-basis:24px!important;width:24px!important;min-width:24px!important;height:24px!important;min-height:24px!important;max-height:24px!important}
+}
+@media(max-width:380px){
+ .al-species{grid-template-columns:1fr!important}
+}

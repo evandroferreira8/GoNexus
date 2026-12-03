@@ -91,8 +91,8 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 @media(prefers-reduced-motion:no-preference){.al-hero{animation:al-in .65s ease both}@keyframes al-in{from{opacity:.4;transform:translateY(9px)}to{opacity:1;transform:none}}}
 
 /* Destaque dos Pikachu com trajes */
-.al-costume-figure{margin:0;overflow:hidden;border:1px solid #d8e1d7;border-radius:14px;background:#fff}
-.al-costume-figure img{display:block;width:100%;height:auto;object-fit:contain}
+.al-costume-figure{width:min(100%,319px);margin:0 auto;overflow:hidden;border:1px solid #d8e1d7;border-radius:14px;background:#fff}
+.al-costume-figure img{display:block;width:100%;max-width:319px;height:auto;object-fit:contain;image-rendering:auto}
 .al-costume-figure figcaption{padding:10px 14px;color:#58717a;font-size:.72rem;line-height:1.45}
 /* Contagem regressiva GO Tour */
 .al-countdown{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:10px 0 16px;padding:17px 22px;border:1px solid #b7d8ca;border-radius:15px;background:linear-gradient(110deg,#103d4b,#0b2d3b);color:#fff;box-shadow:0 10px 28px #123b4520}

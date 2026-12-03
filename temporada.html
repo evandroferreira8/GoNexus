@@ -202,6 +202,25 @@ body.season-page{background:#f4f1e7;color:#19334b}
 .sd-share-feedback{color:#55746f;font-size:.7rem;font-weight:750}
 @media(max-width:760px){.sd-share-row{margin:-3px 0 15px;align-items:flex-start;flex-direction:column;gap:6px}.sd-share-button{width:100%}}
 
+
+/* Ação de compartilhar integrada ao título da seção */
+#pesquisa-campo .sd-research-heading{align-items:center}
+#pesquisa-campo .sd-research-title{min-width:0;flex:1}
+.sd-research-title-line{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.sd-research-title-line h2{margin:5px 0 0!important}
+.sd-research-heading .sd-share-button{flex:0 0 auto;min-height:34px;padding:0 11px;border-color:#cbd9d1;border-radius:5px;background:#f4f6ef;font-size:.66rem}
+.sd-research-heading .sd-share-button:hover{background:#e8f0e8}
+.sd-research-heading .sd-share-button span:first-child{font-size:.9rem}
+.sd-share-feedback{display:block;min-height:0;margin-top:4px;font-size:.64rem}
+.sd-share-feedback:empty{display:none}
+@media(max-width:760px){
+ #pesquisa-campo .sd-research-heading{display:block}
+ .sd-research-title-line{justify-content:space-between;gap:8px}
+ .sd-research-title-line h2{font-size:1.55rem!important}
+ .sd-research-heading .sd-share-button{min-height:32px;padding:0 9px}
+ .sd-share-label{display:inline}
+}
+
 </style>
 </head>
 <body class="season-page" data-studio-page>
@@ -266,8 +285,7 @@ body.season-page{background:#f4f1e7;color:#19334b}
 </section>
 
 <section class="sd-section" id="pesquisa-campo">
-<header class="sd-section-head"><div><span class="sd-eyebrow">DEZEMBRO DE 2026 — FEVEREIRO DE 2027</span><h2>Pesquisa de Campo sazonal</h2></div><p>Confira as tarefas disponíveis durante Destinos dos Sonhos. Toque em cada categoria para consultar os objetivos.</p></header>
-<div class="sd-share-row"><button class="sd-share-button" type="button" id="shareResearchLink"><span aria-hidden="true">↗</span> Compartilhar esta seção</button><span class="sd-share-feedback" id="shareResearchFeedback" role="status" aria-live="polite"></span></div>
+<header class="sd-section-head sd-research-heading"><div class="sd-research-title"><span class="sd-eyebrow">DEZEMBRO DE 2026 — FEVEREIRO DE 2027</span><div class="sd-research-title-line"><h2>Pesquisa de Campo sazonal</h2><button class="sd-share-button" type="button" id="shareResearchLink" aria-label="Compartilhar link da Pesquisa de Campo" title="Compartilhar link desta seção"><span aria-hidden="true">↗</span><span class="sd-share-label">Compartilhar</span></button></div><span class="sd-share-feedback" id="shareResearchFeedback" role="status" aria-live="polite"></span></div><p>Confira as tarefas disponíveis durante Destinos dos Sonhos. Toque em cada categoria para consultar os objetivos.</p></header>
 <div class="sd-research-grid">
 <details class="sd-research-card" open><summary><span>Captura</span><small>7 tarefas</small></summary><ul>
 <li data-rewards="129,759,767">Capture 7 Pokémon</li><li data-rewards="147,371,610">Capture um Pokémon do tipo Dragão</li><li data-rewards="54,119,183,216,271,434,510,554,692,702,742,928">Capture 7 espécies diferentes de Pokémon</li><li data-rewards="52,161,216,234,506,572,831">Capture 10 Pokémon do tipo Normal</li><li data-rewards="37,60,278,449,459,524,582">Capture 5 Pokémon com clima favorável</li><li data-rewards="16,84,193,278,519,527,731">Capture 10 Pokémon do tipo Voador</li><li data-rewards="220,361,363,459,582">Capture 10 Pokémon do tipo Gelo</li>

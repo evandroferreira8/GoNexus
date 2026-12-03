@@ -90,6 +90,10 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 }
 @media(prefers-reduced-motion:no-preference){.al-hero{animation:al-in .65s ease both}@keyframes al-in{from{opacity:.4;transform:translateY(9px)}to{opacity:1;transform:none}}}
 
+/* Destaque dos Pikachu com trajes */
+.al-costume-figure{margin:0;overflow:hidden;border:1px solid #d8e1d7;border-radius:14px;background:#fff}
+.al-costume-figure img{display:block;width:100%;height:auto;object-fit:contain}
+.al-costume-figure figcaption{padding:10px 14px;color:#58717a;font-size:.72rem;line-height:1.45}
 /* Contagem regressiva GO Tour */
 .al-countdown{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:10px 0 16px;padding:17px 22px;border:1px solid #b7d8ca;border-radius:15px;background:linear-gradient(110deg,#103d4b,#0b2d3b);color:#fff;box-shadow:0 10px 28px #123b4520}
 .al-countdown-copy{display:grid;gap:4px;min-width:0}
@@ -213,7 +217,7 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
   <a class="al-route-stop" href="#habitats"><img src="https://lh3.googleusercontent.com/h05c7l_mb39OlDfCLePcRFvCzXzbov-1dYk2Xt9QGKYGYBo9Hdx6RzY7CkXx8uhQ5QN3T3iI8csQpX8Rb_zsW5rwaHaFxf-TkSzS04NBAdA=s0-e365" alt="" loading="lazy"><b>04</b><strong>Quiosque de Surfe</strong><small>13H · 17H</small></a>
  </div>
 </section>
-<nav class="al-nav" aria-label="Navegação do evento"><a href="#novidades">Estreias</a><a href="#habitats">Ilhas</a><a href="#ovos">Ovos</a><a href="#pesquisa">Missões</a><a href="#reides">Reides</a><a href="#bonus">Bônus</a><a href="#ingresso">Seu caminho</a><a href="#checklist">Preparação</a></nav>
+<nav class="al-nav" aria-label="Navegação do evento"><a href="#novidades">Estreias</a><a href="#habitats">Ilhas</a><a href="#ovos">Ovos</a><a href="#pesquisa">Missões</a><a href="#pikachu-trajes">Pikachu</a><a href="#reides">Reides</a><a href="#bonus">Bônus</a><a href="#ingresso">Seu caminho</a><a href="#checklist">Preparação</a></nav>
 
 <div class="al-chapter"><b>02</b><span>Novos encontros · o que muda em Alola</span></div>
 <section class="al-section dark" id="novidades">
@@ -262,6 +266,16 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 </div>
 </section>
 
+<div class="al-chapter"><b>05</b><span>Encontros especiais · Pikachu com trajes</span></div>
+<section class="al-section al-costume-section" id="pikachu-trajes">
+<header class="al-head"><div><span class="al-eyebrow">ENCONTROS E REIDES</span><h2>Pikachu chega em clima de aventura</h2></div><p>Os quatro Pikachu com trajes inspirados nos personagens Elio e Selene, de Pokémon Sun e Pokémon Moon, estarão disponíveis durante o GO Tour: Alola Global.</p></header>
+<figure class="al-costume-figure">
+<img src="assets/pikachu-alola-trajes.jpg" alt="Quatro Pikachu usando trajes inspirados em Elio e Selene, com diferentes chapéus e acessórios." loading="lazy">
+<figcaption>Quatro estilos de Pikachu inspirados nos protagonistas de Pokémon Sun e Pokémon Moon.</figcaption>
+</figure>
+<p class="al-note">Fique de olho nos encontros durante o evento. Os Pikachu com trajes também aparecem na programação de Reides indicada nesta página.</p>
+</section>
+
 <div class="al-chapter"><b>06</b><span>Quando os ginásios chamam · Reides</span></div>
 <section class="al-section" id="reides">
 <header class="al-head"><div><span class="al-eyebrow">BATALHAS EM GINÁSIOS</span><h2>Reides de sábado e domingo</h2></div><p>Os Pokémon de Reide mudam entre os dois dias. Confira os lendários e os Pikachu com trajes temáticos.</p></header>
@@ -301,13 +315,13 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 <div class="al-chapter"><b>08</b><span>Escolha seu caminho · Sol ou Lua</span></div>
 <section class="al-section dark" id="ingresso">
 <header class="al-head"><div><span class="al-eyebrow">EXPERIÊNCIA APRIMORADA</span><h2>O que o ingresso desbloqueia</h2></div><p>O evento global é gratuito. O ingresso opcional acrescenta pesquisas, bônus e chances maiores de encontros Brilhantes.</p></header>
-<div class="al-ticket"><div><h3>Ingresso GO Tour: Alola Global</h3><p>Pesquisa magistral de Poipole Brilhante, pesquisa temporária com escolha entre Versão Sol e Versão Lua, maior chance de Brilhantes, Incenso com duração dobrada e até nove Passes de Reide gratuitos por dia.</p><p style="margin-top:8px">A pesquisa temporária de versão fica disponível de sábado, 27/02, às 10h, até domingo, 28/02, às 17h59.</p></div><div class="price">US$ 14,99*<br><a class="al-btn primary" style="margin-top:10px" href="https://store.pokemongo.com/" target="_blank" rel="noopener noreferrer">Ver loja oficial ↗</a></div></div>
+<div class="al-ticket"><div><h3>Ingresso GO Tour: Alola Global</h3><p>Pesquisa magistral de Poipole Brilhante, pesquisa temporária com escolha entre Versão Sol e Versão Lua, maior chance de Brilhantes, Incenso com duração dobrada e até nove Passes de Reide gratuitos por dia.</p><p style="margin-top:8px">A pesquisa temporária de versão fica disponível de sábado, 27/02, às 10h, até domingo, 28/02, às 17h59.</p></div><div class="price">R$ 28,90<br><a class="al-btn primary" style="margin-top:10px" href="https://store.pokemongo.com/" target="_blank" rel="noopener noreferrer">Ver loja oficial ↗</a></div></div>
 <div class="al-grid" style="margin-top:12px">
 <article class="al-card night"><small>VERSÃO SOL</small><h3>Solgaleo com Fundo Especial</h3><p>Insígnia Versão Sol. O Efeito de Aventura de Solaraço de Necrozma com Juba Crepúsculo dura duas vezes mais e você recebe cinco doces adicionais por Reides de Solgaleo.</p><img class="art" loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/791.png" alt="Solgaleo"></article>
 <article class="al-card night"><small>VERSÃO LUA</small><h3>Lunala com Fundo Especial</h3><p>Insígnia Versão Lua. O Efeito de Aventura de Feixe Espectral de Necrozma com Asas Alvorada dura duas vezes mais e você recebe cinco doces adicionais por Reides de Lunala.</p><img class="art" loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/792.png" alt="Lunala"></article>
 <article class="al-card night"><small>INCENSO</small><h3>Unown A, L, M, N, O, S e U</h3><p>Encontros de Incenso, incluindo Incenso de Aventura Diária, estarão disponíveis para titulares de ingresso.</p><img class="art" loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/201.png" alt="Unown"></article>
 </div>
-<p class="al-note" style="color:#b7d0d1">*Preço anunciado: US$ 14,99 ou valor equivalente na moeda local. Consulte a Loja online para o preço vigente no Brasil. A chance de encontrar Brilhantes aumenta, mas não há garantia de encontro.</p>
+<p class="al-note" style="color:#b7d0d1">Preço do ingresso informado na divulgação em português: R$ 28,90. A chance de encontrar Pokémon Brilhantes aumenta, mas não há garantia de encontro.</p>
 <div class="al-ticket" style="margin-top:12px">
  <div><h3>Uma transformação especial em Alola</h3><p>Quem tiver ingresso também poderá evoluir alguns Pokémon para suas formas de Alola durante os dois dias, entre 0h e 23h59: Pikachu para Raichu de Alola, Exeggcute para Exeggutor de Alola e Cubone para Marowak de Alola.</p></div>
  <div class="price">EXCLUSIVO<br>DO INGRESSO</div>

@@ -1,7 +1,12 @@
 {
   "source": "https://pokemongo.com/pt-BR/news",
-  "updated_at": "2026-12-02T08:02:47+00:00",
+  "updated_at": "2026-12-03T12:40:34+00:00",
   "items": [
+    {
+      "title": "Encontre surpresas festivas durante o evento Festas de fim de ano do Pokémon GO!",
+      "url": "https://pokemongo.com/pt-BR/news/winter-holiday-2026",
+      "image": "https://lh3.googleusercontent.com/DeMWFKDLWkSmVTJCesyqs8nOdymfEpd9mB2nsdCZHHun8SIu8K7zjt7rFVv6KEsiLG5ntO924dy1t8ty96N31ERL4oIxzehGYmkhBrBTWQ"
+    },
     {
       "title": "Celebrem os 10 anos do Pokémon GO em nosso estande na CCXP 2026!",
       "url": "https://pokemongo.com/pt-BR/news/pokemon-go-at-ccxp2026",
@@ -10,7 +15,7 @@
     {
       "title": "Uma experiência de compra de ingressos renovada, bem a tempo para o Pokémon GO Tour: Alola!",
       "url": "https://pokemongo.com/pt-BR/news/live-events-ticketing-improvements-2026",
-      "image": ""
+      "image": "https://lh3.googleusercontent.com/ZD_ZnJIVRb8a2RWD8L9wF4UR3f0fBAT2ZKk9lLB58yOlXhKOrghIstmijArGABhFlVacGQU56R514Pl0NsA9tTqEpGxbIo4D4oipystojQ"
     },
     {
       "title": "Os Pokémon Clones contra-atacam durante o Dia de Reides Especial: Clones!",
@@ -21,11 +26,6 @@
       "title": "O Pokémon Agente Secreto está em uma missão importante. Preparem-se para o Dia de Batalhas Max com Inteleon Gigamax.",
       "url": "https://pokemongo.com/pt-BR/news/gigantamax-inteleon-max-battle-day-2026",
       "image": "https://lh3.googleusercontent.com/888Loq1T5DFCRDq3sK8yLv4eGMtc4A27YQ52O4aTy9epQ0jefToZtmmOWQHg_THwPQtPsj9pVyxl2rXK0Tp-7lCJII4ejpCyH862C_8ifZQ"
-    },
-    {
-      "title": "Preparem-se para o Evento de Celebração de Pokémon Champions!",
-      "url": "https://pokemongo.com/pt-BR/news/pokemon-champions-celebration-event-2026",
-      "image": "https://lh3.googleusercontent.com/9c67O7XVZjVfvANIgmgMm2lqhIXp_5UGC1sYS9TAVvhbzBsE59bsRSS6nR-DSoqylugJSXcvX6RGZvpTRUG5CiL-B1vFOyj9JO4Gq3muoAJW"
     }
   ]
 }

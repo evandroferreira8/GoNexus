@@ -126,6 +126,20 @@ body.season-page{background:#f4f1e7;color:#19334b}
 .gn-back-to-top[hidden]{display:none!important}
 @media(max-width:768px){body.season-page{padding-bottom:80px}.gn-back-to-top{bottom:84px}}
 
+
+/* Pesquisa de Campo sazonal */
+.sd-research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sd-research-card{min-width:0;border:1px solid #cddbd7;border-radius:12px;background:linear-gradient(145deg,#f7f2e4,#e6efeb);overflow:hidden}
+.sd-research-card summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;color:#173e68;font-weight:900;cursor:pointer;list-style:none}
+.sd-research-card summary::-webkit-details-marker{display:none}
+.sd-research-card summary:after{content:"＋";color:#d45f50;font-size:1rem}
+.sd-research-card[open] summary:after{content:"−"}
+.sd-research-card summary span{font-size:1rem}
+.sd-research-card summary small{color:#d45f50;font:800 .62rem var(--gn-code,monospace);letter-spacing:.08em;text-transform:uppercase}
+.sd-research-card ul{display:grid;gap:0;margin:0;padding:0 17px 10px;list-style:none}
+.sd-research-card li{padding:10px 0;border-top:1px solid #cddbd7;color:#506a7d;font-size:.8rem;line-height:1.4}
+.sd-research-note{margin:14px 0 0;color:#60758a;font-size:.72rem;line-height:1.5}
+@media(max-width:760px){.sd-research-grid{grid-template-columns:1fr}.sd-research-card summary{padding:14px}.sd-research-card li{font-size:.78rem}}
 </style>
 </head>
 <body class="season-page" data-studio-page>
@@ -142,7 +156,7 @@ body.season-page{background:#f4f1e7;color:#19334b}
 <div class="sd-hero-actions"><a class="sd-button primary" href="#destaques">Explorar a temporada <span aria-hidden="true">↗</span></a><a class="sd-button secondary" href="eventos.html">Outros eventos</a></div>
 </div>
 </section>
-<nav class="sd-nav" aria-label="Seções da temporada"><a href="#destaques">Destaques</a><a href="#tour">GO Tour: Alola</a><a href="#max">Batalhas Max</a><a href="#comunidade">Dias Comunitários</a><a href="#rotacoes">Rotações sazonais</a></nav>
+<nav class="sd-nav" aria-label="Seções da temporada"><a href="#destaques">Destaques</a><a href="#tour">GO Tour: Alola</a><a href="#max">Batalhas Max</a><a href="#comunidade">Dias Comunitários</a><a href="#rotacoes">Rotações sazonais</a><a href="#pesquisa-campo">Pesquisa de campo</a></nav>
 <section class="sd-section" id="destaques">
 <header class="sd-section-head"><div><span class="sd-eyebrow">O QUE VEM POR AÍ</span><h2>Uma temporada de novas possibilidades</h2></div><p>Reunimos os principais caminhos anunciados para você acompanhar o que merece atenção.</p></header>
 <div class="sd-grid">
@@ -187,6 +201,34 @@ body.season-page{background:#f4f1e7;color:#19334b}
 <article class="sd-rotation-card"><div class="sd-rotation-head"><strong>10 km</strong><span>SINCRONIA DE AVENTURA</span></div><details class="sd-rotation-details"><summary>Ver todos os Pokémon</summary><div class="sd-species-list"><div class="sd-species"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/443.png" alt="Gible"><b>Gible</b></div><div class="sd-species"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/780.png" alt="Drampa"><b>Drampa</b></div><div class="sd-species"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/996.png" alt="Frigibax"><b>Frigibax</b></div></div></details></article>
 <article class="sd-rotation-card"><div class="sd-rotation-head"><strong>7 km</strong><span>PRESENTES DE MATEO</span></div><details class="sd-rotation-details"><summary>Ver todos os Pokémon</summary><div class="sd-species-list"><div class="sd-species"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10229.png" alt="Growlithe de Hisui"><b>Growlithe de Hisui</b></div><div class="sd-species"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10235.png" alt="Sneasel de Hisui"><b>Sneasel de Hisui</b></div><div class="sd-species"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/864.png" alt="Corsola de Galar"><b>Corsola de Galar</b></div></div></details></article></div>
 <p class="sd-rotation-note">As listas representam os encontros anunciados para cada categoria durante a temporada. A disponibilidade e as chances de eclosão podem variar conforme as regras do Pokémon GO.</p>
+</section>
+
+<section class="sd-section" id="pesquisa-campo">
+<header class="sd-section-head"><div><span class="sd-eyebrow">DEZEMBRO DE 2026 — FEVEREIRO DE 2027</span><h2>Pesquisa de Campo sazonal</h2></div><p>Confira as tarefas disponíveis durante Destinos dos Sonhos. Toque em cada categoria para consultar os objetivos.</p></header>
+<div class="sd-research-grid">
+<details class="sd-research-card" open><summary><span>Captura</span><small>7 tarefas</small></summary><ul>
+<li>Capture 7 Pokémon</li><li>Capture um Pokémon do tipo Dragão</li><li>Capture 7 espécies diferentes de Pokémon</li><li>Capture 10 Pokémon do tipo Normal</li><li>Capture 5 Pokémon com clima favorável</li><li>Capture 10 Pokémon do tipo Voador</li><li>Capture 10 Pokémon do tipo Gelo</li>
+</ul></details>
+<details class="sd-research-card" open><summary><span>Arremessos</span><small>8 tarefas</small></summary><ul>
+<li Faça 10 arremessos de bola curva</li><li>Faça 10 arremessos bons</li><li>Faça 2 arremessos excelentes</li><li>Faça 3 arremessos excelentes consecutivos</li><li>Faça 3 arremessos ótimos</li><li>Faça 3 arremessos ótimos consecutivos</li><li>Faça 5 arremessos de bola curva ótimos consecutivos</li><li>Faça 5 arremessos bons</li>
+</ul></details>
+<details class="sd-research-card"><summary><span>Exploração</span><small>6 tarefas</small></summary><ul>
+<li>Explore 2 km</li><li>Choque um Ovo</li><li>Choque 2 Ovos</li><li>Gire 3 Poképaradas ou Ginásios</li><li>Gire 5 Poképaradas ou Ginásios</li><li>Tire uma foto de um Pokémon selvagem</li>
+</ul></details>
+<details class="sd-research-card"><summary><span>Batalhas</span><small>3 tarefas</small></summary><ul>
+<li>Vença uma Reide</li><li>Vença uma Reide de três estrelas ou superior</li><li>Vença 5 Reides</li>
+</ul></details>
+<details class="sd-research-card"><summary><span>Equipe GO Rocket</span><small>1 tarefa</small></summary><ul>
+<li>Derrote um Recruta da Equipe GO Rocket</li>
+</ul></details>
+<details class="sd-research-card"><summary><span>Treinamento</span><small>4 tarefas</small></summary><ul>
+<li>Evolua um Pokémon</li><li>Fortaleça um Pokémon 3 vezes</li><li>Fortaleça um Pokémon 5 vezes</li><li>Fortaleça um Pokémon 7 vezes</li>
+</ul></details>
+<details class="sd-research-card"><summary><span>Companheiro e amizade</span><small>4 tarefas</small></summary><ul>
+<li>Ganhe 2 doces caminhando com seu companheiro</li><li>Ganhe 3 doces caminhando com seu companheiro</li><li>Envie 3 presentes e adicione um adesivo a cada um</li><li>Faça uma troca de Pokémon</li>
+</ul></details>
+</div>
+<p class="sd-research-note">As tarefas e os encontros possíveis correspondem à pesquisa sazonal divulgada para dezembro de 2026 a fevereiro de 2027. As recompensas podem variar conforme a tarefa.</p>
 </section>
 <footer class="sd-footer"><span>GO NEXUS · TEMPORADA DESTINOS DOS SONHOS</span><span><a href="eventos.html">Outros eventos</a> · <a href="agenda.html">Agenda GO</a> · <a href="index.html">Início</a></span></footer>
 </main>

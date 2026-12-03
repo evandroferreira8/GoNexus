@@ -149,6 +149,50 @@ body.season-page{background:#f4f1e7;color:#19334b}
 .sd-research-card li[data-rewards]::marker{color:#d45f50}
 @media(max-width:760px){.sd-reward{width:49px}.sd-reward img{width:43px;height:43px}.sd-reward span{font-size:.54rem}}
 
+
+/* Refinamento visual — Pesquisa de Campo */
+#pesquisa-campo{padding:clamp(18px,3.2vw,34px);background:#fffdf6}
+#pesquisa-campo .sd-section-head{align-items:center;margin-bottom:22px}
+#pesquisa-campo .sd-section-head>div{min-width:0}
+#pesquisa-campo .sd-eyebrow{display:inline-flex;align-items:center;gap:8px}
+#pesquisa-campo .sd-eyebrow:before{content:"";width:18px;height:2px;background:#df725d}
+#pesquisa-campo .sd-section-head h2{font-size:clamp(1.65rem,3.2vw,2.35rem)!important;letter-spacing:-.055em}
+#pesquisa-campo .sd-section-head p{max-width:350px;font-size:.8rem}
+.sd-research-grid{gap:12px;align-items:start}
+.sd-research-card{border:1px solid #d8e0d9;border-radius:10px;background:#fff;box-shadow:0 2px 7px #173e6808;transition:border-color .18s,box-shadow .18s}
+.sd-research-card[open]{border-color:#a9c9c5;box-shadow:0 5px 16px #173e6810}
+.sd-research-card summary{min-height:58px;padding:13px 16px;border-left:3px solid #4a9b91;color:#193e5a}
+.sd-research-card:nth-child(2) summary{border-left-color:#e2a34c}
+.sd-research-card:nth-child(3) summary{border-left-color:#4b9fc2}
+.sd-research-card:nth-child(4) summary{border-left-color:#d66d60}
+.sd-research-card:nth-child(5) summary{border-left-color:#778cae}
+.sd-research-card:nth-child(6) summary{border-left-color:#d59a4c}
+.sd-research-card:nth-child(7) summary{border-left-color:#a27bb1}
+.sd-research-card summary span{font-size:.94rem;font-weight:850;letter-spacing:-.02em}
+.sd-research-card summary small{padding:5px 7px;border-radius:4px;background:#f2f4ef;color:#687c83;font-size:.57rem;letter-spacing:.06em;white-space:nowrap}
+.sd-research-card summary:after{content:"＋";display:grid;place-items:center;width:23px;height:23px;border:1px solid #dce5df;border-radius:50%;color:#4b7b83;font-size:.8rem}
+.sd-research-card[open] summary:after{content:"−";background:#e9f2ee}
+.sd-research-card ul{padding:0 15px 8px}
+.sd-research-card li{padding:12px 1px;border-top:1px solid #edf0e9;color:#29475b;font-size:.78rem;font-weight:750;line-height:1.35}
+.sd-reward-list{position:relative;gap:8px;margin-top:9px;padding:9px 0 1px;border-top:1px solid #edf0e9}
+.sd-reward-list:before{content:"POSSÍVEIS ENCONTROS";display:block;flex:0 0 100%;margin-bottom:1px;color:#82918e;font:800 .53rem var(--gn-code,monospace);letter-spacing:.11em}
+.sd-reward{width:54px;gap:2px}
+.sd-reward img{width:43px;height:43px;filter:none}
+.sd-reward span{max-width:54px;color:#617782;font-size:.52rem;font-weight:700;line-height:1.15}
+.sd-research-note{margin-top:18px;padding:12px 14px;border-left:2px solid #dca65c;background:#f7f5ec;color:#718087;font-size:.68rem}
+@media(max-width:760px){
+ #pesquisa-campo{padding:18px 14px}
+ #pesquisa-campo .sd-section-head{margin-bottom:16px}
+ #pesquisa-campo .sd-section-head p{margin-top:8px}
+ .sd-research-grid{gap:9px}
+ .sd-research-card summary{min-height:54px;padding:12px}
+ .sd-research-card li{padding:11px 0;font-size:.76rem}
+ .sd-reward-list{gap:7px}
+ .sd-reward{width:48px}
+ .sd-reward img{width:39px;height:39px}
+ .sd-reward span{max-width:48px;font-size:.5rem}
+}
+
 </style>
 </head>
 <body class="season-page" data-studio-page>
@@ -218,7 +262,7 @@ body.season-page{background:#f4f1e7;color:#19334b}
 <details class="sd-research-card" open><summary><span>Captura</span><small>7 tarefas</small></summary><ul>
 <li data-rewards="129,759,767">Capture 7 Pokémon</li><li data-rewards="147,371,610">Capture um Pokémon do tipo Dragão</li><li data-rewards="54,119,183,216,271,434,510,554,692,702,742,928">Capture 7 espécies diferentes de Pokémon</li><li data-rewards="52,161,216,234,506,572,831">Capture 10 Pokémon do tipo Normal</li><li data-rewards="37,60,278,449,459,524,582">Capture 5 Pokémon com clima favorável</li><li data-rewards="16,84,193,278,519,527,731">Capture 10 Pokémon do tipo Voador</li><li data-rewards="220,361,363,459,582">Capture 10 Pokémon do tipo Gelo</li>
 </ul></details>
-<details class="sd-research-card" open><summary><span>Arremessos</span><small>8 tarefas</small></summary><ul>
+<details class="sd-research-card"><summary><span>Arremessos</span><small>8 tarefas</small></summary><ul>
 <li data-rewards="125,126,296,333,343,353,397,587,597,915">Faça 10 arremessos de bola curva</li><li data-rewards="21,129,276,320,333,399,661,734,759,767">Faça 10 arremessos bons</li><li data-rewards="374">Faça 2 arremessos excelentes</li><li data-rewards="246,374,443">Faça 3 arremessos excelentes consecutivos</li><li data-rewards="138,140,366,605,688">Faça 3 arremessos ótimos</li><li data-rewards="345,347">Faça 3 arremessos ótimos consecutivos</li><li data-rewards="327,327">Faça 5 arremessos de bola curva ótimos consecutivos</li><li data-rewards="50,10105,185">Faça 5 arremessos bons</li>
 </ul></details>
 <details class="sd-research-card"><summary><span>Exploração</span><small>6 tarefas</small></summary><ul>

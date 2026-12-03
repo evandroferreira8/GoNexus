@@ -193,6 +193,15 @@ body.season-page{background:#f4f1e7;color:#19334b}
  .sd-reward span{max-width:48px;font-size:.5rem}
 }
 
+
+/* Compartilhamento direto da Pesquisa de Campo */
+.sd-share-row{display:flex;align-items:center;gap:12px;margin:-7px 0 18px}
+.sd-share-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:0 14px;border:1px solid #b8cbc4;border-radius:6px;background:#edf4ef;color:#234b62;font:800 .72rem var(--gn-font,system-ui,sans-serif);cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.sd-share-button:hover{background:#e1eee7;border-color:#83aaa0;transform:translateY(-1px)}
+.sd-share-button span{color:#d45f50;font-size:1rem}
+.sd-share-feedback{color:#55746f;font-size:.7rem;font-weight:750}
+@media(max-width:760px){.sd-share-row{margin:-3px 0 15px;align-items:flex-start;flex-direction:column;gap:6px}.sd-share-button{width:100%}}
+
 </style>
 </head>
 <body class="season-page" data-studio-page>
@@ -258,6 +267,7 @@ body.season-page{background:#f4f1e7;color:#19334b}
 
 <section class="sd-section" id="pesquisa-campo">
 <header class="sd-section-head"><div><span class="sd-eyebrow">DEZEMBRO DE 2026 — FEVEREIRO DE 2027</span><h2>Pesquisa de Campo sazonal</h2></div><p>Confira as tarefas disponíveis durante Destinos dos Sonhos. Toque em cada categoria para consultar os objetivos.</p></header>
+<div class="sd-share-row"><button class="sd-share-button" type="button" id="shareResearchLink"><span aria-hidden="true">↗</span> Compartilhar esta seção</button><span class="sd-share-feedback" id="shareResearchFeedback" role="status" aria-live="polite"></span></div>
 <div class="sd-research-grid">
 <details class="sd-research-card" open><summary><span>Captura</span><small>7 tarefas</small></summary><ul>
 <li data-rewards="129,759,767">Capture 7 Pokémon</li><li data-rewards="147,371,610">Capture um Pokémon do tipo Dragão</li><li data-rewards="54,119,183,216,271,434,510,554,692,702,742,928">Capture 7 espécies diferentes de Pokémon</li><li data-rewards="52,161,216,234,506,572,831">Capture 10 Pokémon do tipo Normal</li><li data-rewards="37,60,278,449,459,524,582">Capture 5 Pokémon com clima favorável</li><li data-rewards="16,84,193,278,519,527,731">Capture 10 Pokémon do tipo Voador</li><li data-rewards="220,361,363,459,582">Capture 10 Pokémon do tipo Gelo</li>
@@ -299,6 +309,29 @@ body.season-page{background:#f4f1e7;color:#19334b}
    card.append(img,name);box.append(card);
   });
   item.append(box);
+ });
+})();
+</script>
+
+
+<script>
+(function(){
+ const button=document.getElementById('shareResearchLink');
+ const feedback=document.getElementById('shareResearchFeedback');
+ if(!button||!feedback)return;
+ button.addEventListener('click',async function(){
+  const url=window.location.origin+window.location.pathname+'#pesquisa-campo';
+  const shareData={title:'Pesquisa de Campo sazonal · GO Nexus',text:'Confira as tarefas e possíveis recompensas da Pesquisa de Campo de Pokémon GO.',url:url};
+  try{
+   if(navigator.share){await navigator.share(shareData);feedback.textContent='Link pronto para compartilhar.';}
+   else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);feedback.textContent='Link copiado!';}
+   else{
+    const field=document.createElement('textarea');field.value=url;field.setAttribute('readonly','');field.style.position='absolute';field.style.left='-9999px';document.body.appendChild(field);field.select();const copied=document.execCommand('copy');field.remove();feedback.textContent=copied?'Link copiado!':'Copie o endereço da página com #pesquisa-campo.';
+   }
+  }catch(error){
+   if(error&&error.name==='AbortError')return;
+   feedback.textContent='Não foi possível compartilhar. Copie o link da página.';
+  }
  });
 })();
 </script>

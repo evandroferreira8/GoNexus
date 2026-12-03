@@ -90,6 +90,20 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 }
 @media(prefers-reduced-motion:no-preference){.al-hero{animation:al-in .65s ease both}@keyframes al-in{from{opacity:.4;transform:translateY(9px)}to{opacity:1;transform:none}}}
 
+/* Contagem regressiva GO Tour */
+.al-countdown{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:10px 0 16px;padding:17px 22px;border:1px solid #b7d8ca;border-radius:15px;background:linear-gradient(110deg,#103d4b,#0b2d3b);color:#fff;box-shadow:0 10px 28px #123b4520}
+.al-countdown-copy{display:grid;gap:4px;min-width:0}
+.al-countdown-kicker{color:#79dfc4;font:900 .62rem var(--gn-code,monospace);letter-spacing:.16em}
+.al-countdown-copy strong{font-size:1.1rem;letter-spacing:-.025em}
+.al-countdown-date{color:#c6ded6;font-size:.68rem;font-weight:750;letter-spacing:.04em}
+.al-countdown-clock{display:flex;align-items:center;gap:clamp(7px,1.5vw,17px);flex:none}
+.al-countdown-clock div{display:grid;justify-items:center;gap:3px;min-width:42px}
+.al-countdown-clock b{color:#ffe17a;font-size:clamp(1.55rem,3.6vw,2.25rem);font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.06em}
+.al-countdown-clock span{color:#c6ded6;font:800 .55rem var(--gn-code,monospace);letter-spacing:.1em}
+.al-countdown-clock i{color:#70cbb8;font-style:normal;font-weight:900;transform:translateY(-5px)}
+@media(max-width:600px){.al-countdown{display:grid;gap:13px;padding:15px 16px}.al-countdown-copy strong{font-size:1rem}.al-countdown-clock{justify-content:space-between;gap:5px}.al-countdown-clock div{min-width:0;flex:1}.al-countdown-clock b{font-size:clamp(1.55rem,8vw,2rem)}.al-countdown-clock i{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.al-countdown *{scroll-behavior:auto}}
+
 /* Revisão editorial e mobile-first */
 .al-hero{min-height:600px;background:#073b48}
 .al-hero:before{background-image:url("https://lh3.googleusercontent.com/AJMo-ox4p65oUcb3pUlPf1KeA4DfkT_cNTHbnjeN8-jDZMWYfI7KQcaO7pq2UtWGQ3CJkSMp3BhEmojZemkexbpsm11syhY1-35RL3vcadGQ=s0-e365");background-position:center;background-size:cover}
@@ -166,6 +180,12 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 <go-nexus-header></go-nexus-header>
 <main class="al-wrap" id="topo">
 <div class="al-breadcrumb"><a href="index.html">Início</a><span>/</span><a href="eventos.html">Eventos</a><span>/</span><span aria-current="page">GO Tour: Alola Global</span></div>
+<section class="al-countdown" aria-label="Contagem regressiva para o início do GO Tour: Alola Global">
+ <div class="al-countdown-copy"><span class="al-countdown-kicker">A JORNADA COMEÇA EM</span><strong id="alCountdownStatus">Contagem regressiva</strong><span class="al-countdown-date">27 FEV 2027 · 10H · HORÁRIO LOCAL</span></div>
+ <div class="al-countdown-clock" id="alCountdown" role="timer" aria-live="off">
+  <div><b id="alDays">--</b><span>DIAS</span></div><i>:</i><div><b id="alHours">--</b><span>HORAS</span></div><i>:</i><div><b id="alMinutes">--</b><span>MIN</span></div><i>:</i><div><b id="alSeconds">--</b><span>SEG</span></div>
+ </div>
+</section>
 <section class="al-hero" aria-labelledby="alTitle">
 <div class="al-hero-copy">
 <span class="al-kicker">POKÉMON GO TOUR · GLOBAL 2027</span>
@@ -328,6 +348,26 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 <go-nexus-footer></go-nexus-footer>
 <script src="nav.js?v=gotour-alola-2027"></script>
 <script>
+(function(){
+  var target=new Date(2027,1,27,10,0,0,0).getTime();
+  var status=document.getElementById('alCountdownStatus');
+  var clock=document.getElementById('alCountdown');
+  function updateCountdown(){
+    var remaining=target-Date.now();
+    if(remaining<=0){
+      clock.hidden=true;
+      status.textContent='O GO Tour: Alola Global começou!';
+      return;
+    }
+    var total=Math.floor(remaining/1000);
+    document.getElementById('alDays').textContent=String(Math.floor(total/86400)).padStart(2,'0');
+    document.getElementById('alHours').textContent=String(Math.floor(total%86400/3600)).padStart(2,'0');
+    document.getElementById('alMinutes').textContent=String(Math.floor(total%3600/60)).padStart(2,'0');
+    document.getElementById('alSeconds').textContent=String(total%60).padStart(2,'0');
+  }
+  updateCountdown();
+  window.setInterval(updateCountdown,1000);
+})();
 (function(){
   var tabs=document.querySelectorAll('.al-tab[data-day]');
   var habitats=document.querySelectorAll('.al-habitat');

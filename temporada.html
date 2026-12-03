@@ -221,6 +221,18 @@ body.season-page{background:#f4f1e7;color:#19334b}
  .sd-share-label{display:inline}
 }
 
+
+/* Alinhamento consistente dos contadores de tarefas */
+.sd-research-card summary{display:flex;align-items:center;justify-content:flex-start;gap:12px}
+.sd-research-card summary span{flex:1 1 auto;min-width:0}
+.sd-research-card summary small{flex:0 0 108px;width:108px;min-width:108px;box-sizing:border-box;text-align:center;white-space:nowrap}
+.sd-research-card summary:after{flex:0 0 23px;width:23px;margin-left:0}
+@media(max-width:760px){
+ .sd-research-card summary{gap:8px}
+ .sd-research-card summary small{flex-basis:96px;width:96px;min-width:96px;padding-left:4px;padding-right:4px}
+ .sd-research-card summary:after{flex-basis:23px;width:23px}
+}
+
 </style>
 </head>
 <body class="season-page" data-studio-page>

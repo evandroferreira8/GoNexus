@@ -210,3 +210,124 @@
     openWhatsNew();
   }
 })();
+
+(() => {
+  'use strict';
+
+  const card = document.getElementById('homeWeekendCard');
+  if (!card) return;
+
+  const MONTHS_SHORT = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+  const KIND_SCORE = { destaque: 95, tour: 95, comunidade: 90, max: 85, reide: 80, natal: 70, atividade: 45, evento: 35, previsao: 5 };
+
+  function toISO(d) {
+    return d.toISOString().slice(0, 10);
+  }
+  function fromISO(iso) {
+    return new Date(`${iso}T12:00:00Z`);
+  }
+  function addDays(iso, days) {
+    const d = fromISO(iso);
+    d.setUTCDate(d.getUTCDate() + days);
+    return toISO(d);
+  }
+  function todayFortalezaISO() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Fortaleza',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(new Date());
+      const out = {};
+      parts.forEach(p => { out[p.type] = p.value; });
+      if (out.year && out.month && out.day) return `${out.year}-${out.month}-${out.day}`;
+    } catch (_) {}
+    const n = new Date();
+    return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+  }
+  function hourLabel(s) {
+    if (!s) return '';
+    const [h, m] = s.split(':');
+    return `${Number(h)}h${m && m !== '00' ? m : ''}`;
+  }
+  function spanDays(e) {
+    return Math.round((fromISO(e.end) - fromISO(e.start)) / 86400000) + 1;
+  }
+  function scoreEvent(e, satISO, sunISO) {
+    const span = spanDays(e);
+    let score = KIND_SCORE[e.kind] || 20;
+    if (span <= 3) score += 1000;
+    else if (span <= 7) score += 250;
+    if (e.start === satISO || e.start === sunISO) score += 60;
+    if (e.from && e.to) score += 25;
+    if (e.kind === 'previsao') score -= 200;
+    return score;
+  }
+
+  function findWeekendHighlight(pool, satISO, sunISO, minValidISO) {
+    const matches = pool
+      .filter(e => e.start <= sunISO && e.end >= minValidISO && e.kind !== 'previsao')
+      .map(e => ({ e, score: scoreEvent(e, satISO, sunISO) }))
+      .sort((a, b) => b.score - a.score || a.e.start.localeCompare(b.e.start));
+    return matches;
+  }
+
+  fetch('agenda-eventos.json', { cache: 'no-store' })
+    .then(r => (r.ok ? r.json() : Promise.reject()))
+    .then(doc => {
+      const todayISO = todayFortalezaISO();
+      const single = Array.isArray(doc.events) ? doc.events.filter(e => e && e.id && e.start && e.end) : [];
+      const season = Array.isArray(doc.season_dates)
+        ? doc.season_dates.filter(e => e && e.id && e.start && e.end && !single.some(x => x.start === e.start && x.end === e.end && x.kind === e.kind))
+        : [];
+      const pool = single.concat(season);
+      if (!pool.length) return;
+
+      const dow = fromISO(todayISO).getUTCDay();
+      const firstSat = dow === 0 ? addDays(todayISO, -1) : addDays(todayISO, 6 - dow);
+      let chosen = null;
+      let targetSat = firstSat;
+      let targetSun = addDays(firstSat, 1);
+
+      for (let w = 0; w < 6; w += 1) {
+        const sat = addDays(firstSat, w * 7);
+        const sun = addDays(sat, 1);
+        const minValid = sat >= todayISO ? sat : todayISO;
+        const ranked = findWeekendHighlight(pool, sat, sun, minValid);
+        const hasSpecificWeekend = ranked.length && ranked[0].score >= 1000;
+        const shouldSkipPassedSunday = w === 0 && dow === 0 && !hasSpecificWeekend;
+        if (ranked.length && !shouldSkipPassedSunday) {
+          chosen = ranked[0].e;
+          targetSat = sat;
+          targetSun = sun;
+          break;
+        }
+      }
+      if (!chosen) return;
+
+      const displayDate = chosen.start >= targetSat && chosen.start <= targetSun
+        ? chosen.start
+        : (todayISO >= targetSat && todayISO <= targetSun ? todayISO : targetSat);
+      const dayNum = displayDate.slice(8, 10);
+      const monthCode = MONTHS_SHORT[Number(displayDate.slice(5, 7)) - 1] || 'MÊS';
+      const displayDow = fromISO(displayDate).getUTCDay();
+      const weekLabel = displayDate === todayISO
+        ? (displayDow === 6 ? 'HOJE · SÁBADO' : 'HOJE · DOMINGO')
+        : (targetSat === firstSat || (dow === 0 && targetSat === addDays(todayISO, 6))
+            ? (displayDow === 6 ? 'NESTE SÁBADO' : displayDow === 0 ? 'NESTE DOMINGO' : 'NESTE FIM DE SEMANA')
+            : 'PRÓXIMO FIM DE SEMANA');
+
+      const timeRange = chosen.from && chosen.to ? `${hourLabel(chosen.from)}–${hourLabel(chosen.to)}` : (chosen.game_time_label || 'Horário a confirmar');
+      const fullDateLabel = `${dayNum} ${monthCode.toLowerCase()}`;
+      const descSnippet = chosen.description ? ` · ${chosen.description.split('.')[0]}.` : '';
+
+      document.getElementById('homeWeekendDay').textContent = dayNum;
+      document.getElementById('homeWeekendMonth').textContent = monthCode;
+      document.getElementById('homeWeekendKicker').textContent = `${weekLabel} · EVENTO NA AGENDA GO`;
+      document.getElementById('homeWeekendTitle').textContent = chosen.title;
+      document.getElementById('homeWeekendMeta').textContent = `${fullDateLabel} · ${timeRange}${descSnippet}`;
+      card.setAttribute('aria-label', `${weekLabel}: ${chosen.title}. Toque para abrir a Agenda GO.`);
+    })
+    .catch(() => {});
+})();

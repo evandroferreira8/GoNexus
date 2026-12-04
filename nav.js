@@ -326,14 +326,27 @@
       script.onerror=()=>{script.remove();reject(new Error('Falha ao carregar '+src))};
       document.head.appendChild(script);
     });
+    let eggReady=false, eggEl=null;
     button.addEventListener('click',async()=>{
+      if(eggReady && eggEl && typeof eggEl.hatchCosmic==='function'){
+        eggEl.hatchCosmic();
+        return;
+      }
       if(button.disabled)return;
-      button.disabled=true;status.textContent='Abrindo o segredo...';
+      button.disabled=true;status.textContent='Acordando o ovo...';
       try{
         await Promise.all([1,2,3,4,5].map(n=>loadScript('cosmos-assets-'+n+'.js?v=20261012')));
-        await loadScript('cosmos.js?v=20261012');
-        wrap.remove();
-        document.querySelector('go-nexus-cosmic-egg')?.shadowRoot?.querySelector('.egg')?.click();
+        await loadScript('cosmos.js?v=3.0.8');
+        eggEl=document.querySelector('go-nexus-cosmic-egg');
+        if(eggEl) eggEl.setAttribute('no-dock','');
+        eggReady=true;
+        button.disabled=false;
+        button.style.transform='scale(1.06)';
+        button.style.filter='drop-shadow(0 0 12px rgba(250,204,21,.55)) drop-shadow(0 4px 9px rgba(13,39,65,.24))';
+        wrap.querySelector('.gn-cosmic-copy strong').textContent='O ovo reagiu!';
+        wrap.querySelector('.gn-cosmic-copy small').textContent='Toque mais uma vez para abrir.';
+        button.setAttribute('aria-label','Ovo misterioso reagiu. Toque mais uma vez para abrir');
+        status.textContent='O ovo reagiu. Toque mais uma vez para abrir.';
       }catch(error){
         button.disabled=false;
         status.textContent='Não foi possível abrir. Toque para tentar de novo.';

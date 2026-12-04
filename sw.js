@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gonexus-v3.0.6-shell';
+const CACHE_NAME = 'gonexus-v3.0.8-shell';
 const CORE_ASSETS = [
   './',
   './index.html',

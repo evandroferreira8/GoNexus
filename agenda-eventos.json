@@ -1,6 +1,6 @@
 {
   "month": "2026-11",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-04",
   "timezone": "America/Fortaleza",
   "editorial_note": "O mês em destaque é definido automaticamente pela data atual em America/Fortaleza. A navegação mantém acessíveis os meses anteriores e futuros com programação cadastrada. Eventos e datas oficiais da Temporada 25 são exibidos no calendário mensal e na seção de próximas datas, sem duplicar registros que já tenham programação detalhada. A interface identifica separadamente datas confirmadas, programação mensal divulgada e rumores/datamine. Rumores aparecem destacados como não confirmados. Horários só são exibidos quando publicados. Encontros presenciais e check-ins no Campfire são informações distintas dos eventos do jogo. Fuso: America/Fortaleza.",
   "events": [
@@ -336,6 +336,19 @@
       "status": "confirmado"
     },
     {
+      "id": "pokemon-go-at-ccxp2026",
+      "title": "Pokémon GO na CCXP 2026 (São Paulo)",
+      "kind": "evento",
+      "start": "2026-12-03",
+      "end": "2026-12-06",
+      "from": "11:00",
+      "to": "20:00",
+      "status": "confirmado",
+      "location": "São Paulo Expo · Rod. dos Imigrantes, 1,5 km — São Paulo/SP",
+      "description": "Evento presencial no Expo São Paulo celebrando os 10 anos do Pokémon GO (qui/sex 12h–21h; sáb/dom 11h–20h): estátuas dos líderes de equipe e Professor Willow, mostra de telas clássicas e Desafio da Ótima Jogada.",
+      "source": "https://pokemongo.com/pt-BR/news/pokemon-go-at-ccxp2026"
+    },
+    {
       "id": "max-battle-day-dec-2026",
       "title": "Dia de Batalhas Max: Inteleon Gigamax",
       "kind": "max",
@@ -346,6 +359,18 @@
       "status": "confirmado",
       "description": "Inteleon Gigamax estreia em Batalhas Max de seis estrelas e poderá ser encontrado em sua forma Brilhante pela primeira vez. Bônus: limite de coleta de 1.600 Partículas Max, todos os Pontos de Energia com Batalhas Gigamax, atualização mais frequente e Pontos de Energia adicionais, 8× mais Partículas Max nos Pontos de Energia e até três trocas especiais. Das 0h às 17h: 2× Partículas Max ao explorar e 1/4 da distância para coletá-las. Ingresso opcional com Pesquisa Temporária, Cogumelo Max, PE e Partículas Max.",
       "source": "https://pokemongo.com/pt-BR/news/gigantamax-inteleon-max-battle-day-2026"
+    },
+    {
+      "id": "pokemon-go-summer-splash-2026",
+      "title": "Tchibum de Verão (Brasil e Hemisfério Sul)",
+      "kind": "evento",
+      "start": "2026-12-07",
+      "end": "2027-01-31",
+      "from": "10:00",
+      "to": "20:00",
+      "status": "confirmado",
+      "description": "Pesquisa Temporária gratuita no Brasil e América do Sul com foco em Pokémon do tipo Água (Psyduck, Marill e Squirtle com chapéu de festa), liberada em 3 etapas: 21/12, 04/01 e 18/01 às 10h. Também conta com caça ao tesouro presencial em praias selecionadas, incluindo o Rio de Janeiro.",
+      "source": "https://pokemongo.com/pt-BR/news/pokemon-go-summer-splash-2026"
     },
     {
       "id": "champions-celebration-2026",
@@ -398,18 +423,27 @@
     },
     {
       "id": "raid-day-dec-2026",
-      "title": "Dia de Reides",
+      "title": "Dia de Reides Especial: Clones (Mewtwo de Armadura)",
       "kind": "reide",
       "start": "2026-12-19",
       "end": "2026-12-19",
-      "from": null,
-      "to": null,
+      "from": "06:00",
+      "to": "21:00",
       "status": "confirmado",
-      "description": "Data confirmada pela Niantic. Datamine aponta um Clone Special Raid Day com Mewtwo de Armadura, mas essa informação ainda não foi confirmada.",
-      "source": "https://pokemongo.com/pt-BR/news/save-the-date-s25",
-      "rumors": [
-        "Clone Special Raid Day com Mewtwo de Armadura (datamine; não confirmado)."
-      ]
+      "description": "Mewtwo de Armadura retorna em Reides de 5★ das 14h às 17h conhecendo Golpe Psíquico. Das 6h às 14h e das 17h às 21h: Pikachu Clone (1★) e Venusaur, Charizard e Blastoise Clone (3★). Até 6 Passes gratuitos ao girar Ginásios e limite de 20 Reides remotas (18/12 7h a 20/12 6h59 de Brasília). Sem versão Brilhante disponível.",
+      "source": "https://pokemongo.com/pt-BR/news/clone-special-raid-day-2026"
+    },
+    {
+      "id": "winter-holiday-2026",
+      "title": "Festas de fim de ano do Pokémon GO",
+      "kind": "evento",
+      "start": "2026-12-22",
+      "end": "2026-12-28",
+      "from": "10:00",
+      "to": "20:00",
+      "status": "confirmado",
+      "description": "De 22 a 28/12, das 10h às 20h. Estreia do Super Nível Máximo para Mega Glalie (com o ataque Raio Congelante+), Rolycoly Brilhante e novos trajes festivos para Tangela, Tangrowth, Wooper de Paldea e Clodsire. Passe GO festivo com metade da distância de Ovos e tarefas extras a partir de 25/12.",
+      "source": "https://pokemongo.com/pt-BR/news/winter-holiday-2026"
     },
     {
       "id": "hatch-day-dec-2026",

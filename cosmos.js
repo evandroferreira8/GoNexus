@@ -318,6 +318,7 @@
       
         /* Nexus Studio 2.1: intact original egg image, no fixed speech bubble. */
         .egg-dock .egg-hint{display:none!important}
+        :host([no-dock]) .egg-dock{display:none!important}
         .egg-dock .egg{width:60px;height:60px;filter:drop-shadow(0 5px 9px rgba(12,34,62,.24))}
         .egg-dock .egg-art{width:100%;height:100%}
         .egg-dock .egg-aura,.egg-dock .egg-stars{pointer-events:none}
@@ -427,6 +428,8 @@
         openTimer=setTimeout(openCosmos,2100);
         flashTimer=setTimeout(()=>flash.classList.remove('show'),2700);
       };
+      this.hatchCosmic=()=>{ if(revealed){openCosmos();}else{reveal();} };
+      this.openCosmicDirect=()=>{ revealed=true; setStage(3); openCosmos(); };
       egg.addEventListener('click',()=>{
         if(revealed){openCosmos();return;}
         clicks++;
@@ -534,7 +537,12 @@ Descubra o seu: ${shareUrl}`;
   }
 
   if(!customElements.get('go-nexus-cosmic-egg')) customElements.define('go-nexus-cosmic-egg',GoNexusCosmicEgg);
-  const mountCosmicEgg=()=>{if(!document.querySelector('go-nexus-cosmic-egg'))document.body.appendChild(document.createElement('go-nexus-cosmic-egg'));};
+  const mountCosmicEgg=()=>{
+    if(document.querySelector('go-nexus-cosmic-egg'))return;
+    const el=document.createElement('go-nexus-cosmic-egg');
+    if(document.getElementById('gnx-egg-placeholder'))el.setAttribute('no-dock','');
+    document.body.appendChild(el);
+  };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountCosmicEgg,{once:true});else mountCosmicEgg();
 
 

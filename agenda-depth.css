@@ -563,21 +563,23 @@ html[data-theme="dark"] .agenda-page .ag-places-links a{
   .agenda-page .ag-calendar-surface .ag-days button:has(.ag-tile-total) .ag-my-day-mark{right:36px}
 }
 
-/* Prominent Full-Agenda Google Calendar Sync CTA & Modal */
-.agenda-page .ag-hero-sync{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
-.agenda-page .ag-gcal-hero-btn{
-  display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:10px 18px;
-  border:1px solid #facc15!important;border-radius:14px;background:#ffd548!important;color:#0a1b3d!important;
-  cursor:pointer;text-align:left;box-shadow:0 8px 22px rgba(7,17,31,.24);
-  transition:transform .14s,background .14s,box-shadow .14s;
+/* Discrete Inline Full-Agenda Google Calendar Sync Pill & Modal */
+.agenda-page .ag-m-pillrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.agenda-page .ag-m-pillrow .ag-m-tz-btn{margin-top:0}
+.agenda-page .ag-gcal-pill-btn{
+  display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px;
+  border:1px solid rgba(253,224,71,.48);border-radius:999px;background:rgba(255,255,255,.14);color:#fef9c3;
+  font:700 .72rem var(--gn-font,'Inter',sans-serif);cursor:pointer;transition:background .15s,border-color .15s;
 }
-.agenda-page .ag-gcal-hero-btn:hover{background:#ffe066!important;transform:translateY(-1px);box-shadow:0 10px 26px rgba(7,17,31,.3)}
-.agenda-page .ag-gcal-hero-btn>span:first-child{font-size:1.35rem;line-height:1;flex:none}
-.agenda-page .ag-gcal-hero-btn>span:nth-child(2){display:flex;flex-direction:column;gap:2px;min-width:0}
-.agenda-page .ag-gcal-hero-btn strong{font:800 .9rem/1.2 var(--gn-font,'Inter',sans-serif);color:#0a1b3d!important}
-.agenda-page .ag-gcal-hero-btn small{font:650 .74rem/1.3 var(--gn-font,'Inter',sans-serif);color:#1f3b66!important}
-.agenda-page .ag-gcal-hero-btn .ag-gcal-arr{margin-left:auto;font-size:1.25rem;font-weight:900;color:#0a1b3d!important;padding-left:6px}
-.agenda-page .ag-gcal-mobile-btn{width:100%;margin-top:10px;min-height:50px;padding:10px 14px;border-radius:13px;box-shadow:0 5px 16px rgba(10,27,61,.12)}
+.agenda-page .ag-gcal-pill-btn:hover{background:rgba(253,224,71,.2);border-color:#fde047;color:#ffffff}
+.agenda-page .ag-m-gcal-btn{
+  display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 11px;
+  border:1px solid #c4d5ee;border-radius:999px;background:#ffffff;color:#1d4ed8;
+  font:700 .72rem var(--gn-font,'Inter',sans-serif);cursor:pointer;transition:background .15s,border-color .15s;
+}
+.agenda-page .ag-m-gcal-btn:hover{background:#edf4ff;border-color:#93c5fd}
+html[data-theme="dark"] .agenda-page .ag-m-gcal-btn{background:#162a48!important;border-color:#2e4a73!important;color:#fde047!important}
+html[data-theme="dark"] .agenda-page .ag-m-gcal-btn:hover{background:#1e375e!important;border-color:#fde047!important}
 
 dialog.ag-gcal-dialog{
   margin:auto;padding:0;width:min(540px,calc(100vw - 24px));max-width:none;max-height:min(86svh,640px);
@@ -612,8 +614,6 @@ dialog.ag-gcal-dialog::backdrop{background:rgba(6,14,28,.66);backdrop-filter:blu
 .ag-gcal-status{margin:0;font-size:.74rem;font-weight:700;color:#15803d;min-height:1.1em}
 .ag-gcal-alt-link{font-size:.74rem;color:#1d4ed8;font-weight:700;text-decoration:underline;justify-self:start}
 
-html[data-theme="dark"] .agenda-page .ag-gcal-hero-btn{background:#fde047!important;border-color:#fde047!important;color:#07111f!important}
-html[data-theme="dark"] .agenda-page .ag-gcal-hero-btn:hover{background:#facc15!important}
 html[data-theme="dark"] dialog.ag-gcal-dialog{background:#0e1b31;border-color:#2b4368;color:#f8fafc;box-shadow:0 28px 80px rgba(0,0,0,.68)}
 html[data-theme="dark"] .ag-gcal-head{background:linear-gradient(135deg,#0c182e,#14284a);border-bottom-color:#243858}
 html[data-theme="dark"] .ag-gcal-kicker{background:#fde047;color:#07111f}

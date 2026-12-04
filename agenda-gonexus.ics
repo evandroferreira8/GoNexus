@@ -18,7 +18,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:domingo-pitoresco-2026-11-01@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261101
@@ -26,7 +26,7 @@ DTEND;VALUE=DATE:20261102
 END:VEVENT
 BEGIN:VEVENT
 UID:halloween-2@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Dia das Bruxas • Parte II
 DESCRIPTION:Horário no jogo: 10:00–20:00 | Mega Sableye\, Greavard Brilh
  ante e encontros temáticos. | Fonte: https://pokemongo.com/pt-BR/news/ha
@@ -37,7 +37,7 @@ URL:https://pokemongo.com/pt-BR/news/halloween-part-2-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:segunda-max-2026-11-02@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Segunda Max: Machop
 DESCRIPTION:Horário: Bônus de segunda (dia todo) | Bônus de Segunda Max 
  ao longo do dia. Consulte o Pokémon da semana. | Fonte: https://campfire
@@ -50,7 +50,7 @@ URL:https://campfire.scopely.com/discover/collection/7744fa1d-1e1b-4fe0-8de
 END:VEVENT
 BEGIN:VEVENT
 UID:terca-vitrine-2026-11-03@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Terça de Vitrine
 DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
  ada\; mais Vitrines em mais Poképaradas.
@@ -59,7 +59,7 @@ DTEND;VALUE=DATE:20261104
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-lendaria-2026-11-04@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Lendária: Giratina (Forma Alterada)
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Reides lendárias das 18h às
   19h. O check-in no Campfire pode começar antes. | Fonte: https://campfi
@@ -72,7 +72,7 @@ URL:https://campfire.scopely.com/discover/collection/5222de4a-f24f-44f8-a29
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-holofote-2026-11-05@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora do Holofote: Teddiursa
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Pokémon em destaque das 18h 
  às 19h. Bônus conforme a semana. | Bônus: 2× PE por evolução | Font
@@ -86,7 +86,7 @@ URL:https://campfire.scopely.com/discover/collection/44f424fc-dd89-4fe5-85e
 END:VEVENT
 BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-11-05@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Quinta de Batalhas GO
 DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia.
 DTSTART;VALUE=DATE:20261105
@@ -94,7 +94,7 @@ DTEND;VALUE=DATE:20261106
 END:VEVENT
 BEGIN:VEVENT
 UID:sexta-amizade-2026-11-06@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Sexta da Amizade: Sexta da Amizade
 DESCRIPTION:Horário: Bônus de sexta (dia todo) | Bônus de amizade e troc
  as ao longo da sexta-feira. | Fonte: https://campfire.scopely.com/discove
@@ -107,7 +107,7 @@ URL:https://campfire.scopely.com/discover/collection/f25d4113-d292-4b4b-aea
 END:VEVENT
 BEGIN:VEVENT
 UID:wild-area-presencial-2026@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Área Selvagem GO • Edições presenciais
 DESCRIPTION:Horário: Conforme ingresso\, no horário de cada cidade-sede |
   Eventos presenciais em Sendai (Tohoku\, Japão) e na Cidade do México (
@@ -120,7 +120,7 @@ URL:https://pokemongo.com/pt-BR/gowildarea
 END:VEVENT
 BEGIN:VEVENT
 UID:black-friday-coins-2026@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Promoção de Black Friday: Pokémoedas em dobro
 DESCRIPTION:Horário: Promoção de Pokémoedas até 30/11 à 1h (horário 
  de Brasília) | A Pokémon GO Web Store oferece o dobro de Pokémoedas de
@@ -136,7 +136,7 @@ URL:https://pokemongo.com/pt-BR/news/black-friday-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:domingo-pitoresco-2026-11-08@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261108
@@ -144,7 +144,7 @@ DTEND;VALUE=DATE:20261109
 END:VEVENT
 BEGIN:VEVENT
 UID:natureza-selvagem@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Natureza Selvagem
 DESCRIPTION:Horário no jogo: 10:00–20:00 | Aquecimento para a Área Selv
  agem: Zacian Espada Coroada e Zamazenta Escudo Coroado em Reides\; Regidr
@@ -161,7 +161,7 @@ URL:https://pokemongo.com/pt-BR/news/into-the-wild-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:raid-zacian@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora de Reides: Zacian Espada Coroada
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Hora especial de Reides duran
  te Natureza Selvagem. | Fonte: https://pokemongo.com/pt-BR/news/into-the-
@@ -172,7 +172,7 @@ URL:https://pokemongo.com/pt-BR/news/into-the-wild-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:raid-zamazenta@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora de Reides: Zamazenta Escudo Coroado
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Hora especial de Reides duran
  te Natureza Selvagem. | Fonte: https://pokemongo.com/pt-BR/news/into-the-
@@ -183,7 +183,7 @@ URL:https://pokemongo.com/pt-BR/news/into-the-wild-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:terca-vitrine-2026-11-10@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Terça de Vitrine
 DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
  ada\; mais Vitrines em mais Poképaradas.
@@ -192,7 +192,7 @@ DTEND;VALUE=DATE:20261111
 END:VEVENT
 BEGIN:VEVENT
 UID:nature-max-registeel@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Max: Registeel Dinamax
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Registeel Dinamax em Batalhas
   Max de cinco estrelas. | Fonte: https://pokemongo.com/pt-BR/news/into-th
@@ -203,7 +203,7 @@ URL:https://pokemongo.com/pt-BR/news/into-the-wild-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:nature-max-regidrago@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Max: Regidrago Dinamax
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Estreia de Regidrago Dinamax 
  em Batalhas Max de cinco estrelas. | Fonte: https://pokemongo.com/pt-BR/n
@@ -214,7 +214,7 @@ URL:https://pokemongo.com/pt-BR/news/into-the-wild-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-11-12@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Quinta de Batalhas GO
 DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia.
 DTSTART;VALUE=DATE:20261112
@@ -222,7 +222,7 @@ DTEND;VALUE=DATE:20261113
 END:VEVENT
 BEGIN:VEVENT
 UID:nature-max-latios@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Max: Latias e Latios Dinamax
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Latias e Latios Dinamax em Ba
  talhas Max de cinco estrelas. | Fonte: https://pokemongo.com/pt-BR/news/i
@@ -233,7 +233,7 @@ URL:https://pokemongo.com/pt-BR/news/into-the-wild-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:natal-dia-1@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Encontro da Área Selvagem em Natal • Dia 1
 DESCRIPTION:Horário: 10h–18h | Dois pontos de encontro na UFRN. Consulte
   o check-in de cada local no Campfire. | Campfire: https://campfire.scope
@@ -247,7 +247,7 @@ URL:https://campfire.scopely.com/discover/collection/27acc9bc-340e-49d3-a26
 END:VEVENT
 BEGIN:VEVENT
 UID:wild-global@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Área Selvagem GO: Global
 DESCRIPTION:Horário no jogo: 10:00–18:00 | Tema Aço e Dragão\, estreia
   de Duraludon Gigamax\, Dialga Dinamax (sábado)\, Palkia Dinamax (doming
@@ -259,7 +259,7 @@ URL:https://pokemongo.com/pt-BR/gowildarea/global
 END:VEVENT
 BEGIN:VEVENT
 UID:domingo-pitoresco-2026-11-15@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261115
@@ -267,7 +267,7 @@ DTEND;VALUE=DATE:20261116
 END:VEVENT
 BEGIN:VEVENT
 UID:natal-dia-2@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Encontro da Área Selvagem em Natal • Dia 2
 DESCRIPTION:Horário: 10h–18h | Programação do jogo das 10h às 18h. Co
  nsulte o Campfire para o check-in presencial. | Campfire: https://campfir
@@ -281,7 +281,7 @@ URL:https://campfire.scopely.com/discover/collection/c0b2444f-dbf3-406b-af7
 END:VEVENT
 BEGIN:VEVENT
 UID:pokemon-go-duolingo-2026@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Pokémon GO + Duolingo: Festa de Pokémon do Duo
 DESCRIPTION:Horário: Adesão à missão até 21/12\; sete lições em dias
   diferentes até 29/12\; concluir e resgatar a Pesquisa Temporária até 
@@ -298,7 +298,7 @@ URL:https://pokemongo.com/pt-BR/news/duolingo-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:segunda-max-2026-11-16@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Segunda Max: Trilhas Dinamax
 DESCRIPTION:Horário: Bônus de segunda (dia todo) | Bônus de Segunda Max 
  ao longo do dia. Consulte o Pokémon da semana. | Fonte: https://pokemong
@@ -311,7 +311,7 @@ URL:https://pokemongo.com/pt-BR/news/dynamax-trails-eternamax-eternatus-202
 END:VEVENT
 BEGIN:VEVENT
 UID:trilhas-dinamax@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Trilhas Dinamax
 DESCRIPTION:Horário no jogo: 10:00–20:00 | Trilhas Dinamax\, de 16 a 23 
  de novembro\, com retorno de Eternatus e atividades de Batalhas Max. Cons
@@ -324,7 +324,7 @@ URL:https://pokemongo.com/pt-BR/news/dynamax-trails-eternamax-eternatus-202
 END:VEVENT
 BEGIN:VEVENT
 UID:terca-vitrine-2026-11-17@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Terça de Vitrine
 DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
  ada\; mais Vitrines em mais Poképaradas.
@@ -333,7 +333,7 @@ DTEND;VALUE=DATE:20261118
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-lendaria-2026-11-18@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Lendária: Cresselia e Darkrai
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Reides lendárias das 18h às
   19h. O check-in no Campfire pode começar antes. | Fonte: https://campfi
@@ -346,7 +346,7 @@ URL:https://campfire.scopely.com/discover/collection/73bf5aad-a5a1-493d-881
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-holofote-2026-11-19@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora do Holofote: Grookey\, Scorbunny e Sobble
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Pokémon em destaque das 18h 
  às 19h. Bônus conforme a semana. | Bônus: 2× Doces por captura | Font
@@ -360,7 +360,7 @@ URL:https://campfire.scopely.com/discover/collection/b03e018d-bf9b-4f58-a37
 END:VEVENT
 BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-11-19@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Quinta de Batalhas GO
 DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia.
 DTSTART;VALUE=DATE:20261119
@@ -368,7 +368,7 @@ DTEND;VALUE=DATE:20261120
 END:VEVENT
 BEGIN:VEVENT
 UID:laic-2027-rewards@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:LAIC 2027: transmissões e recompensas
 DESCRIPTION:Horário no jogo: 09:00–20:00 | Assista às transmissões ofi
  ciais de Pokémon GO no Twitch.tv/PokemonGOAppBR. Com 30 minutos de exibi
@@ -385,7 +385,7 @@ URL:https://pokemongo.com/pt-BR/news/latin-america-international-championsh
 END:VEVENT
 BEGIN:VEVENT
 UID:sexta-amizade-2026-11-20@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Sexta da Amizade: Sexta da Amizade
 DESCRIPTION:Horário: Bônus de sexta (dia todo) | Bônus de amizade e troc
  as ao longo da sexta-feira. | Fonte: https://campfire.scopely.com/discove
@@ -398,7 +398,7 @@ URL:https://campfire.scopely.com/discover/collection/eb541725-c808-4af7-9c0
 END:VEVENT
 BEGIN:VEVENT
 UID:community-pawniard@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Dia Comunitário: Pawniard
 DESCRIPTION:Horário no jogo: 14:00–17:00 | Jogo das 14h às 17h\; check-
  in no Campfire às 13h no Setor II. | Campfire: https://campfire.scopely.
@@ -412,7 +412,7 @@ URL:https://campfire.scopely.com/discover/collection/cc10c851-4fde-4478-bc8
 END:VEVENT
 BEGIN:VEVENT
 UID:eternamax@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Eternatus Eternamax • Batalhas Max
 DESCRIPTION:Horário no jogo: 11:00–14:00 | Eternatus Eternamax nos Ponto
  s de Energia. Recompensas com Doces de Eternatus. O Campfire também list
@@ -427,7 +427,7 @@ URL:https://campfire.scopely.com/discover/collection/cc1ecbfd-fc2b-4732-962
 END:VEVENT
 BEGIN:VEVENT
 UID:domingo-pitoresco-2026-11-22@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261122
@@ -435,7 +435,7 @@ DTEND;VALUE=DATE:20261123
 END:VEVENT
 BEGIN:VEVENT
 UID:segunda-max-2026-11-23@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Segunda Max: Espurr
 DESCRIPTION:Horário: Bônus de segunda (dia todo) | Bônus de Segunda Max 
  ao longo do dia. Consulte o Pokémon da semana. | Fonte: https://campfire
@@ -448,7 +448,7 @@ URL:https://campfire.scopely.com/discover/collection/37bf1d93-59c9-4887-96b
 END:VEVENT
 BEGIN:VEVENT
 UID:terca-vitrine-2026-11-24@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Terça de Vitrine
 DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
  ada\; mais Vitrines em mais Poképaradas.
@@ -457,7 +457,7 @@ DTEND;VALUE=DATE:20261125
 END:VEVENT
 BEGIN:VEVENT
 UID:twilight-calls@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Chamados do Crepúsculo
 DESCRIPTION:Horário no jogo: 10:00–20:00 | Staryu e Elgyem com maior cha
  nce de Brilhantes\; Clefairy\, Staryu\, Elgyem e Rockruff na natureza. Pi
@@ -470,7 +470,7 @@ URL:https://pokemongo.com/pt-BR/news/twilight-wishes-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-lendaria-2026-11-25@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Lendária: Deoxys
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Reides lendárias das 18h às
   19h. O check-in no Campfire pode começar antes. | Fonte: https://campfi
@@ -483,7 +483,7 @@ URL:https://campfire.scopely.com/discover/collection/8f5c82d8-46af-40bd-b2b
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-holofote-2026-11-26@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora do Holofote: Noibat
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Pokémon em destaque das 18h 
  às 19h. Bônus conforme a semana. | Bônus: 2× Doces por captura | Font
@@ -497,7 +497,7 @@ URL:https://campfire.scopely.com/discover/collection/01ff15bc-f50a-4e49-989
 END:VEVENT
 BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-11-26@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Quinta de Batalhas GO
 DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia.
 DTSTART;VALUE=DATE:20261126
@@ -505,7 +505,7 @@ DTEND;VALUE=DATE:20261127
 END:VEVENT
 BEGIN:VEVENT
 UID:sexta-amizade-2026-11-27@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Sexta da Amizade: Sexta da Amizade
 DESCRIPTION:Horário: Bônus de sexta (dia todo) | Bônus de amizade e troc
  as ao longo da sexta-feira. | Fonte: https://campfire.scopely.com/discove
@@ -518,7 +518,7 @@ URL:https://campfire.scopely.com/discover/collection/5013ed41-77a0-4d9f-afb
 END:VEVENT
 BEGIN:VEVENT
 UID:super-mega-28@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Dia de Super Megarreides: Clefable
 DESCRIPTION:Horário no jogo: 14:00–17:00 | Estreia de Mega Clefable nas 
  Super Megarreides\, com maior chance de Clefable Brilhante. Ponto de enco
@@ -532,7 +532,7 @@ URL:https://pokemongo.com/pt-BR/news/clefable-super-mega-raid-day-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:domingo-pitoresco-2026-11-29@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261129
@@ -540,7 +540,7 @@ DTEND;VALUE=DATE:20261130
 END:VEVENT
 BEGIN:VEVENT
 UID:segunda-max-2026-11-30@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Segunda Max: Cryogonal
 DESCRIPTION:Horário: Bônus de segunda (dia todo) | Bônus de Segunda Max 
  ao longo do dia. Consulte o Pokémon da semana. | Fonte: https://campfire
@@ -553,7 +553,7 @@ URL:https://campfire.scopely.com/discover/collection/c58fe279-a683-4fdc-8ba
 END:VEVENT
 BEGIN:VEVENT
 UID:go-pass-dezembro-2026@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Passe GO: dezembro
 DESCRIPTION:Horário no jogo: 10:00–10:00 | Passe GO de dezembro disponí
  vel de 1º/12 às 10h a 5/1/2027 às 10h. Recompensas incluem encontro co
@@ -568,7 +568,7 @@ URL:https://pokemongo.com/pt-BR/news/go-pass-december-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:terca-vitrine-2026-12-01@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Terça de Vitrine
 DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
  ada\; mais Vitrines em mais Poképaradas.
@@ -577,7 +577,7 @@ DTEND;VALUE=DATE:20261202
 END:VEVENT
 BEGIN:VEVENT
 UID:tropical-paradise-2026@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Paraíso Tropical
 DESCRIPTION:Horário no jogo: 10:00–20:00 | Evento de 1º a 7 de dezembro
  \, das 10h às 20h. Pyukumuku estreia no Pokémon GO em Reides e no Passe
@@ -590,7 +590,7 @@ URL:https://pokemongo.com/pt-BR/news/tropical-paradise-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-lendaria-2026-12-02@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Lendária: Regidrago
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Reides lendárias das 18h às
   19h. O check-in no Campfire pode começar antes.
@@ -600,7 +600,7 @@ DTEND;TZID=America/Fortaleza:20261202T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-holofote-2026-12-03@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora do Holofote: Wimpod
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Pokémon em destaque das 18h 
  às 19h. Bônus conforme a semana. | Bônus: 2× Doces por transferência
@@ -609,8 +609,22 @@ DTSTART;TZID=America/Fortaleza:20261203T180000
 DTEND;TZID=America/Fortaleza:20261203T190000
 END:VEVENT
 BEGIN:VEVENT
+UID:pokemon-go-at-ccxp2026@gonexus
+DTSTAMP:20261204T120000Z
+SUMMARY:Pokémon GO na CCXP 2026 (São Paulo)
+DESCRIPTION:Horário no jogo: 11:00–20:00 | Evento presencial no Expo Sã
+ o Paulo celebrando os 10 anos do Pokémon GO (qui/sex 12h–21h\; sáb/do
+ m 11h–20h): estátuas dos líderes de equipe e Professor Willow\, mostr
+ a de telas clássicas e Desafio da Ótima Jogada. | Fonte: https://pokemo
+ ngo.com/pt-BR/news/pokemon-go-at-ccxp2026
+LOCATION:São Paulo Expo · Rod. dos Imigrantes\, 1\,5 km — São Paulo/SP
+DTSTART;TZID=America/Fortaleza:20261203T110000
+DTEND;TZID=America/Fortaleza:20261206T200000
+URL:https://pokemongo.com/pt-BR/news/pokemon-go-at-ccxp2026
+END:VEVENT
+BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-12-03@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Quinta de Batalhas GO
 DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia.
 DTSTART;VALUE=DATE:20261203
@@ -618,7 +632,7 @@ DTEND;VALUE=DATE:20261204
 END:VEVENT
 BEGIN:VEVENT
 UID:sexta-amizade-2026-12-04@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Sexta da Amizade
 DESCRIPTION:Horário: Bônus de sexta (dia todo) | Bônus de amizade e troc
  as ao longo da sexta-feira.
@@ -628,7 +642,7 @@ DTEND;VALUE=DATE:20261205
 END:VEVENT
 BEGIN:VEVENT
 UID:max-battle-day-dec-2026@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Dia de Batalhas Max: Inteleon Gigamax
 DESCRIPTION:Horário no jogo: 14:00–17:00 | Inteleon Gigamax estreia em B
  atalhas Max de seis estrelas e poderá ser encontrado em sua forma Brilha
@@ -647,15 +661,29 @@ URL:https://pokemongo.com/pt-BR/news/gigantamax-inteleon-max-battle-day-202
 END:VEVENT
 BEGIN:VEVENT
 UID:domingo-pitoresco-2026-12-06@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 END:VEVENT
 BEGIN:VEVENT
+UID:pokemon-go-summer-splash-2026@gonexus
+DTSTAMP:20261204T120000Z
+SUMMARY:Tchibum de Verão (Brasil e Hemisfério Sul)
+DESCRIPTION:Horário no jogo: 10:00–20:00 | Pesquisa Temporária gratuita
+  no Brasil e América do Sul com foco em Pokémon do tipo Água (Psyduck\
+ , Marill e Squirtle com chapéu de festa)\, liberada em 3 etapas: 21/12\,
+  04/01 e 18/01 às 10h. Também conta com caça ao tesouro presencial em 
+ praias selecionadas\, incluindo o Rio de Janeiro. | Fonte: https://pokemo
+ ngo.com/pt-BR/news/pokemon-go-summer-splash-2026
+DTSTART;TZID=America/Fortaleza:20261207T100000
+DTEND;TZID=America/Fortaleza:20270131T200000
+URL:https://pokemongo.com/pt-BR/news/pokemon-go-summer-splash-2026
+END:VEVENT
+BEGIN:VEVENT
 UID:segunda-max-2026-12-07@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Segunda Max: Deino
 DESCRIPTION:Horário: Bônus de segunda (dia todo) | Bônus de Segunda Max 
  ao longo do dia. Consulte o Pokémon da semana.
@@ -665,7 +693,7 @@ DTEND;VALUE=DATE:20261208
 END:VEVENT
 BEGIN:VEVENT
 UID:champions-celebration-2026@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Evento de Celebração de Pokémon Champions
 DESCRIPTION:Horário no jogo: 10:00–20:00 | De 8 a 14/12\, das 10h às 20
  h. Encontros na natureza com Charmander\, Starly\, Grookey e outros\; Bag
@@ -682,7 +710,7 @@ URL:https://pokemongo.com/pt-BR/news/pokemon-champions-celebration-event-20
 END:VEVENT
 BEGIN:VEVENT
 UID:terca-vitrine-2026-12-08@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Terça de Vitrine
 DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
  ada\; mais Vitrines em mais Poképaradas.
@@ -691,7 +719,7 @@ DTEND;VALUE=DATE:20261209
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-lendaria-2026-12-09@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Lendária: Surpresa (a confirmar)
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Reides lendárias das 18h às
   19h. O check-in no Campfire pode começar antes.
@@ -701,7 +729,7 @@ DTEND;TZID=America/Fortaleza:20261209T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-holofote-2026-12-10@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora do Holofote: Starly
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Pokémon em destaque das 18h 
  às 19h. Bônus conforme a semana. | Bônus: 2× Poeira Estelar por captu
@@ -712,7 +740,7 @@ DTEND;TZID=America/Fortaleza:20261210T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-12-10@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Quinta de Batalhas GO
 DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia.
 DTSTART;VALUE=DATE:20261210
@@ -720,7 +748,7 @@ DTEND;VALUE=DATE:20261211
 END:VEVENT
 BEGIN:VEVENT
 UID:minior-geminidas-2026@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Chuva de Minior: Gemínidas
 DESCRIPTION:Horário no jogo: 17:00–23:59 | Minior poderá aparecer com m
  aior frequência e conceder mais Poeira Estelar. Maior chance de apariç
@@ -732,7 +760,7 @@ URL:https://pokemongo.com/pt-BR/news/minior-meteor-showers-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:sexta-amizade-2026-12-11@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Sexta da Amizade
 DESCRIPTION:Horário: Bônus de sexta (dia todo) | Bônus de amizade e troc
  as ao longo da sexta-feira.
@@ -742,7 +770,7 @@ DTEND;VALUE=DATE:20261212
 END:VEVENT
 BEGIN:VEVENT
 UID:community-december-2026@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Dia Comunitário de dezembro
 DESCRIPTION:Horário no jogo: 14:00–17:00 | Sábado: Vulpix\, Vulpix de A
  lola\, Grookey\, Scorbunny\, Lechonk e Tinkatink\; Piplup também poderá
@@ -759,7 +787,7 @@ URL:https://pokemongo.com/pt-BR/news/community-day-december-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:domingo-pitoresco-2026-12-13@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261213
@@ -767,7 +795,7 @@ DTEND;VALUE=DATE:20261214
 END:VEVENT
 BEGIN:VEVENT
 UID:segunda-max-2026-12-14@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Segunda Max: Eevee
 DESCRIPTION:Horário: Bônus de segunda (dia todo) | Bônus de Segunda Max 
  ao longo do dia. Consulte o Pokémon da semana.
@@ -777,7 +805,7 @@ DTEND;VALUE=DATE:20261215
 END:VEVENT
 BEGIN:VEVENT
 UID:choose-your-path-daydream-destinations-2026@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Escolha Seu Caminho: Destinos dos Sonhos
 DESCRIPTION:Horário no jogo: 10:00–20:00 | Pesquisa Temporária com esco
  lha entre três caminhos: Explorar\, Capturar ou Batalhar. A escolha defi
@@ -791,7 +819,7 @@ URL:https://pokemongo.com/pt-BR/news/choose-your-path-daydream-destinations
 END:VEVENT
 BEGIN:VEVENT
 UID:terca-vitrine-2026-12-15@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Terça de Vitrine
 DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
  ada\; mais Vitrines em mais Poképaradas.
@@ -800,7 +828,7 @@ DTEND;VALUE=DATE:20261216
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-lendaria-2026-12-16@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Lendária: Ho-Oh
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Reides lendárias das 18h às
   19h. O check-in no Campfire pode começar antes.
@@ -810,7 +838,7 @@ DTEND;TZID=America/Fortaleza:20261216T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-holofote-2026-12-17@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora do Holofote: Bergmite
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Pokémon em destaque das 18h 
  às 19h. Bônus conforme a semana. | Bônus: 2× PE por evolução
@@ -820,7 +848,7 @@ DTEND;TZID=America/Fortaleza:20261217T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-12-17@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Quinta de Batalhas GO
 DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia.
 DTSTART;VALUE=DATE:20261217
@@ -828,7 +856,7 @@ DTEND;VALUE=DATE:20261218
 END:VEVENT
 BEGIN:VEVENT
 UID:sexta-amizade-2026-12-18@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Sexta da Amizade
 DESCRIPTION:Horário: Bônus de sexta (dia todo) | Bônus de amizade e troc
  as ao longo da sexta-feira.
@@ -838,18 +866,22 @@ DTEND;VALUE=DATE:20261219
 END:VEVENT
 BEGIN:VEVENT
 UID:raid-day-dec-2026@gonexus
-DTSTAMP:20261127T120000Z
-SUMMARY:Dia de Reides
-DESCRIPTION:Data confirmada pela Niantic. Datamine aponta um Clone Special 
- Raid Day com Mewtwo de Armadura\, mas essa informação ainda não foi co
- nfirmada. | Fonte: https://pokemongo.com/pt-BR/news/save-the-date-s25
-DTSTART;VALUE=DATE:20261219
-DTEND;VALUE=DATE:20261220
-URL:https://pokemongo.com/pt-BR/news/save-the-date-s25
+DTSTAMP:20261204T120000Z
+SUMMARY:Dia de Reides Especial: Clones (Mewtwo de Armadura)
+DESCRIPTION:Horário no jogo: 06:00–21:00 | Mewtwo de Armadura retorna em
+  Reides de 5★ das 14h às 17h conhecendo Golpe Psíquico. Das 6h às 14
+ h e das 17h às 21h: Pikachu Clone (1★) e Venusaur\, Charizard e Blasto
+ ise Clone (3★). Até 6 Passes gratuitos ao girar Ginásios e limite de 
+ 20 Reides remotas (18/12 7h a 20/12 6h59 de Brasília). Sem versão Brilh
+ ante disponível. | Fonte: https://pokemongo.com/pt-BR/news/clone-special
+ -raid-day-2026
+DTSTART;TZID=America/Fortaleza:20261219T060000
+DTEND;TZID=America/Fortaleza:20261219T210000
+URL:https://pokemongo.com/pt-BR/news/clone-special-raid-day-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:domingo-pitoresco-2026-12-20@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261220
@@ -857,7 +889,7 @@ DTEND;VALUE=DATE:20261221
 END:VEVENT
 BEGIN:VEVENT
 UID:segunda-max-2026-12-21@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Segunda Max: Sandshrew de Alola
 DESCRIPTION:Horário: Bônus de segunda (dia todo) | Bônus de Segunda Max 
  ao longo do dia. Consulte o Pokémon da semana.
@@ -867,7 +899,7 @@ DTEND;VALUE=DATE:20261222
 END:VEVENT
 BEGIN:VEVENT
 UID:terca-vitrine-2026-12-22@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Terça de Vitrine
 DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
  ada\; mais Vitrines em mais Poképaradas.
@@ -875,8 +907,22 @@ DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 END:VEVENT
 BEGIN:VEVENT
+UID:winter-holiday-2026@gonexus
+DTSTAMP:20261204T120000Z
+SUMMARY:Festas de fim de ano do Pokémon GO
+DESCRIPTION:Horário no jogo: 10:00–20:00 | De 22 a 28/12\, das 10h às 2
+ 0h. Estreia do Super Nível Máximo para Mega Glalie (com o ataque Raio C
+ ongelante+)\, Rolycoly Brilhante e novos trajes festivos para Tangela\, T
+ angrowth\, Wooper de Paldea e Clodsire. Passe GO festivo com metade da di
+ stância de Ovos e tarefas extras a partir de 25/12. | Fonte: https://pok
+ emongo.com/pt-BR/news/winter-holiday-2026
+DTSTART;TZID=America/Fortaleza:20261222T100000
+DTEND;TZID=America/Fortaleza:20261228T200000
+URL:https://pokemongo.com/pt-BR/news/winter-holiday-2026
+END:VEVENT
+BEGIN:VEVENT
 UID:hora-lendaria-2026-12-23@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Lendária: Lugia
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Reides lendárias das 18h às
   19h. O check-in no Campfire pode começar antes.
@@ -886,7 +932,7 @@ DTEND;TZID=America/Fortaleza:20261223T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-holofote-2026-12-24@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora do Holofote: Delibird
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Pokémon em destaque das 18h 
  às 19h. Bônus conforme a semana. | Bônus: 2× PE por captura
@@ -896,7 +942,7 @@ DTEND;TZID=America/Fortaleza:20261224T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-12-24@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Quinta de Batalhas GO
 DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia.
 DTSTART;VALUE=DATE:20261224
@@ -904,7 +950,7 @@ DTEND;VALUE=DATE:20261225
 END:VEVENT
 BEGIN:VEVENT
 UID:sexta-amizade-2026-12-25@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Sexta da Amizade
 DESCRIPTION:Horário: Bônus de sexta (dia todo) | Bônus de amizade e troc
  as ao longo da sexta-feira.
@@ -914,7 +960,7 @@ DTEND;VALUE=DATE:20261226
 END:VEVENT
 BEGIN:VEVENT
 UID:hatch-day-dec-2026@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Dia de Chocar
 DESCRIPTION:Data confirmada pela Niantic. Chingling é apontado em datamine
   como possível destaque\, ainda sem confirmação oficial. | Fonte: http
@@ -925,7 +971,7 @@ URL:https://pokemongo.com/pt-BR/news/save-the-date-s25
 END:VEVENT
 BEGIN:VEVENT
 UID:domingo-pitoresco-2026-12-27@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261227
@@ -933,7 +979,7 @@ DTEND;VALUE=DATE:20261228
 END:VEVENT
 BEGIN:VEVENT
 UID:segunda-max-2026-12-28@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Segunda Max: Magikarp
 DESCRIPTION:Horário: Bônus de segunda (dia todo) | Bônus de Segunda Max 
  ao longo do dia. Consulte o Pokémon da semana.
@@ -943,7 +989,7 @@ DTEND;VALUE=DATE:20261229
 END:VEVENT
 BEGIN:VEVENT
 UID:new-year-2027-rumor@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Ano-Novo 2027 • programação ainda não divulgada
 DESCRIPTION:A programação mensal da Jogada Excelente indica o período de
   29/12/2026 a 04/01/2027 para um evento de Ano-Novo. Até o momento\, a N
@@ -954,7 +1000,7 @@ DTEND;VALUE=DATE:20270105
 END:VEVENT
 BEGIN:VEVENT
 UID:terca-vitrine-2026-12-29@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Terça de Vitrine
 DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
  ada\; mais Vitrines em mais Poképaradas.
@@ -963,7 +1009,7 @@ DTEND;VALUE=DATE:20261230
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-lendaria-2026-12-30@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Lendária: Pokémon em forma Therian (a confirmar)
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Reides lendárias das 18h às
   19h. O check-in no Campfire pode começar antes.
@@ -973,7 +1019,7 @@ DTEND;TZID=America/Fortaleza:20261230T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-holofote-2026-12-31@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora do Holofote: Plusle e Minun
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Pokémon em destaque das 18h 
  às 19h. Bônus conforme a semana. | Bônus: 2× Doces por captura
@@ -983,7 +1029,7 @@ DTEND;TZID=America/Fortaleza:20261231T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-12-31@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Quinta de Batalhas GO
 DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia.
 DTSTART;VALUE=DATE:20261231
@@ -991,7 +1037,7 @@ DTEND;VALUE=DATE:20270101
 END:VEVENT
 BEGIN:VEVENT
 UID:sexta-amizade-2027-01-01@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Sexta da Amizade
 DESCRIPTION:Horário: Bônus de sexta (dia todo) | Bônus de amizade e troc
  as ao longo da sexta-feira.
@@ -1001,7 +1047,7 @@ DTEND;VALUE=DATE:20270102
 END:VEVENT
 BEGIN:VEVENT
 UID:s25-community-classic-2027-01-02@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Clássico do Dia Comunitário
 DESCRIPTION:Horário: Horário e detalhes a confirmar | Data anunciada para
   o Clássico do Dia Comunitário. Pokémon em destaque e detalhes ainda s
@@ -1013,7 +1059,7 @@ URL:https://pokemongo.com/pt-BR/news/save-the-date-s25
 END:VEVENT
 BEGIN:VEVENT
 UID:domingo-pitoresco-2027-01-03@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270103
@@ -1021,7 +1067,7 @@ DTEND;VALUE=DATE:20270104
 END:VEVENT
 BEGIN:VEVENT
 UID:segunda-max-2027-01-04@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Segunda Max
 DESCRIPTION:Horário: Bônus de segunda (dia todo) | Bônus de Segunda Max 
  ao longo do dia. Consulte o Pokémon da semana.
@@ -1031,7 +1077,7 @@ DTEND;VALUE=DATE:20270105
 END:VEVENT
 BEGIN:VEVENT
 UID:terca-vitrine-2027-01-05@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Terça de Vitrine
 DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
  ada\; mais Vitrines em mais Poképaradas.
@@ -1040,7 +1086,7 @@ DTEND;VALUE=DATE:20270106
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-lendaria-2027-01-06@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Lendária
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Reides lendárias das 18h às
   19h. O check-in no Campfire pode começar antes.
@@ -1050,7 +1096,7 @@ DTEND;TZID=America/Fortaleza:20270106T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-holofote-2027-01-07@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora do Holofote
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Pokémon em destaque das 18h 
  às 19h. Bônus conforme a semana.
@@ -1060,7 +1106,7 @@ DTEND;TZID=America/Fortaleza:20270107T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:quinta-batalhas-go-2027-01-07@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Quinta de Batalhas GO
 DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia.
 DTSTART;VALUE=DATE:20270107
@@ -1068,7 +1114,7 @@ DTEND;VALUE=DATE:20270108
 END:VEVENT
 BEGIN:VEVENT
 UID:sexta-amizade-2027-01-08@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Sexta da Amizade
 DESCRIPTION:Horário: Bônus de sexta (dia todo) | Bônus de amizade e troc
  as ao longo da sexta-feira.
@@ -1078,7 +1124,7 @@ DTEND;VALUE=DATE:20270109
 END:VEVENT
 BEGIN:VEVENT
 UID:s25-super-mega-2027-01-09@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Dia de Super Megarreides
 DESCRIPTION:Horário: Horário e detalhes a confirmar | Data anunciada para
   a Temporada 25. Pokémon em destaque e horários ainda serão divulgados
@@ -1089,7 +1135,7 @@ URL:https://pokemongo.com/pt-BR/news/save-the-date-s25
 END:VEVENT
 BEGIN:VEVENT
 UID:domingo-pitoresco-2027-01-10@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270110
@@ -1097,7 +1143,7 @@ DTEND;VALUE=DATE:20270111
 END:VEVENT
 BEGIN:VEVENT
 UID:segunda-max-2027-01-11@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Segunda Max
 DESCRIPTION:Horário: Bônus de segunda (dia todo) | Bônus de Segunda Max 
  ao longo do dia. Consulte o Pokémon da semana.
@@ -1107,7 +1153,7 @@ DTEND;VALUE=DATE:20270112
 END:VEVENT
 BEGIN:VEVENT
 UID:choose-your-path-jan-2027@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Escolha Seu Caminho
 DESCRIPTION:Horário no jogo: 10:00–20:00 | Pesquisa Temporária com esco
  lha entre três caminhos: Explorar\, Capturar ou Batalhar. A escolha defi
@@ -1120,7 +1166,7 @@ URL:https://pokemongo.com/pt-BR/news/choose-your-path-daydream-destinations
 END:VEVENT
 BEGIN:VEVENT
 UID:terca-vitrine-2027-01-12@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Terça de Vitrine
 DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
  ada\; mais Vitrines em mais Poképaradas.
@@ -1129,7 +1175,7 @@ DTEND;VALUE=DATE:20270113
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-lendaria-2027-01-13@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Lendária
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Reides lendárias das 18h às
   19h. O check-in no Campfire pode começar antes.
@@ -1139,7 +1185,7 @@ DTEND;TZID=America/Fortaleza:20270113T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-holofote-2027-01-14@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora do Holofote
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Pokémon em destaque das 18h 
  às 19h. Bônus conforme a semana.
@@ -1149,7 +1195,7 @@ DTEND;TZID=America/Fortaleza:20270114T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:quinta-batalhas-go-2027-01-14@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Quinta de Batalhas GO
 DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia.
 DTSTART;VALUE=DATE:20270114
@@ -1157,7 +1203,7 @@ DTEND;VALUE=DATE:20270115
 END:VEVENT
 BEGIN:VEVENT
 UID:sexta-amizade-2027-01-15@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Sexta da Amizade
 DESCRIPTION:Horário: Bônus de sexta (dia todo) | Bônus de amizade e troc
  as ao longo da sexta-feira.
@@ -1167,7 +1213,7 @@ DTEND;VALUE=DATE:20270116
 END:VEVENT
 BEGIN:VEVENT
 UID:s25-community-2027-01-16@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Dia Comunitário de janeiro
 DESCRIPTION:Horário: Horário e detalhes a confirmar | Data anunciada para
   a Temporada 25. Pokémon em destaque e programação ainda serão divulg
@@ -1178,7 +1224,7 @@ URL:https://pokemongo.com/pt-BR/news/save-the-date-s25
 END:VEVENT
 BEGIN:VEVENT
 UID:domingo-pitoresco-2027-01-17@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270117
@@ -1186,7 +1232,7 @@ DTEND;VALUE=DATE:20270118
 END:VEVENT
 BEGIN:VEVENT
 UID:segunda-max-2027-01-18@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Segunda Max
 DESCRIPTION:Horário: Bônus de segunda (dia todo) | Bônus de Segunda Max 
  ao longo do dia. Consulte o Pokémon da semana.
@@ -1196,7 +1242,7 @@ DTEND;VALUE=DATE:20270119
 END:VEVENT
 BEGIN:VEVENT
 UID:terca-vitrine-2027-01-19@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Terça de Vitrine
 DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
  ada\; mais Vitrines em mais Poképaradas.
@@ -1205,7 +1251,7 @@ DTEND;VALUE=DATE:20270120
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-lendaria-2027-01-20@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Lendária
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Reides lendárias das 18h às
   19h. O check-in no Campfire pode começar antes.
@@ -1215,7 +1261,7 @@ DTEND;TZID=America/Fortaleza:20270120T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-holofote-2027-01-21@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora do Holofote
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Pokémon em destaque das 18h 
  às 19h. Bônus conforme a semana.
@@ -1225,7 +1271,7 @@ DTEND;TZID=America/Fortaleza:20270121T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:quinta-batalhas-go-2027-01-21@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Quinta de Batalhas GO
 DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia.
 DTSTART;VALUE=DATE:20270121
@@ -1233,7 +1279,7 @@ DTEND;VALUE=DATE:20270122
 END:VEVENT
 BEGIN:VEVENT
 UID:sexta-amizade-2027-01-22@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Sexta da Amizade
 DESCRIPTION:Horário: Bônus de sexta (dia todo) | Bônus de amizade e troc
  as ao longo da sexta-feira.
@@ -1243,7 +1289,7 @@ DTEND;VALUE=DATE:20270123
 END:VEVENT
 BEGIN:VEVENT
 UID:s25-max-2027-01-23@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Dia de Batalhas Max
 DESCRIPTION:Horário: Horário e detalhes a confirmar | Data anunciada para
   a Temporada 25. Pokémon em destaque e detalhes ainda serão divulgados.
@@ -1254,7 +1300,7 @@ URL:https://pokemongo.com/pt-BR/news/save-the-date-s25
 END:VEVENT
 BEGIN:VEVENT
 UID:domingo-pitoresco-2027-01-24@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270124
@@ -1262,7 +1308,7 @@ DTEND;VALUE=DATE:20270125
 END:VEVENT
 BEGIN:VEVENT
 UID:segunda-max-2027-01-25@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Segunda Max
 DESCRIPTION:Horário: Bônus de segunda (dia todo) | Bônus de Segunda Max 
  ao longo do dia. Consulte o Pokémon da semana.
@@ -1272,7 +1318,7 @@ DTEND;VALUE=DATE:20270126
 END:VEVENT
 BEGIN:VEVENT
 UID:choose-your-path-late-jan-2027@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Escolha Seu Caminho
 DESCRIPTION:Horário no jogo: 10:00–20:00 | Pesquisa Temporária com esco
  lha entre três caminhos: Explorar\, Capturar ou Batalhar. A escolha defi
@@ -1285,7 +1331,7 @@ URL:https://pokemongo.com/pt-BR/news/choose-your-path-daydream-destinations
 END:VEVENT
 BEGIN:VEVENT
 UID:terca-vitrine-2027-01-26@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Terça de Vitrine
 DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
  ada\; mais Vitrines em mais Poképaradas.
@@ -1294,7 +1340,7 @@ DTEND;VALUE=DATE:20270127
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-lendaria-2027-01-27@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Lendária
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Reides lendárias das 18h às
   19h. O check-in no Campfire pode começar antes.
@@ -1304,7 +1350,7 @@ DTEND;TZID=America/Fortaleza:20270127T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-holofote-2027-01-28@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora do Holofote
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Pokémon em destaque das 18h 
  às 19h. Bônus conforme a semana.
@@ -1314,7 +1360,7 @@ DTEND;TZID=America/Fortaleza:20270128T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:quinta-batalhas-go-2027-01-28@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Quinta de Batalhas GO
 DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia.
 DTSTART;VALUE=DATE:20270128
@@ -1322,7 +1368,7 @@ DTEND;VALUE=DATE:20270129
 END:VEVENT
 BEGIN:VEVENT
 UID:sexta-amizade-2027-01-29@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Sexta da Amizade
 DESCRIPTION:Horário: Bônus de sexta (dia todo) | Bônus de amizade e troc
  as ao longo da sexta-feira.
@@ -1332,7 +1378,7 @@ DTEND;VALUE=DATE:20270130
 END:VEVENT
 BEGIN:VEVENT
 UID:s25-super-mega-2027-01-30@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Dia de Super Megarreides
 DESCRIPTION:Horário: Horário e detalhes a confirmar | Data anunciada para
   a Temporada 25. Pokémon em destaque e horários ainda serão divulgados
@@ -1343,7 +1389,7 @@ URL:https://pokemongo.com/pt-BR/news/save-the-date-s25
 END:VEVENT
 BEGIN:VEVENT
 UID:domingo-pitoresco-2027-01-31@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270131
@@ -1351,7 +1397,7 @@ DTEND;VALUE=DATE:20270201
 END:VEVENT
 BEGIN:VEVENT
 UID:segunda-max-2027-02-01@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Segunda Max
 DESCRIPTION:Horário: Bônus de segunda (dia todo) | Bônus de Segunda Max 
  ao longo do dia. Consulte o Pokémon da semana.
@@ -1361,7 +1407,7 @@ DTEND;VALUE=DATE:20270202
 END:VEVENT
 BEGIN:VEVENT
 UID:terca-vitrine-2027-02-02@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Terça de Vitrine
 DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
  ada\; mais Vitrines em mais Poképaradas.
@@ -1370,7 +1416,7 @@ DTEND;VALUE=DATE:20270203
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-lendaria-2027-02-03@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Lendária
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Reides lendárias das 18h às
   19h. O check-in no Campfire pode começar antes.
@@ -1380,7 +1426,7 @@ DTEND;TZID=America/Fortaleza:20270203T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-holofote-2027-02-04@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora do Holofote
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Pokémon em destaque das 18h 
  às 19h. Bônus conforme a semana.
@@ -1390,7 +1436,7 @@ DTEND;TZID=America/Fortaleza:20270204T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:quinta-batalhas-go-2027-02-04@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Quinta de Batalhas GO
 DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia.
 DTSTART;VALUE=DATE:20270204
@@ -1398,7 +1444,7 @@ DTEND;VALUE=DATE:20270205
 END:VEVENT
 BEGIN:VEVENT
 UID:sexta-amizade-2027-02-05@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Sexta da Amizade
 DESCRIPTION:Horário: Bônus de sexta (dia todo) | Bônus de amizade e troc
  as ao longo da sexta-feira.
@@ -1408,7 +1454,7 @@ DTEND;VALUE=DATE:20270206
 END:VEVENT
 BEGIN:VEVENT
 UID:s25-community-2027-02-06@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Dia Comunitário de fevereiro
 DESCRIPTION:Horário: Horário e detalhes a confirmar | Data anunciada para
   a Temporada 25. Pokémon em destaque e programação ainda serão divulg
@@ -1419,7 +1465,7 @@ URL:https://pokemongo.com/pt-BR/news/save-the-date-s25
 END:VEVENT
 BEGIN:VEVENT
 UID:domingo-pitoresco-2027-02-07@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270207
@@ -1427,7 +1473,7 @@ DTEND;VALUE=DATE:20270208
 END:VEVENT
 BEGIN:VEVENT
 UID:segunda-max-2027-02-08@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Segunda Max
 DESCRIPTION:Horário: Bônus de segunda (dia todo) | Bônus de Segunda Max 
  ao longo do dia. Consulte o Pokémon da semana.
@@ -1437,7 +1483,7 @@ DTEND;VALUE=DATE:20270209
 END:VEVENT
 BEGIN:VEVENT
 UID:terca-vitrine-2027-02-09@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Terça de Vitrine
 DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
  ada\; mais Vitrines em mais Poképaradas.
@@ -1446,7 +1492,7 @@ DTEND;VALUE=DATE:20270210
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-lendaria-2027-02-10@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Lendária
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Reides lendárias das 18h às
   19h. O check-in no Campfire pode começar antes.
@@ -1456,7 +1502,7 @@ DTEND;TZID=America/Fortaleza:20270210T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-holofote-2027-02-11@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora do Holofote
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Pokémon em destaque das 18h 
  às 19h. Bônus conforme a semana.
@@ -1466,7 +1512,7 @@ DTEND;TZID=America/Fortaleza:20270211T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:quinta-batalhas-go-2027-02-11@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Quinta de Batalhas GO
 DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia.
 DTSTART;VALUE=DATE:20270211
@@ -1474,7 +1520,7 @@ DTEND;VALUE=DATE:20270212
 END:VEVENT
 BEGIN:VEVENT
 UID:sexta-amizade-2027-02-12@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Sexta da Amizade
 DESCRIPTION:Horário: Bônus de sexta (dia todo) | Bônus de amizade e troc
  as ao longo da sexta-feira.
@@ -1484,7 +1530,7 @@ DTEND;VALUE=DATE:20270213
 END:VEVENT
 BEGIN:VEVENT
 UID:s25-raid-2027-02-13@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Dia de Reides
 DESCRIPTION:Horário: Horário e detalhes a confirmar | Data anunciada para
   a Temporada 25. Pokémon em destaque e horários ainda serão divulgados
@@ -1495,7 +1541,7 @@ URL:https://pokemongo.com/pt-BR/news/save-the-date-s25
 END:VEVENT
 BEGIN:VEVENT
 UID:domingo-pitoresco-2027-02-14@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270214
@@ -1503,7 +1549,7 @@ DTEND;VALUE=DATE:20270215
 END:VEVENT
 BEGIN:VEVENT
 UID:segunda-max-2027-02-15@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Segunda Max
 DESCRIPTION:Horário: Bônus de segunda (dia todo) | Bônus de Segunda Max 
  ao longo do dia. Consulte o Pokémon da semana.
@@ -1513,7 +1559,7 @@ DTEND;VALUE=DATE:20270216
 END:VEVENT
 BEGIN:VEVENT
 UID:choose-your-path-feb-2027@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Escolha Seu Caminho
 DESCRIPTION:Horário no jogo: 10:00–20:00 | Pesquisa Temporária com esco
  lha entre três caminhos: Explorar\, Capturar ou Batalhar. A escolha defi
@@ -1526,7 +1572,7 @@ URL:https://pokemongo.com/pt-BR/news/choose-your-path-daydream-destinations
 END:VEVENT
 BEGIN:VEVENT
 UID:terca-vitrine-2027-02-16@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Terça de Vitrine
 DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
  ada\; mais Vitrines em mais Poképaradas.
@@ -1535,7 +1581,7 @@ DTEND;VALUE=DATE:20270217
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-lendaria-2027-02-17@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Lendária
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Reides lendárias das 18h às
   19h. O check-in no Campfire pode começar antes.
@@ -1545,7 +1591,7 @@ DTEND;TZID=America/Fortaleza:20270217T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-holofote-2027-02-18@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora do Holofote
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Pokémon em destaque das 18h 
  às 19h. Bônus conforme a semana.
@@ -1555,7 +1601,7 @@ DTEND;TZID=America/Fortaleza:20270218T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:quinta-batalhas-go-2027-02-18@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Quinta de Batalhas GO
 DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia.
 DTSTART;VALUE=DATE:20270218
@@ -1563,7 +1609,7 @@ DTEND;VALUE=DATE:20270219
 END:VEVENT
 BEGIN:VEVENT
 UID:s25-tour-la-taiwan-2027@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Pokémon GO Tour: Alola — Kaohsiung e Los Angeles
 DESCRIPTION:Horário: Horário e detalhes a confirmar | Eventos presenciais
   de Pokémon GO Tour 2027\, celebrando a região de Alola\, de 19 a 21 de
@@ -1576,7 +1622,7 @@ URL:https://pokemongo.com/pt-BR/news/save-the-date-go-tour-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:sexta-amizade-2027-02-19@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Sexta da Amizade
 DESCRIPTION:Horário: Bônus de sexta (dia todo) | Bônus de amizade e troc
  as ao longo da sexta-feira.
@@ -1586,7 +1632,7 @@ DTEND;VALUE=DATE:20270220
 END:VEVENT
 BEGIN:VEVENT
 UID:domingo-pitoresco-2027-02-21@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270221
@@ -1594,7 +1640,7 @@ DTEND;VALUE=DATE:20270222
 END:VEVENT
 BEGIN:VEVENT
 UID:segunda-max-2027-02-22@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Segunda Max
 DESCRIPTION:Horário: Bônus de segunda (dia todo) | Bônus de Segunda Max 
  ao longo do dia. Consulte o Pokémon da semana.
@@ -1604,7 +1650,7 @@ DTEND;VALUE=DATE:20270223
 END:VEVENT
 BEGIN:VEVENT
 UID:terca-vitrine-2027-02-23@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Terça de Vitrine
 DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
  ada\; mais Vitrines em mais Poképaradas.
@@ -1613,7 +1659,7 @@ DTEND;VALUE=DATE:20270224
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-lendaria-2027-02-24@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora Lendária
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Reides lendárias das 18h às
   19h. O check-in no Campfire pode começar antes.
@@ -1623,7 +1669,7 @@ DTEND;TZID=America/Fortaleza:20270224T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:hora-holofote-2027-02-25@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Hora do Holofote
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Pokémon em destaque das 18h 
  às 19h. Bônus conforme a semana.
@@ -1633,7 +1679,7 @@ DTEND;TZID=America/Fortaleza:20270225T190000
 END:VEVENT
 BEGIN:VEVENT
 UID:quinta-batalhas-go-2027-02-25@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Quinta de Batalhas GO
 DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia.
 DTSTART;VALUE=DATE:20270225
@@ -1641,7 +1687,7 @@ DTEND;VALUE=DATE:20270226
 END:VEVENT
 BEGIN:VEVENT
 UID:sexta-amizade-2027-02-26@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Sexta da Amizade
 DESCRIPTION:Horário: Bônus de sexta (dia todo) | Bônus de amizade e troc
  as ao longo da sexta-feira.
@@ -1651,7 +1697,7 @@ DTEND;VALUE=DATE:20270227
 END:VEVENT
 BEGIN:VEVENT
 UID:s25-tour-global-2027@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Pokémon GO Tour: Global
 DESCRIPTION:Horário: Horário e detalhes a confirmar | Fim de semana do Po
  kémon GO Tour 2027 Global. Detalhes da programação ainda serão divulg
@@ -1662,7 +1708,7 @@ URL:https://pokemongo.com/en/news/save-the-date-go-tour-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:domingo-pitoresco-2027-02-28@gonexus
-DTSTAMP:20261127T120000Z
+DTSTAMP:20261204T120000Z
 SUMMARY:Domingo Pitoresco
 DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270228

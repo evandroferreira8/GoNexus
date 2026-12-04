@@ -803,7 +803,7 @@ html[data-theme="dark"] .agenda-page :is(.ag-action,.ag-compact-event-actions a,
 html[data-theme="dark"] .agenda-page .ag-my-remind[aria-pressed="true"]{background:#fde047!important;border-color:#fde047!important;color:#07111f!important}
 html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047;border-color:#2a4168}
 </style>
-<link rel="stylesheet" href="agenda-depth.css?v=3.0.6">
+<link rel="stylesheet" href="agenda-depth.css?v=3.0.8">
 </head>
 <body class="agenda-page" data-studio-page>
 <go-nexus-header></go-nexus-header>
@@ -816,8 +816,10 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
         <div><h1 id="agMTitle">Agenda GO</h1><p id="agMMonthLabel">Novembro de 2026</p></div>
         <span class="ag-m-ufrn">Comunidade UFRN</span>
       </div>
-      <button type="button" class="ag-m-tz-btn" id="agMTzBtn">🕒 Fuso automático</button>
-      <button type="button" class="ag-gcal-hero-btn ag-gcal-mobile-btn" id="agMGcalAllBtn"><span aria-hidden="true">📅</span><span><strong>Levar agenda para o Google Agenda</strong><small>Sincronizar todos os eventos ou baixar (.ics)</small></span><span class="ag-gcal-arr" aria-hidden="true">↗</span></button>
+      <div class="ag-m-pillrow">
+        <button type="button" class="ag-m-tz-btn" id="agMTzBtn">🕒 Fuso automático</button>
+        <button type="button" class="ag-m-gcal-btn" id="agMGcalAllBtn">📅 Google Agenda</button>
+      </div>
       <nav class="ag-month-nav ag-month-nav-mobile" aria-label="Navegar entre meses">
         <button type="button" id="agMMonthPrev" aria-label="Mês anterior">‹</button>
         <span id="agMMonthNavLabel">Novembro de 2026</span>
@@ -902,8 +904,7 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
     <div class="ag-kicker">GO NEXUS / AGENDA 2026</div>
     <h1 id="agHeroTitle">Novembro <span>em jogo.</span></h1>
     <p>Eventos do jogo e encontros na UFRN, sem complicação.</p>
-    <div class="ag-meta"><span id="agMetaMonth">Dezembro de 2026</span><button type="button" class="ag-tz-btn" id="agTzBtn">🕒 Fuso automático</button><span id="agUpdatedAt">Atualização: carregando</span></div>
-    <div class="ag-hero-sync"><button type="button" class="ag-gcal-hero-btn" id="agGcalAllBtn"><span aria-hidden="true">📅</span><span><strong>Levar agenda completa para o Google Agenda</strong><small>Assine todos os eventos com 1 clique ou baixe em arquivo (.ics)</small></span><span class="ag-gcal-arr" aria-hidden="true">↗</span></button></div>
+    <div class="ag-meta"><span id="agMetaMonth">Dezembro de 2026</span><button type="button" class="ag-tz-btn" id="agTzBtn">🕒 Fuso automático</button><button type="button" class="ag-gcal-pill-btn" id="agGcalAllBtn">📅 Exportar para Google Agenda</button><span id="agUpdatedAt">Atualização: carregando</span></div>
   </div>
   <section class="ag-spotlight ag-spotlight-desktop" aria-label="Próximo evento em destaque" aria-live="polite">
     <span class="ag-spotlight-loading">Carregando próximo evento…</span>

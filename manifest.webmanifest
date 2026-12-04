@@ -1,0 +1,20 @@
+{
+  "name": "GO Nexus 3.0 — Central Pokémon GO",
+  "short_name": "GO Nexus",
+  "description": "Ferramentas, Pokédex com filtros, Central Mega & Max, Agenda GO e calculadoras mobile-first para Pokémon GO.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#060e1c",
+  "theme_color": "#1d4ed8",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

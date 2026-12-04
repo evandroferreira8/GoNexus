@@ -3,31 +3,73 @@
 
   if(!document.querySelector('link[rel="icon"]')){
     const icon=document.createElement('link');
-    icon.rel='icon';icon.type='image/svg+xml';icon.href='favicon.svg?v=studio-v3';
+    icon.rel='icon';icon.type='image/svg+xml';icon.href='favicon.svg?v=3.0';
     document.head.appendChild(icon);
   }
+  if(!document.querySelector('link[rel="manifest"]')){
+    const manifest=document.createElement('link');
+    manifest.rel='manifest';manifest.href='manifest.webmanifest';
+    document.head.appendChild(manifest);
+  }
+  if(!document.querySelector('link[rel="apple-touch-icon"]')){
+    const apple=document.createElement('link');
+    apple.rel='apple-touch-icon';apple.href='favicon.svg?v=3.0';
+    document.head.appendChild(apple);
+  }
+
+  // Register PWA Service Worker when served via http/https
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    window.addEventListener('load',()=>{
+      navigator.serviceWorker.register('./sw.js').catch(()=>{});
+    },{once:true});
+  }
+
+  let deferredPrompt=null;
+  window.addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault();
+    deferredPrompt=e;
+    document.querySelectorAll('go-nexus-header').forEach(h=>h.syncInstall?.());
+  });
 
   const FEEDBACK = "https://docs.google.com/forms/d/e/1FAIpQLSem76XFAbhD59iByOcJGgVR8tvYhuROQXgmUWOtKPatzjTGBA/viewform?usp=publish-editor";
+
+  const ICONS = {
+    pokedex: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h5.2m6.6 0h5.2"/><circle cx="12" cy="12" r="2.8" stroke="var(--gn-accent,#facc15)"/></svg>',
+    lendarios: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 14.5 9l5.8.6-4.4 3.8 1.3 5.7L12 16l-5.2 3.1 1.3-5.7-4.4-3.8L9.5 9 12 3.5Z"/><circle cx="12" cy="11.5" r="1.4" fill="var(--gn-accent,#facc15)" stroke="none"/></svg>',
+    fundos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="m4.5 16.5 5.2-5 4.3 4 3-3 3.5 4"/><circle cx="15.5" cy="9" r="1.6" fill="var(--gn-accent,#facc15)" stroke="none"/></svg>',
+    busca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15.2 15.2 4.8 4.8"/><path d="M8.5 10.5h4M10.5 8.5v4" stroke="var(--gn-accent,#facc15)"/></svg>',
+    gerador: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h7M4.5 12h5.5M4.5 17h7"/><path d="m14.5 7 4.5 5-4.5 5" stroke="var(--gn-accent,#facc15)"/></svg>',
+    caixa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 8 4v9l-8 4-8-4v-9l8-4Z"/><path d="M4 7.5 12 11.5l8-4M12 11.5v9" stroke="var(--gn-accent,#facc15)"/></svg>',
+    efeitos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5.5 13h5.5l-1 8 8.5-10.5H13V3Z"/><circle cx="18.5" cy="5.5" r="1.5" fill="var(--gn-accent,#facc15)" stroke="none"/></svg>',
+    poeira: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/><path d="m18.5 16 .9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z" fill="var(--gn-accent,#facc15)" stroke="none"/></svg>',
+    evolucoes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h11.5l-3-3M19 17H7.5l3 3"/><circle cx="17.5" cy="7" r="1.6" fill="var(--gn-accent,#facc15)" stroke="none"/><circle cx="6.5" cy="17" r="1.6" fill="var(--gn-accent,#facc15)" stroke="none"/></svg>',
+    formas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="9" height="9" rx="2.5"/><rect x="11" y="9" width="9" height="9" rx="2.5" stroke="var(--gn-accent,#facc15)"/></svg>',
+    poderes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 19.6 7.6v8.8L12 20.8l-7.6-4.4V7.6L12 3.2Z"/><path d="m12 8.2 3.6 3.8L12 15.8 8.4 12 12 8.2Z" stroke="var(--gn-accent,#facc15)"/></svg>',
+    combate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 19 6.5v5.3c0 4.5-3 7.8-7 9.2-4-1.4-7-4.7-7-9.2V6.5l7-3Z"/><path d="m9.5 12 2 2 3.5-4" stroke="var(--gn-accent,#facc15)"/></svg>',
+    pokeparadas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10.2c0 5.4-7 10.8-7 10.8S5 15.6 5 10.2a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10.2" r="2.4" stroke="var(--gn-accent,#facc15)"/></svg>'
+  };
+
   const TOOLS = [
-    { file: "pokedex.html", icon: "◉", label: "Pokédex", desc: "Conheça espécies, tipos, evoluções e modelos 3D" },
-    { file: "lendarios.html", icon: "👑", label: "Lendários no GO", desc: "Lendários, Míticos e Gigamax que faltam estrear" },
-    { file: "colecao-fundos.html", icon: "▧", label: "Coleção de Fundos", desc: "Seu checklist de fundos do Pokémon GO" },
-    { file: "guia-busca.html", icon: "🔎", label: "Guia de Busca", desc: "Filtros e comandos de pesquisa" },
-    { file: "gerador-pesquisas.html", icon: "🔢", label: "Gerador de Pesquisas", desc: "Converta listas em números da Pokédex" },
-    { file: "calculadora.html", icon: "🧮", label: "Vale a Caixa?", desc: "Compare ofertas da loja" },
-    { file: "efeitos-aventura.html", icon: "⚡", label: "Efeitos Aventura", desc: "Custos, duração e efeitos" },
-    { file: "poeira-estelar.html", icon: "✨", label: "Poeira Estelar", desc: "Pokémon com Poeira aumentada" },
-    { file: "evolucoes-especiais.html", icon: "🧬", label: "Evoluções Especiais", desc: "Pré-requisitos para evoluir" },
-    { file: "formas-especiais.html", icon: "🔄", label: "Formas e Variações", desc: "Fusões, formas e Shinies" },
-    { file: "central-mega.html", icon: "🔷", label: "Central Mega", desc: "Megas, energia e Meganíveis" },
-    { file: "central-max.html", icon: "🔴", label: "Central Max", desc: "Dinamax, Gigamax e Max" },
-    { file: "tipagens.html", icon: "🛡️", label: "Central de Combate", desc: "Pokémon, tipos, Reides, Max e clima" },
-    { file: "pokeparadas.html", icon: "📍", label: "Poképaradas", desc: "Como solicitar sem complicar" }
+    { file: "pokedex.html", icon: ICONS.pokedex, label: "Pokédex & Filtros", desc: "Espécies, modelos 3D e filtros de busca" },
+    { file: "lendarios.html", icon: ICONS.lendarios, label: "Lendários no GO", desc: "Lendários, Míticos e Gigamax inéditos" },
+    { file: "central-poderes.html", icon: ICONS.poderes, label: "Central Mega & Max", desc: "Megaevoluções, Dinamax e custos" },
+    { file: "colecao-fundos.html", icon: ICONS.fundos, label: "Coleção de Fundos", desc: "Checklist de fundos do Pokémon GO" },
+    { file: "tipagens.html", icon: ICONS.combate, label: "Central de Combate", desc: "Fraquezas, tipos, Reides e clima" },
+    { file: "gerador-pesquisas.html", icon: ICONS.gerador, label: "Gerador de Pesquisas", desc: "Converta listas em números da Pokédex" },
+    { file: "guia-busca.html", icon: ICONS.busca, label: "Guia de Busca", desc: "Catálogo completo de comandos PT/EN" },
+    { file: "calculadora.html", icon: ICONS.caixa, label: "Vale a Caixa?", desc: "Compare ofertas em moedas e R$" },
+    { file: "poeira-estelar.html", icon: ICONS.poeira, label: "Poeira Estelar", desc: "Pokémon com Poeira extra e bônus" },
+    { file: "efeitos-aventura.html", icon: ICONS.efeitos, label: "Efeitos Aventura", desc: "Custos, duração e efeitos fora de batalha" },
+    { file: "evolucoes-especiais.html", icon: ICONS.evolucoes, label: "Evoluções Especiais", desc: "Itens, companheiro e requisitos" },
+    { file: "formas-especiais.html", icon: ICONS.formas, label: "Formas e Variações", desc: "Fusões, mudanças de forma e Shinies" },
+    { file: "pokeparadas.html", icon: ICONS.pokeparadas, label: "Poképaradas", desc: "Como solicitar sem complicar" }
   ];
+
+  const EXTRA_TOOL_FILES = new Set(["central-mega.html", "central-max.html"]);
 
   const baseStyles = `
     :host, *, *::before, *::after { box-sizing: border-box; }
-    :host { display:block; width:100%; font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+    :host { display:block; width:100%; font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; --gn-accent:#facc15; }
   `;
 
   function currentFile(){
@@ -35,80 +77,151 @@
     return file && file.includes(".") ? file : "index.html";
   }
 
+  function themeState(){
+    const docEl = document.documentElement;
+    let stored = "auto";
+    try { stored = localStorage.getItem("go-nexus-theme") || "auto"; } catch(_) {}
+    const mode = docEl.dataset.themeMode || stored;
+    let resolved = docEl.dataset.theme;
+    if(!docEl.dataset.themeMode){
+      if(mode === "dark") resolved = "dark";
+      else if(mode === "light") resolved = "light";
+      else resolved = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    return { resolved: resolved === "dark" ? "dark" : "light", mode };
+  }
+
+  function themeButtonCopy(state){
+    if(state.mode === "dark") return { icon:"🌙", text:"Escuro", label:"Tema escuro ativo. Toque para alternar para claro" };
+    if(state.mode === "light") return { icon:"☀️", text:"Claro", label:"Tema claro ativo. Toque para alternar para automático" };
+    return { icon: state.resolved === "dark" ? "◐" : "◑", text:"Auto", label:"Tema automático ("+(state.resolved==="dark"?"escuro":"claro")+"). Toque para alternar" };
+  }
+
   class GoNexusHeader extends HTMLElement {
     connectedCallback(){
       if(this.shadowRoot) return;
       const current=currentFile();
-      const inTools=TOOLS.some(x=>x.file===current);
+      const inTools=TOOLS.some(x=>x.file===current) || EXTRA_TOOL_FILES.has(current);
       const toolLinks=TOOLS.map(page=>{
-        const active=current===page.file;
+        const active=current===page.file || (page.file==='central-poderes.html' && EXTRA_TOOL_FILES.has(current));
         return `<a href="${page.file}"${active?' class="active" aria-current="page"':''}><span class="tool-icon" aria-hidden="true">${page.icon}</span><span class="tool-copy"><strong>${page.label}</strong><small>${page.desc}</small></span></a>`;
       }).join("");
       const root=this.attachShadow({mode:"open"});
       root.innerHTML=`
         <style>
           ${baseStyles}
-          
+          header{width:100%;background:#ffffff;border-bottom:1px solid #d4e0f2;position:relative;z-index:800;transition:background .15s,border-color .15s}
+          .bar{width:min(1190px,100%);min-height:68px;padding:10px 20px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+          .identity{display:flex;align-items:center;gap:10px;min-width:0}
+          .mark{width:43px;height:43px;display:grid;place-items:center;flex:none;border-radius:13px;background:#1d4ed8;border:2px solid #0a1b3d;box-shadow:0 4px 12px rgba(29,78,216,.24)}
+          .mark svg{width:27px;height:27px}
+          .brand-wrap{display:flex;flex-direction:column;gap:1px}
+          .brand{font:800 1.28rem/1.05 'Inter',sans-serif;letter-spacing:-.04em;color:#0a1b3d;text-decoration:none;display:flex;align-items:center;gap:5px;white-space:nowrap}
+          .brand .nexus{color:#1d4ed8}
+          .brand .version{display:inline-flex;align-items:center;padding:2px 6px;border-radius:6px;background:#facc15;color:#0a1b3d;font:800 .72rem 'IBM Plex Mono',monospace;letter-spacing:-.02em}
+          .subtitle{color:#52688a;font-size:.7rem;line-height:1.2;font-weight:600}
+          .nav-wrap{display:flex;align-items:center;gap:8px;margin-left:auto}
+          nav.nav{display:flex;align-items:center;gap:4px}
+          .navlink,details.toolmenu>summary,.theme-btn,.install-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:#1f3b66;cursor:pointer;font:700 .83rem 'Inter',sans-serif;text-decoration:none;white-space:nowrap;gap:6px}
+          .navlink.active{color:#1d4ed8;background:#e8f0fe}
+          .navlink.cta{background:#1d4ed8;color:#fff}
+          .navlink.cta.active,.navlink.cta:hover{background:#1e40af;color:#fff}
+          .navlink:hover,details.toolmenu>summary:hover,.theme-btn:hover{background:#edf3fc;color:#0a1b3d}
+          .theme-btn{border-color:#d4e0f2;background:#f4f8ff;padding:8px 11px;font-size:.78rem}
+          .install-btn{border-color:#facc15;background:#fef9c3;color:#0a1b3d;font-size:.78rem;font-weight:800}
+          .install-btn[hidden]{display:none}
+          .navlink:focus-visible,summary:focus-visible,.menu a:focus-visible,.theme-btn:focus-visible,.install-btn:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+          details.toolmenu{position:relative}
+          details.toolmenu>summary{list-style:none;gap:6px}
+          details.toolmenu>summary::-webkit-details-marker{display:none}
+          .chev{display:grid;place-items:center;flex:none;width:28px;height:28px;position:relative;border:1px solid #c6d7ef;border-radius:7px;background:#e8f0fe;font-size:0;color:transparent}
+          .chev::after{content:"";width:8px;height:8px;border-right:2px solid #1d4ed8;border-bottom:2px solid #1d4ed8;transform:translateY(-2px) rotate(45deg);transition:transform .18s}
+          details.toolmenu[open] .chev::after{transform:translateY(2px) rotate(225deg)}
+          .menu{position:absolute;right:0;top:calc(100% + 12px);z-index:900;width:min(540px,calc(100vw - 28px));max-height:min(74vh,660px);overflow-y:auto;padding:10px;background:#fff;border:1px solid #c9d8ef;border-radius:17px;box-shadow:0 20px 60px rgba(10,27,61,.2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+          .menu a{display:flex;align-items:center;gap:10px;min-width:0;padding:10px;border-radius:11px;text-decoration:none;color:#0a1b3d;border:1px solid transparent}
+          .menu a:hover,.menu a.active{background:#e8f0fe;border-color:#c6d9fa}
+          .tool-icon{width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:#1d4ed8;color:#ffffff;display:grid;place-items:center;padding:7px}
+          .tool-icon svg{width:100%;height:100%}
+          .tool-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
+          .tool-copy strong{font-size:.82rem;color:#0a1b3d;line-height:1.25}
+          .tool-copy small{font-size:.69rem;color:#4b6183;line-height:1.28;white-space:normal}
+          .mobile-bottom{display:none}
 
-header{width:100%;background:#fff;border-bottom:1px solid #e2e8f2;position:relative;z-index:800}
-.bar{width:min(1190px,100%);min-height:68px;padding:10px 20px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.identity{display:flex;align-items:center;gap:10px;min-width:0}
-.mark{width:43px;height:43px;display:grid;place-items:center;flex:none;border-radius:50%;background:#fecb2f;border:2px solid #0b1f3b;box-shadow:0 0 0 4px #edf2fa}
-.mark svg{width:30px;height:30px}
-.brand-wrap{display:flex;flex-direction:column;gap:1px}
-.brand{font:800 1.37rem/1.03 'Outfit',sans-serif;letter-spacing:-.04em;color:#0b1f3b;text-decoration:none;display:flex;align-items:baseline;gap:4px;white-space:nowrap}
-.brand .nexus{color:#0b1f3b}.brand .version{font:800 .85rem 'Outfit',sans-serif;color:#2563eb}
-.subtitle{color:#667993;font-size:.7rem;line-height:1.2;font-weight:600}
-nav.nav{display:flex;align-items:center;gap:5px}
-.navlink,details.toolmenu>summary{display:flex;align-items:center;justify-content:center;min-height:43px;padding:10px 14px;border:0;border-radius:10px;background:transparent;color:#284366;cursor:pointer;font:700 .84rem 'DM Sans',sans-serif;text-decoration:none;white-space:nowrap}
-.navlink.active{color:#1c55ca;background:#eaf1ff}
-.navlink.cta{background:#2563eb;color:#fff}
-.navlink.cta.active,.navlink.cta:hover{background:#1748b7;color:#fff}
-.navlink:hover,details.toolmenu>summary:hover{background:#edf3fb;color:#0b1f3b}
-.navlink:focus-visible,summary:focus-visible,.menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
-details.toolmenu{position:relative}
-details.toolmenu>summary{list-style:none;gap:6px}
-details.toolmenu>summary::-webkit-details-marker{display:none}
-.chev{display:grid;place-items:center;flex:none;width:30px;height:30px;position:relative;border:1px solid #c6d7ef;border-radius:3px;background:#edf4ff;font-size:0;color:transparent}
-.chev::after{content:"";width:9px;height:9px;border-right:2px solid #1954aa;border-bottom:2px solid #1954aa;transform:translateY(-2px) rotate(45deg);transition:transform .18s}
-details.toolmenu[open] .chev::after{transform:translateY(2px) rotate(225deg)}
-details.toolmenu>summary:hover .chev{background:#dceaff;border-color:#8db1e5}
-.menu{position:absolute;right:0;top:calc(100% + 13px);z-index:900;width:min(520px,calc(100vw - 32px));max-height:min(73vh,650px);overflow-y:auto;padding:10px;background:#fff;border:1px solid #d5e0f1;border-radius:17px;box-shadow:0 20px 60px #12294523;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.menu a{display:flex;align-items:center;gap:10px;min-width:0;padding:10px;border-radius:10px;text-decoration:none;color:#0b1f3b;border:1px solid transparent}
-.menu a:hover,.menu a.active{background:#eef4ff;border-color:#d2e1fc}
-.tool-icon{width:35px;height:35px;flex:0 0 35px;border-radius:9px;background:#eaf1ff;color:#1e5de0;display:grid;place-items:center;font-size:1rem}
-.tool-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
-.tool-copy strong{font-size:.83rem;color:#0b1f3b;line-height:1.3}
-.tool-copy small{font-size:.69rem;color:#526781;line-height:1.3;white-space:normal}
-.mobile-bottom{display:none}
-@media(max-width:768px){
- header{border-bottom:1px solid #e8edf5}
- .bar{min-height:62px;padding:8px 16px}
- .mark{width:39px;height:39px}.mark svg{width:25px;height:25px}
- .brand{font-size:1.22rem}.subtitle{display:none}
- nav.nav{display:block;margin-left:auto}
- nav.nav>.navlink{display:none}
- details.toolmenu>summary{min-height:44px;width:46px;border:1px solid #dce4f1;border-radius:12px;background:#f4f7fc;gap:0}
- details.toolmenu>summary span:not(.chev){font-size:0;line-height:0}
- details.toolmenu>summary span:not(.chev):before{content:"☰";font-size:21px;color:#16385f;line-height:1}
- details.toolmenu>summary .chev{display:none}
- .menu{position:absolute;right:0;top:calc(100% + 12px);width:min(355px,calc(100vw - 32px));max-height:min(68vh,620px);grid-template-columns:1fr}
- .mobile-bottom{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch;padding:6px 7px calc(6px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dce4ef;box-shadow:0 -8px 25px #102c4e12}
- .mobile-bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:11px;color:#506784;text-decoration:none;font:700 10px/1.3 'DM Sans',sans-serif}
- .mobile-bottom a.active{color:#1857d1;background:#ecf2ff}
- .mobile-bottom a svg{height:21px;width:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-}
+          :host([data-theme="dark"]) header, header.is-dark{background:#091426;border-bottom-color:#1e3252}
+          :host([data-theme="dark"]) .mark, header.is-dark .mark{background:#1d4ed8;border-color:#facc15;box-shadow:0 4px 16px rgba(37,99,235,.32)}
+          :host([data-theme="dark"]) .brand, header.is-dark .brand{color:#f8fafc}
+          :host([data-theme="dark"]) .brand .nexus, header.is-dark .brand .nexus{color:#60a5fa}
+          :host([data-theme="dark"]) .brand .version, header.is-dark .brand .version{background:#fde047;color:#07111f}
+          :host([data-theme="dark"]) .subtitle, header.is-dark .subtitle{color:#94a3b8}
+          :host([data-theme="dark"]) .navlink,:host([data-theme="dark"]) details.toolmenu>summary,:host([data-theme="dark"]) .theme-btn,
+          header.is-dark .navlink, header.is-dark details.toolmenu>summary, header.is-dark .theme-btn{color:#e2e8f0}
+          :host([data-theme="dark"]) .navlink:hover,:host([data-theme="dark"]) details.toolmenu>summary:hover,:host([data-theme="dark"]) .theme-btn:hover,
+          header.is-dark .navlink:hover, header.is-dark details.toolmenu>summary:hover, header.is-dark .theme-btn:hover{background:#152540;color:#fff}
+          :host([data-theme="dark"]) .navlink.active, header.is-dark .navlink.active{background:#162d56;color:#fde047}
+          :host([data-theme="dark"]) .navlink.cta, header.is-dark .navlink.cta{background:#2563eb;color:#fff}
+          :host([data-theme="dark"]) .theme-btn, header.is-dark .theme-btn{background:#112039;border-color:#263d61;color:#fde047}
+          :host([data-theme="dark"]) .install-btn, header.is-dark .install-btn{background:#fde047;border-color:#fde047;color:#07111f}
+          :host([data-theme="dark"]) .chev, header.is-dark .chev{background:#162a48;border-color:#2e4a73}
+          :host([data-theme="dark"]) .chev::after, header.is-dark .chev::after{border-color:#fde047}
+          :host([data-theme="dark"]) .menu, header.is-dark .menu{background:#0e1b31;border-color:#263d61;box-shadow:0 22px 60px rgba(0,0,0,.58)}
+          :host([data-theme="dark"]) .menu a, header.is-dark .menu a{color:#f1f5f9}
+          :host([data-theme="dark"]) .menu a:hover,:host([data-theme="dark"]) .menu a.active,
+          header.is-dark .menu a:hover, header.is-dark .menu a.active{background:#172b4d;border-color:#355586}
+          :host([data-theme="dark"]) .tool-copy strong, header.is-dark .tool-copy strong{color:#f8fafc}
+          :host([data-theme="dark"]) .tool-copy small, header.is-dark .tool-copy small{color:#94a3b8}
+          :host([data-theme="dark"]) .navlink:focus-visible,:host([data-theme="dark"]) summary:focus-visible,:host([data-theme="dark"]) .menu a:focus-visible,:host([data-theme="dark"]) .theme-btn:focus-visible,
+          header.is-dark .navlink:focus-visible, header.is-dark summary:focus-visible, header.is-dark .menu a:focus-visible, header.is-dark .theme-btn:focus-visible{outline-color:#fde047}
+
+          @media(max-width:768px){
+            .bar{min-height:60px;padding:8px 14px;gap:8px}
+            .mark{width:38px;height:38px;border-radius:11px}.mark svg{width:23px;height:23px}
+            .brand{font-size:1.12rem}.subtitle{display:none}
+            .nav-wrap{gap:6px}
+            nav.nav>.navlink{display:none}
+            .theme-btn{min-height:42px;min-width:42px;padding:6px 9px;font-size:.74rem}
+            .theme-btn .t-label{display:none}
+            details.toolmenu>summary{min-height:42px;width:44px;border:1px solid #c9d8ef;border-radius:11px;background:#f4f8ff;gap:0;padding:0}
+            :host([data-theme="dark"]) details.toolmenu>summary, header.is-dark details.toolmenu>summary{background:#112039;border-color:#263d61}
+            details.toolmenu>summary span:not(.chev){font-size:0;line-height:0}
+            details.toolmenu>summary span:not(.chev):before{content:"☰";font-size:20px;color:#1d4ed8;line-height:1}
+            :host([data-theme="dark"]) details.toolmenu>summary span:not(.chev):before, header.is-dark details.toolmenu>summary span:not(.chev):before{color:#fde047}
+            details.toolmenu>summary .chev{display:none}
+            .menu{position:absolute;right:0;top:calc(100% + 10px);width:min(355px,calc(100vw - 24px));max-height:min(68vh,620px);grid-template-columns:1fr}
+            .mobile-bottom{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch;padding:5px 7px calc(5px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #d4e0f2;box-shadow:0 -8px 25px rgba(10,27,61,.12)}
+            :host([data-theme="dark"]) .mobile-bottom, .mobile-bottom.is-dark{background:#091426;border-top-color:#1e3252;box-shadow:0 -8px 25px rgba(0,0,0,.45)}
+            .mobile-bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:11px;color:#4b6183;text-decoration:none;font:700 10px/1.3 'Inter',sans-serif}
+            .mobile-bottom a.active{color:#1d4ed8;background:#e8f0fe}
+            :host([data-theme="dark"]) .mobile-bottom a, .mobile-bottom.is-dark a{color:#94a3b8}
+            :host([data-theme="dark"]) .mobile-bottom a.active, .mobile-bottom.is-dark a.active{color:#fde047;background:#152847}
+            .mobile-bottom a svg{height:21px;width:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+          }
         </style>
         <header>
           <div class="bar">
-            <div class="identity"><a class="mark" href="index.html" aria-label="GO Nexus — início"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="13.5" stroke="#0b1f3b" stroke-width="2.3"/><circle cx="20" cy="20" r="5.2" fill="#0b1f3b"/><path d="M4 20h32" stroke="#0b1f3b" stroke-width="2.3" stroke-linecap="round"/><circle cx="20" cy="20" r="3.1" fill="#fff"/></svg></a><div class="brand-wrap"><a class="brand" href="index.html" aria-label="GO Nexus — início">GO <span class="nexus">NEXUS</span><span class="version">2.0</span></a><div class="subtitle">O seu centro de ferramentas Pokémon GO</div></div></div>
-            <nav class="nav" aria-label="Navegação principal">
-              <a class="navlink${current==='index.html'?' active':''}" href="index.html"${current==='index.html'?' aria-current="page"':''}>Início</a>
-              <details class="toolmenu${inTools?' active':''}"><summary><span>Ferramentas</span><span class="chev" aria-hidden="true"></span></summary><div class="menu">${toolLinks}</div></details>
-              <a class="navlink${current==='agenda.html'?' active':''}" href="agenda.html"${current==='agenda.html'?' aria-current="page"':''}>Agenda</a>
-              <a class="navlink" href="index.html#novidades">Novidades</a>
-              <a class="navlink cta${current==='quiz.html'?' active':''}" href="quiz.html"${current==='quiz.html'?' aria-current="page"':''}>Quiz ↗</a>
-            </nav>
+            <div class="identity">
+              <a class="mark" href="index.html" aria-label="GO Nexus — início">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <circle cx="20" cy="20" r="12.5" stroke="#fff" stroke-width="2.5"/>
+                  <path d="M7.5 20h7.5m10 0h7.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="20" cy="20" r="4.5" fill="#facc15" stroke="#fff" stroke-width="2"/>
+                </svg>
+              </a>
+              <div class="brand-wrap">
+                <a class="brand" href="index.html" aria-label="GO Nexus — início">GO <span class="nexus">NEXUS</span><span class="version">3.0</span></a>
+                <div class="subtitle">Central mobile-first de Pokémon GO</div>
+              </div>
+            </div>
+            <div class="nav-wrap">
+              <button type="button" class="install-btn" id="installPwaBtn" hidden>📲 Instalar</button>
+              <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="Alternar tema"><span class="t-icon" aria-hidden="true"></span><span class="t-label"></span></button>
+              <nav class="nav" aria-label="Navegação principal">
+                <a class="navlink${current==='index.html'?' active':''}" href="index.html"${current==='index.html'?' aria-current="page"':''}>Início</a>
+                <details class="toolmenu${inTools?' active':''}"><summary><span>Ferramentas</span><span class="chev" aria-hidden="true"></span></summary><div class="menu">${toolLinks}</div></details>
+                <a class="navlink${current==='agenda.html'?' active':''}" href="agenda.html"${current==='agenda.html'?' aria-current="page"':''}>Agenda</a>
+                <a class="navlink" href="index.html#novidades">Novidades</a>
+                <a class="navlink cta${current==='quiz.html'?' active':''}" href="quiz.html"${current==='quiz.html'?' aria-current="page"':''}>Quiz ↗</a>
+              </nav>
+            </div>
           </div>
         </header>
         <nav class="mobile-bottom" aria-label="Navegação principal no celular">
@@ -117,9 +230,50 @@ details.toolmenu>summary:hover .chev{background:#dceaff;border-color:#8db1e5}
           <a href="agenda.html" class="${current==='agenda.html'?'active':''}" aria-label="Agenda"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h3m-3 4h8"/></svg><span>Agenda</span></a>
           <a href="quiz.html" class="${current==='quiz.html'?'active':''}" aria-label="Quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-.9.7-1.7 1.2-1.7 2.7m0 3.3h.01"/></svg><span>Quiz</span></a>
         </nav>`;
+
       const details=root.querySelector('details');
       root.addEventListener('keydown',e=>{if(e.key==='Escape'&&details.open){details.open=false;details.querySelector('summary').focus();}});
       document.addEventListener('click',e=>{if(details.open && !this.contains(e.target) && !details.contains(e.composedPath()[0])) details.open=false;});
+
+      const headerEl=root.querySelector('header');
+      const mobileBottomEl=root.querySelector('.mobile-bottom');
+      const themeBtn=root.getElementById('themeToggleBtn');
+      const syncTheme=()=>{
+        const st=themeState();
+        this.setAttribute('data-theme', st.resolved);
+        const isDark=st.resolved==='dark';
+        headerEl?.classList.toggle('is-dark', isDark);
+        mobileBottomEl?.classList.toggle('is-dark', isDark);
+        const copy=themeButtonCopy(st);
+        themeBtn.querySelector('.t-icon').textContent=copy.icon;
+        themeBtn.querySelector('.t-label').textContent=copy.text;
+        themeBtn.setAttribute('aria-label', copy.label);
+        themeBtn.title=copy.label;
+      };
+      themeBtn.addEventListener('click',()=>{
+        if(window.GoNexusTheme){
+          window.GoNexusTheme.cycleMode();
+        } else {
+          const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+          document.documentElement.dataset.theme=next;
+          syncTheme();
+        }
+      });
+      window.addEventListener('gn-theme-change', syncTheme);
+      window.addEventListener('DOMContentLoaded', syncTheme, {once:true});
+      new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-theme-mode']});
+      syncTheme();
+
+      const installBtn=root.getElementById('installPwaBtn');
+      this.syncInstall=()=>{ installBtn.hidden=!deferredPrompt; };
+      installBtn.addEventListener('click',async()=>{
+        if(!deferredPrompt)return;
+        deferredPrompt.prompt();
+        try{ await deferredPrompt.userChoice; }catch(_){}
+        deferredPrompt=null;
+        this.syncInstall();
+      });
+      this.syncInstall();
     }
   }
 
@@ -127,20 +281,23 @@ details.toolmenu>summary:hover .chev{background:#dceaff;border-color:#8db1e5}
     connectedCallback(){
       if(this.shadowRoot) return;
       const root=this.attachShadow({mode:"open"});
-      root.innerHTML=`<style>${baseStyles}footer{border-top:1px solid #dce4ef;background:#f0f4fa;color:#536783;margin-top:50px}.inner{width:min(1180px,100%);margin:auto;padding:24px 18px 32px}.top{display:flex;justify-content:space-between;gap:24px;align-items:start;margin-bottom:20px}.footer-title{font:750 1.28rem 'Outfit',sans-serif;letter-spacing:-.03em;color:#0b1f3b}.footer-title b{color:#2563eb}.tag{font:500 .66rem 'IBM Plex Mono',monospace;color:#58708d;margin-top:4px}.links{display:flex;flex-wrap:wrap;gap:10px 18px}.links a{color:#234f95;text-decoration:none;font-size:.81rem}.bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;border-top:1px solid #dae3f0;padding-top:16px;font-size:.73rem;line-height:1.6}.bottom strong{color:#274567}@media(max-width:768px){.top{flex-direction:column;gap:17px}.inner{padding:23px 17px 29px}.bottom{flex-direction:column}.tag{letter-spacing:0}}</style><footer><div class="inner"><div class="top"><div><div class="footer-title">GO NEXUS <b>2.0</b></div><div class="tag">NEXUS STUDIO / FEITO PARA JOGAR</div></div><nav class="links" aria-label="Informações do projeto"><a href="index.html">Início</a><a href="index.html#ferramentas">Ferramentas</a><a href="quiz.html">Quiz</a><a href="agenda.html">Agenda</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="anuncie.html">Anuncie</a><a href="${FEEDBACK}" target="_blank" rel="noopener noreferrer">Feedback ↗</a></nav></div><div class="bottom"><span>Projeto independente. Não afiliado às empresas responsáveis pelo Pokémon GO.</span><span>Desenvolvido por <strong>DelorisNyx</strong> · Código de amizade: <strong>8596 0928 0640</strong></span><span>© 2026 GO Nexus</span></div></div></footer>`;
+      root.innerHTML=`<style>${baseStyles}footer{border-top:1px solid #d4e0f2;background:#e8eef8;color:#4b6183;margin-top:50px}.inner{width:min(1180px,100%);margin:auto;padding:24px 18px 32px}.top{display:flex;justify-content:space-between;gap:24px;align-items:start;margin-bottom:20px}.footer-title{font:800 1.24rem 'Inter',sans-serif;letter-spacing:-.03em;color:#0a1b3d}.footer-title b{color:#1d4ed8}.tag{font:500 .66rem 'IBM Plex Mono',monospace;color:#4b6183;margin-top:4px}.links{display:flex;flex-wrap:wrap;gap:10px 18px}.links a{color:#1d4ed8;text-decoration:none;font-size:.81rem;font-weight:600}.bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;border-top:1px solid #d1ddef;padding-top:16px;font-size:.73rem;line-height:1.6}.bottom strong{color:#1e3a6d}:host([data-theme="dark"]) footer, footer.is-dark{border-top-color:#1e3252;background:#081224;color:#94a3b8}:host([data-theme="dark"]) .footer-title, footer.is-dark .footer-title{color:#f8fafc}:host([data-theme="dark"]) .footer-title b, footer.is-dark .footer-title b{color:#fde047}:host([data-theme="dark"]) .tag, footer.is-dark .tag{color:#94a3b8}:host([data-theme="dark"]) .links a, footer.is-dark .links a{color:#60a5fa}:host([data-theme="dark"]) .bottom, footer.is-dark .bottom{border-top-color:#1e3252}:host([data-theme="dark"]) .bottom strong, footer.is-dark .bottom strong{color:#e2e8f0}@media(max-width:768px){.top{flex-direction:column;gap:17px}.inner{padding:23px 17px 29px}.bottom{flex-direction:column}.tag{letter-spacing:0}}</style><footer><div class="inner"><div class="top"><div><div class="footer-title">GO NEXUS <b>3.0</b></div><div class="tag">NEXUS STUDIO / MOBILE FIRST</div></div><nav class="links" aria-label="Informações do projeto"><a href="index.html">Início</a><a href="index.html#ferramentas">Ferramentas</a><a href="central-poderes.html">Mega &amp; Max</a><a href="quiz.html">Quiz</a><a href="agenda.html">Agenda</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="anuncie.html">Anuncie</a><a href="${FEEDBACK}" target="_blank" rel="noopener noreferrer">Feedback ↗</a></nav></div><div class="bottom"><span>Projeto independente. Não afiliado às empresas responsáveis pelo Pokémon GO.</span><span>Desenvolvido por <strong>DelorisNyx</strong> · Código de amizade: <strong>8596 0928 0640</strong></span><span>© 2026 GO Nexus</span></div></div></footer>`;
+      const footerEl=root.querySelector('footer');
+      const sync=()=>{
+        const resolved=themeState().resolved;
+        this.setAttribute('data-theme', resolved);
+        footerEl?.classList.toggle('is-dark', resolved==='dark');
+      };
+      window.addEventListener('gn-theme-change', sync);
+      window.addEventListener('DOMContentLoaded', sync, {once:true});
+      new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-theme-mode']});
+      sync();
     }
   }
 
   if(!customElements.get('go-nexus-header')) customElements.define('go-nexus-header',GoNexusHeader);
   if(!customElements.get('go-nexus-footer')) customElements.define('go-nexus-footer',GoNexusFooter);
 
-  // Presentation is defined only in nexus-studio.css. Navigation retains accordion interactions.
-
-  // Acessibilidade móvel do GO Nexus: texto legível, alvos de toque confortáveis e menos espaço desperdiçado.
-  // Mobile accessibility rules are defined in nexus-studio.css, not injected by JavaScript.
-
-  // A experiência opcional é carregada somente no primeiro toque.
-  // O ovo permanece visível sem baixar os sprites e as artes do quiz em cada página.
   window.__GO_NEXUS_BASE_STYLES=baseStyles;
   const LITE_EGG_IMAGE='egg-original.png?v=studio-20261012-restored';
   const mountLazyEgg=()=>{
@@ -193,10 +350,10 @@ details.toolmenu>summary:hover .chev{background:#dceaff;border-color:#8db1e5}
   const mountBreadcrumb=()=>{
     const page=currentFile();
     if(page==='index.html'||document.querySelector('.gn-breadcrumb,.al-breadcrumb'))return;
-    const main=document.querySelector('body.page-search > header')||document.querySelector('main');
-    if(!main)return;
+    const target=document.querySelector('body.page-search > header')||document.querySelector('main');
+    if(!target)return;
     const match=TOOLS.find(tool=>tool.file===page);
-    const title=match?.label||({'quiz.html':'Quiz GO Nexus','eventos.html':'Outros eventos','temporada.html':'Destinos dos Sonhos','agenda.html':'Agenda GO','anuncie.html':'Anuncie','privacidade.html':'Privacidade','termos.html':'Termos de Uso'}[page]||'GO Nexus');
+    const title=match?.label||({'central-mega.html':'Central Mega','central-max.html':'Central Max','quiz.html':'Quiz GO Nexus','eventos.html':'Outros eventos','temporada.html':'Destinos dos Sonhos','agenda.html':'Agenda GO','anuncie.html':'Anuncie','privacidade.html':'Privacidade','termos.html':'Termos de Uso'}[page]||'GO Nexus');
     const crumbs=document.createElement('div');
     crumbs.className='gn-breadcrumb';
     const link=document.createElement('a');
@@ -204,7 +361,7 @@ details.toolmenu>summary:hover .chev{background:#dceaff;border-color:#8db1e5}
     const slash=document.createElement('span');slash.className='gn-slash';slash.textContent='/';
     const label=document.createElement('span');label.className='gn-current';label.textContent=title;
     crumbs.append(link,slash,label);
-    main.prepend(crumbs);
+    target.prepend(crumbs);
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountBreadcrumb,{once:true});else mountBreadcrumb();
 

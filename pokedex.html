@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf2f9"><meta name="description" content="Explore a Pokédex do GO Nexus: conheça Pokémon, tipos, evoluções e modelos 3D."><title>Pokédex | GO Nexus</title><link rel="stylesheet" href="theme.css?v=studio-depth-20261013a">
+<html lang="pt-BR" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f1f5fb"><meta name="description" content="Explore a Pokédex do GO Nexus: conheça Pokémon, tipos, filtros de busca, evoluções e modelos 3D."><title>Pokédex &amp; Filtros | GO Nexus 3.0</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="theme.css?v=3.0">
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <style>
 :root{color-scheme:light;--bg:#edf2f9;--panel:#fff;--line:#cbd8e8;--text:#152c4b;--muted:#5d718d;--green:#176b55;--blue:#2563eb}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#183a5c 0,transparent 45%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,100%);margin:auto;padding:18px 15px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.brand{font-weight:900;letter-spacing:.08em;font-size:.86rem}.brand span{color:var(--green)}.back{border:1px solid var(--line);padding:9px 12px;color:var(--muted);font-size:.76rem}.kicker{font:800 .66rem ui-monospace,monospace;letter-spacing:.16em;color:var(--green);text-transform:uppercase}h1{font-size:clamp(2rem,7vw,3.6rem);line-height:.98;letter-spacing:-.06em;margin:9px 0 12px}h1 span{color:var(--green)}.intro{max-width:680px;color:var(--muted);font-size:.92rem;line-height:1.55;margin:0 0 22px}.searchbar{display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:10px}.searchbar input,.searchbar select{width:100%;min-height:46px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:0 13px;border-radius:0;outline:none}.searchbar input:focus,.searchbar select:focus{border-color:var(--green)}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.statsline{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font:.7rem ui-monospace,monospace;margin:16px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.pokemon-card{min-width:0;background:linear-gradient(145deg,#11253b,#0b1829);border:1px solid var(--line);padding:10px;text-align:left;color:var(--text)}.pokemon-card:hover{border-color:var(--green)}.pokemon-card img{width:100%;aspect-ratio:1;object-fit:contain;display:block;background:radial-gradient(circle,#244363 0,transparent 68%)}.dexno{font:.65rem ui-monospace,monospace;color:var(--muted)}.pname{font-size:.88rem;font-weight:850;text-transform:capitalize;margin:4px 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.types{display:flex;gap:4px;flex-wrap:wrap}.type{display:inline-block;padding:3px 6px;font-size:.58rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#20364c;color:#dcecff}.pager{display:flex;justify-content:center;gap:8px;margin:20px 0}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;font-size:.76rem}.btn.primary{background:var(--green);border-color:var(--green);color:#101b12;font-weight:900}.btn:disabled{opacity:.35;cursor:not-allowed}.empty,.loading{padding:32px 15px;text-align:center;color:var(--muted);border:1px dashed var(--line);font-size:.84rem;grid-column:1/-1}dialog{width:min(900px,calc(100% - 18px));max-height:92vh;padding:0;border:1px solid var(--line);background:var(--bg);color:var(--text);overflow:auto}dialog::backdrop{background:#020812d9;backdrop-filter:blur(5px)}.detail-head{position:sticky;top:0;z-index:4;background:#07111ff2;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:12px 15px}.close{border:1px solid var(--line);background:var(--panel);color:var(--text);width:36px;height:36px;font-size:1.1rem}.detail-body{padding:14px}.detail-top{display:grid;grid-template-columns:1fr;gap:12px}.modelbox{position:relative;min-height:300px;background:#fff;border:1px solid #d8e0e8}model-viewer{width:100%;height:100%;min-height:300px;background:#fff;--poster-color:#fff;--progress-bar-color:#1687c9;--progress-bar-height:3px}.model-status{position:absolute;bottom:8px;left:8px;background:#07111fe8;padding:6px 8px;color:var(--muted);font:.62rem ui-monospace,monospace;pointer-events:none}.detail-info{padding:8px 2px}.detail-info h2{font-size:1.9rem;letter-spacing:-.04em;margin:3px 0 7px;text-transform:capitalize}.detail-no{font:.7rem ui-monospace,monospace;color:var(--muted)}.desc{color:#c5d5e8;font-size:.85rem;line-height:1.6;margin:14px 0}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.fact{background:var(--panel);padding:10px;border:1px solid var(--line)}.fact b{display:block;color:var(--muted);font:.62rem ui-monospace,monospace;text-transform:uppercase;margin-bottom:5px}.fact span{font-size:.82rem}.section{border-top:1px solid var(--line);padding:16px 0;margin-top:14px}.section h3{font-size:.9rem;margin:0 0 10px}.stats{display:grid;gap:7px}.stat{display:grid;grid-template-columns:75px 1fr 30px;gap:8px;align-items:center;font-size:.7rem}.bar{height:7px;background:#1a2c40}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green))}.evolutions{display:flex;gap:8px;overflow-x:auto;padding-bottom:5px}.evo{min-width:94px;background:var(--panel);border:1px solid var(--line);padding:8px;text-align:center;color:var(--text)}.evo img{width:72px;height:72px;object-fit:contain}.evo strong{display:block;font-size:.72rem;text-transform:capitalize}.evo small{font-size:.6rem;color:var(--muted)}.formrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.formrow button{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 11px;font-size:.7rem}.formrow button[aria-pressed=true]{border-color:var(--green);color:var(--green)}.disclaimer{color:#8296ad;font-size:.68rem;line-height:1.5;margin-top:12px}.footer{color:#73869e;font-size:.68rem;line-height:1.5;margin-top:25px}@media(min-width:560px){.searchbar{grid-template-columns:1.5fr 1fr}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.detail-top{grid-template-columns:1.05fr .95fr;align-items:center}.modelbox,model-viewer{min-height:360px}}@media(min-width:850px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.wrap{padding-top:24px}.detail-body{padding:20px}.detail-top{gap:22px}}
@@ -126,7 +126,43 @@ model-viewer{display:block;width:100%;height:100%;min-height:0;background:transp
 .pager{align-items:center}
 @media(min-width:560px){.dex-tools{grid-template-columns:1fr 1fr;align-items:stretch}.dex-jump{grid-template-columns:minmax(0,1fr) 58px}.dex-jump label{grid-column:1/-1}.dex-pagebar{grid-template-columns:46px 1fr 46px}}
 
-</style></head><body class="page-pokedex"><go-nexus-header></go-nexus-header><main class="wrap">
+/* GO Nexus 3.0: Filtros integrados de busca do Pokémon GO + Dark Mode */
+.dex-go-filters{margin:0 0 16px;padding:12px 14px;border:1px solid #cbd8e8;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(17,45,98,.05)}
+.dex-go-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:9px}
+.dex-go-head strong{font-size:.86rem;color:#0a1b3d}
+.dex-go-lang{display:inline-flex;gap:4px;padding:3px;border-radius:9px;background:#e8f0fe;border:1px solid #cbd8e8}
+.dex-go-lang button{min-height:32px;padding:4px 10px;border:0;border-radius:7px;background:transparent;color:#3d5478;font-size:.72rem;font-weight:750}
+.dex-go-lang button[aria-pressed="true"]{background:#1d4ed8;color:#fff}
+.dex-go-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.dex-chip{min-height:36px;padding:6px 10px;border:1px solid #cbd8e8;border-radius:999px;background:#f4f8ff;color:#1f3b66;font-size:.73rem;font-weight:700}
+.dex-chip[aria-pressed="true"]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.dex-go-output{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:#f1f5fb;border:1px solid #d4e0f2}
+.dex-go-output code{flex:1 1 180px;font:600 .8rem var(--gn-code,monospace);color:#1d4ed8;word-break:break-word}
+.dex-go-link{font-size:.74rem;font-weight:700;color:#1d4ed8;text-decoration:underline;text-underline-offset:2px}
+.dex-modal-cmds{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.dex-cmd-btn{min-height:38px;padding:6px 11px;border:1px solid #cbd8e8;border-radius:9px;background:#f4f8ff;color:#1d4ed8;font:700 .74rem var(--gn-code,monospace)}
+html[data-theme="dark"] body.page-pokedex{background:var(--gn-bg,#060e1c)!important;color:var(--gn-text,#e2e8f0)!important}
+html[data-theme="dark"] .page-pokedex h1{color:#f8fafc}
+html[data-theme="dark"] .page-pokedex h1 span,html[data-theme="dark"] .page-pokedex .kicker,html[data-theme="dark"] .page-pokedex .legendary-shortcut__eyebrow,html[data-theme="dark"] .page-pokedex .legendary-shortcut__arrow{color:#fde047!important}
+html[data-theme="dark"] .page-pokedex .intro,html[data-theme="dark"] .page-pokedex .statsline,html[data-theme="dark"] .page-pokedex .dexno,html[data-theme="dark"] .page-pokedex .legendary-shortcut__desc,html[data-theme="dark"] .page-pokedex .footer{color:#94a3b8}
+html[data-theme="dark"] .page-pokedex :is(.pokemon-card,.legendary-shortcut,.dex-jump,.dex-go-filters,.fact,.evo,.btn,.close,.detail-nav button,.model-variants button,.dex-cmd-btn){background:#112039!important;border-color:#243858!important;color:#f1f5f9!important}
+html[data-theme="dark"] .page-pokedex .pname,html[data-theme="dark"] .page-pokedex .legendary-shortcut__title,html[data-theme="dark"] .page-pokedex .dex-go-head strong,html[data-theme="dark"] .page-pokedex .detail-info h2,html[data-theme="dark"] .page-pokedex .section h3{color:#f8fafc!important}
+html[data-theme="dark"] .page-pokedex .searchbar input,html[data-theme="dark"] .page-pokedex .searchbar select,html[data-theme="dark"] .page-pokedex .dex-jump input,html[data-theme="dark"] .page-pokedex .dex-go-output{background:#0c172b!important;border-color:#2a4168!important;color:#f8fafc!important}
+html[data-theme="dark"] .page-pokedex .dex-go-output code,html[data-theme="dark"] .page-pokedex .dex-go-link{color:#fde047!important}
+html[data-theme="dark"] .page-pokedex .dex-go-lang{background:#0c172b;border-color:#243858}
+html[data-theme="dark"] .page-pokedex .dex-go-lang button{color:#94a3b8}
+html[data-theme="dark"] .page-pokedex .dex-chip{background:#162a48;border-color:#2a4168;color:#e2e8f0}
+html[data-theme="dark"] .page-pokedex .dex-chip[aria-pressed="true"],html[data-theme="dark"] .page-pokedex .dex-go-lang button[aria-pressed="true"],html[data-theme="dark"] .page-pokedex .btn.primary{background:#2563eb!important;border-color:#3b82f6!important;color:#fff!important}
+html[data-theme="dark"] .page-pokedex .type{background:#162a48;color:#93c5fd}
+html[data-theme="dark"] .page-pokedex .pokemon-card img{background:radial-gradient(circle,#1c355c 0,transparent 70%)}
+html[data-theme="dark"] .page-pokedex dialog{background:#091426!important;border-color:#243858!important;color:#e2e8f0!important}
+html[data-theme="dark"] .page-pokedex .detail-head{background:rgba(9,20,38,.96)!important;border-bottom-color:#243858!important}
+html[data-theme="dark"] .page-pokedex .desc{color:#cbd5e1}
+html[data-theme="dark"] .page-pokedex .section{border-color:#243858}
+html[data-theme="dark"] .page-pokedex .bar{background:#162a48}
+html[data-theme="dark"] .page-pokedex .modelbox{border-color:#243858;background:radial-gradient(ellipse at 50% 46%,#183057 0,#0e1c34 70%,#091426 100%)}
+
+</style></head><body class="page-pokedex" data-studio-page="pokedex"><go-nexus-header></go-nexus-header><main class="wrap">
 
 <a class="legendary-shortcut" href="lendarios.html"><span class="legendary-shortcut__eyebrow">GUIA ESPECIAL</span><span class="legendary-shortcut__title">Lendários e especiais que faltam</span><span class="legendary-shortcut__desc">Veja quais ainda não chegaram ao Pokémon GO</span><span class="legendary-shortcut__arrow" aria-hidden="true">→</span></a>
 <div class="kicker">ENCICLOPÉDIA INTERATIVA</div><h1>Conheça os <span>Pokémon.</span></h1><p class="intro">Explore espécies, tipos, características e evoluções. Abra uma ficha para observar o Pokémon em 3D quando houver um modelo disponível.</p>
@@ -143,6 +179,30 @@ model-viewer{display:block;width:100%;height:100%;min-height:0;background:transp
   <button class="btn primary" type="submit">Ir</button>
  </form>
 </div>
+<section class="dex-go-filters" id="dexGoFilterBar" aria-label="Gerador integrado de filtro para Pokémon GO">
+ <div class="dex-go-head">
+  <strong>🔎 Filtro pronto para colar no Pokémon GO</strong>
+  <div class="dex-go-lang" role="group" aria-label="Idioma do filtro no jogo">
+   <button type="button" data-go-lang="pt" aria-pressed="true">Português</button>
+   <button type="button" data-go-lang="en" aria-pressed="false">English</button>
+  </div>
+ </div>
+ <div class="dex-go-chips" id="dexGoChips">
+  <button type="button" class="dex-chip" data-go-mod="family" aria-pressed="false">+Família</button>
+  <button type="button" class="dex-chip" data-go-mod="shiny" aria-pressed="false">Brilhante</button>
+  <button type="button" class="dex-chip" data-go-mod="4*" aria-pressed="false">4* (100%)</button>
+  <button type="button" class="dex-chip" data-go-mod="3*" aria-pressed="false">3*</button>
+  <button type="button" class="dex-chip" data-go-mod="mega" aria-pressed="false">Mega</button>
+  <button type="button" class="dex-chip" data-go-mod="dynamax" aria-pressed="false">Dinamax</button>
+  <button type="button" class="dex-chip" data-go-mod="gigantamax" aria-pressed="false">Gigamax</button>
+  <button type="button" class="dex-chip" data-go-mod="shadow" aria-pressed="false">Sombroso</button>
+ </div>
+ <div class="dex-go-output">
+  <code id="dexGoCommand">Selecione filtros ou chips acima…</code>
+  <button type="button" class="btn primary" id="dexGoCopy">Copiar filtro</button>
+  <a class="dex-go-link" href="guia-busca.html">Guia completo ↗</a>
+ </div>
+</section>
 <div class="statsline"><span id="count">CARREGANDO CATÁLOGO…</span><span>POKÉDEX NACIONAL</span></div><section class="grid" id="grid" aria-live="polite"><div class="loading">Carregando Pokédex…</div></section><div class="pager"><button class="btn" id="prev" disabled>← Anterior</button><span id="pageBottom" class="page-indicator">Página 1</span><button class="btn primary" id="next" disabled>Próxima →</button></div>
 <p class="footer">Dados de espécies, descrições e evoluções: PokéAPI. Modelos 3D: Pokémon 3D API, quando disponíveis. Pokémon e seus personagens pertencem à Nintendo, The Pokémon Company e Game Freak. Projeto independente, sem afiliação ou endosso dessas empresas.</p></main>
 <go-nexus-footer></go-nexus-footer>
@@ -276,7 +336,7 @@ async function openDetail(id){
   const initial=forms.find(x=>x.cat==='regular')||forms[0];
   const hasNormal=!!forms.find(x=>x.cat==='regular');
   const fallbackMessage=hasNormal?'Carregando modelo 3D…':'Modelo 3D padrão indisponível para esta espécie.';
-  $('detailBody').innerHTML='<div class="detail-top"><div class="modelbox" id="modelBox"><button class="model-view-toggle" id="modelViewToggle" type="button" aria-pressed="true" hidden>Ver ilustração</button><model-viewer id="detailModel" camera-controls auto-rotate auto-rotate-delay="900" rotation-per-second="16deg" camera-orbit="auto auto auto" camera-target="auto auto auto" interpolation-decay="180" shadow-intensity=".7" exposure="1" environment-image="neutral" interaction-prompt="none" reveal="auto" poster="'+art(id)+'" alt="Modelo 3D de '+esc(p.name)+'"></model-viewer><img class="model-fallback" id="modelFallback" src="'+art(id)+'" alt="Ilustração oficial de '+esc(p.name)+'"><div class="model-status" id="modelStatus">'+fallbackMessage+'</div></div><div class="detail-info"><div class="detail-no">Nº '+pad(id)+' · Geração '+generationLabel(id)+'</div><h2>'+esc(p.name)+'</h2><div class="types">'+tags(p.types)+'</div><p class="desc">'+esc(flavor)+'</p><p class="model-note">'+esc(flavorSource)+'</p><div class="facts"><div class="fact"><b>Altura · forma padrão</b><span>'+(p.height/10).toFixed(1).replace('.',',')+' m</span></div><div class="fact"><b>Peso · forma padrão</b><span>'+(p.weight/10).toFixed(1).replace('.',',')+' kg</span></div><div class="fact"><b>EXP concedida</b><span>'+(p.base_experience??'—')+' EXP</span></div><div class="fact"><b>Espécie</b><span>'+esc(genus)+'</span></div></div><div class="model-variants" id="modelVariants"></div><p class="model-note" id="modelNote"></p><div class="disclaimer">As formas exibidas dependem da disponibilidade de modelos 3D na biblioteca externa. A imagem oficial é usada quando não há modelo compatível.</div></div></div><section class="section"><h3>Atributos-base · forma padrão</h3><div class="stats">'+stats+'</div></section><section class="section"><h3>Linha evolutiva</h3><div class="evolutions">'+evo.map(x=>'<button class="evo" data-evo="'+x.id+'"><img src="'+art(x.id)+'" alt=""><strong>'+esc(x.name)+'</strong><small>#'+pad(x.id)+'</small></button>').join('')+'</div></section><section class="section"><h3>Sobre os dados</h3><p class="desc">Os dados de altura, peso e atributos apresentados referem-se à forma padrão nos jogos principais. As formas especiais podem ter características diferentes. Esses valores não representam necessariamente os dados ou o funcionamento da espécie no Pokémon GO.</p><p class="disclaimer">Dados de espécies e atributos: PokéAPI. Modelos 3D: Pokémon 3D API. Projeto independente, sem afiliação com Nintendo, The Pokémon Company ou Game Freak.</p></section>';
+  $('detailBody').innerHTML='<div class="detail-top"><div class="modelbox" id="modelBox"><button class="model-view-toggle" id="modelViewToggle" type="button" aria-pressed="true" hidden>Ver ilustração</button><model-viewer id="detailModel" camera-controls auto-rotate auto-rotate-delay="900" rotation-per-second="16deg" camera-orbit="auto auto auto" camera-target="auto auto auto" interpolation-decay="180" shadow-intensity=".7" exposure="1" environment-image="neutral" interaction-prompt="none" reveal="auto" poster="'+art(id)+'" alt="Modelo 3D de '+esc(p.name)+'"></model-viewer><img class="model-fallback" id="modelFallback" src="'+art(id)+'" alt="Ilustração oficial de '+esc(p.name)+'"><div class="model-status" id="modelStatus">'+fallbackMessage+'</div></div><div class="detail-info"><div class="detail-no">Nº '+pad(id)+' · Geração '+generationLabel(id)+'</div><h2>'+esc(p.name)+'</h2><div class="types">'+tags(p.types)+'</div><p class="desc">'+esc(flavor)+'</p><p class="model-note">'+esc(flavorSource)+'</p><div class="facts"><div class="fact"><b>Altura · forma padrão</b><span>'+(p.height/10).toFixed(1).replace('.',',')+' m</span></div><div class="fact"><b>Peso · forma padrão</b><span>'+(p.weight/10).toFixed(1).replace('.',',')+' kg</span></div><div class="fact"><b>EXP concedida</b><span>'+(p.base_experience??'—')+' EXP</span></div><div class="fact"><b>Espécie</b><span>'+esc(genus)+'</span></div></div><div class="model-variants" id="modelVariants"></div><p class="model-note" id="modelNote"></p><div class="disclaimer">As formas exibidas dependem da disponibilidade de modelos 3D na biblioteca externa. A imagem oficial é usada quando não há modelo compatível.</div></div></div><section class="section"><h3>Comandos rápidos no Pokémon GO</h3><div class="dex-modal-cmds"><button type="button" class="dex-cmd-btn" data-copy-cmd="'+esc(p.name)+'">'+esc(p.name)+'</button><button type="button" class="dex-cmd-btn" data-copy-cmd="+'+esc(p.name)+'">+'+esc(p.name)+' (família)</button><button type="button" class="dex-cmd-btn" data-copy-cmd="'+esc(p.name)+'&'+(goLang==='pt'?'brilhante':'shiny')+'">'+esc(p.name)+'&amp;'+(goLang==='pt'?'brilhante':'shiny')+'</button><button type="button" class="dex-cmd-btn" data-copy-cmd="'+id+'">Nº '+id+'</button></div></section><section class="section"><h3>Atributos-base · forma padrão</h3><div class="stats">'+stats+'</div></section><section class="section"><h3>Linha evolutiva</h3><div class="evolutions">'+evo.map(x=>'<button class="evo" data-evo="'+x.id+'"><img src="'+art(x.id)+'" alt=""><strong>'+esc(x.name)+'</strong><small>#'+pad(x.id)+'</small></button>').join('')+'</div></section><section class="section"><h3>Sobre os dados</h3><p class="desc">Os dados de altura, peso e atributos apresentados referem-se à forma padrão nos jogos principais. As formas especiais podem ter características diferentes. Esses valores não representam necessariamente os dados ou o funcionamento da espécie no Pokémon GO.</p><p class="disclaimer">Dados de espécies e atributos: PokéAPI. Modelos 3D: Pokémon 3D API. Projeto independente, sem afiliação com Nintendo, The Pokémon Company ou Game Freak.</p></section>';
   const mv=$('detailModel'),status=$('modelStatus'),box=$('modelBox'),variants=$('modelVariants'),note=$('modelNote');
   if(forms.length){
    variants.innerHTML=forms.map((v,i)=>'<button type="button" data-form="'+i+'" aria-pressed="'+(v===initial)+'">'+esc(v.label)+'</button>').join('');
@@ -293,9 +353,60 @@ async function openDetail(id){
    box.classList.add('is-fallback');status.textContent='MODELO 3D NÃO DISPONÍVEL · ILUSTRAÇÃO OFICIAL';note.textContent='A biblioteca consultada não possui modelo 3D catalogado para esta espécie.';
   }
   $('detailBody').querySelectorAll('[data-evo]').forEach(b=>b.onclick=()=>openDetail(Number(b.dataset.evo)));
+  $('detailBody').querySelectorAll('[data-copy-cmd]').forEach(b=>b.onclick=()=>{
+   const txt=b.dataset.copyCmd;
+   navigator.clipboard?.writeText(txt).catch(()=>{});
+   const orig=b.textContent;b.textContent='✓ '+txt;setTimeout(()=>b.textContent=orig,1200);
+  });
  }catch(e){if(token===detailToken)$('detailBody').innerHTML='<div class="empty">Não foi possível carregar esta ficha. Tente novamente.</div>'}
 }
+let goLang='pt';
+const goMods=new Set();
+const goGenMap={1:'kanto',2:'johto',3:'hoenn',4:'sinnoh',5:'unova',6:'kalos',7:'alola',8:'galar',9:'paldea'};
+const goTypePt={normal:'normal',fire:'fogo',water:'água',electric:'elétrico',grass:'planta',ice:'gelo',fighting:'lutador',poison:'veneno',ground:'terrestre',flying:'voador',psychic:'psíquico',bug:'inseto',rock:'pedra',ghost:'fantasma',dragon:'dragão',dark:'sombrio',steel:'aço',fairy:'fada'};
+const goModDict={
+ pt:{shiny:'brilhante','4*':'4*','3*':'3*',mega:'megaevoluir',dynamax:'dinamax',gigantamax:'gigamax',shadow:'sombroso'},
+ en:{shiny:'shiny','4*':'4*','3*':'3*',mega:'megaevolve',dynamax:'dynamax',gigantamax:'gigantamax',shadow:'shadow'}
+};
+function updateGoSearchBuilder(){
+ const parts=[];
+ const q=$('search').value.trim();
+ if(q){const base=q.replace(/^\+/,'');parts.push(goMods.has('family')?'+'+base:base)}
+ const g=$('generation').value;
+ if(g!=='all'&&goGenMap[g])parts.push(goGenMap[g]);
+ const t=$('type').value;
+ if(t!=='all')parts.push(goLang==='pt'?(goTypePt[t]||t):t);
+ goMods.forEach(m=>{if(m!=='family'&&goModDict[goLang][m])parts.push(goModDict[goLang][m])});
+ const cmd=parts.join('&');
+ $('dexGoCommand').textContent=cmd||'Selecione filtros ou chips acima…';
+ $('dexGoCopy').disabled=!cmd;
+}
+document.querySelectorAll('[data-go-lang]').forEach(btn=>btn.addEventListener('click',()=>{
+ goLang=btn.dataset.goLang;
+ document.querySelectorAll('[data-go-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ updateGoSearchBuilder();
+}));
+document.querySelectorAll('[data-go-mod]').forEach(btn=>btn.addEventListener('click',()=>{
+ const m=btn.dataset.goMod;
+ if(goMods.has(m))goMods.delete(m);else goMods.add(m);
+ btn.setAttribute('aria-pressed',String(goMods.has(m)));
+ updateGoSearchBuilder();
+}));
+$('dexGoCopy').addEventListener('click',()=>{
+ const cmd=$('dexGoCommand').textContent;
+ if(!cmd||$('dexGoCopy').disabled)return;
+ navigator.clipboard?.writeText(cmd).catch(()=>{});
+ $('dexGoCopy').textContent='✓ Copiado!';
+ setTimeout(()=>$('dexGoCopy').textContent='Copiar filtro',1300);
+});
+['input','change'].forEach(ev=>{
+ $('search').addEventListener(ev,updateGoSearchBuilder);
+ $('generation').addEventListener(ev,updateGoSearchBuilder);
+ $('type').addEventListener(ev,updateGoSearchBuilder);
+});
+updateGoSearchBuilder();
 function normalizePokemonSpelling(root=document.body){
+ if(!root||!(root instanceof Node))return;
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  for(const node of nodes){
@@ -318,4 +429,4 @@ new MutationObserver(records=>records.forEach(record=>{
  else if(record.type==='characterData')normalizePokemonSpelling(record.target.parentNode);
 })).observe(document.body,{subtree:true,childList:true,characterData:true});
 init();
-</script><script src="nav.js?v=pokedex-20261123"></script><script src="theme.js?v=studio-v4-policy-links"></script></body></html>
+</script><script src="nav.js?v=3.0"></script><script src="theme.js?v=3.0"></script></body></html>

@@ -185,9 +185,9 @@
           }
           @media(max-width:768px){
             .bar{min-height:60px;padding:8px 12px;gap:6px}
-            .identity{gap:8px}
-            .mark{width:36px;height:36px;border-radius:10px}.mark svg{width:22px;height:22px}
-            .brand{font-size:1.05rem;gap:4px}.subtitle{display:none}
+            .identity{gap:7px}
+            .mark{width:34px;height:34px;border-radius:10px}.mark svg{width:21px;height:21px}
+            .brand{font-size:1.01rem;gap:4px}.subtitle{display:none}
             .nav-wrap{gap:5px;flex:0 0 auto}
             nav.nav>.navlink{display:none}
             .theme-btn,.install-btn{min-height:40px;min-width:40px;padding:6px 8px;font-size:.74rem}

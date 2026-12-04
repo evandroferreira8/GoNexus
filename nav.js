@@ -135,6 +135,7 @@
           .navlink:hover,details.toolmenu>summary:hover,.theme-btn:hover{background:#edf3fc;color:#0a1b3d}
           .theme-btn{border-color:#d4e0f2;background:#f4f8ff;padding:8px 11px;font-size:.78rem}
           .install-btn{border-color:#facc15;background:#fef9c3;color:#0a1b3d;font-size:.78rem;font-weight:800}
+          .install-btn .i-icon{width:17px;height:17px;flex:none}
           .install-btn[hidden]{display:none}
           .navlink:focus-visible,summary:focus-visible,.menu a:focus-visible,.theme-btn:focus-visible,.install-btn:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
           details.toolmenu{position:relative}
@@ -179,18 +180,19 @@
           header.is-dark .navlink:focus-visible, header.is-dark summary:focus-visible, header.is-dark .menu a:focus-visible, header.is-dark .theme-btn:focus-visible{outline-color:#fde047}
 
           @media(max-width:940px){
-            .theme-btn .t-label{display:none}
-            .theme-btn{min-width:42px;padding:6px 9px}
+            .theme-btn .t-label,.install-btn .i-label{display:none}
+            .theme-btn,.install-btn{min-width:42px;padding:6px 9px}
           }
           @media(max-width:768px){
-            .bar{min-height:60px;padding:8px 14px;gap:8px}
-            .mark{width:38px;height:38px;border-radius:11px}.mark svg{width:23px;height:23px}
-            .brand{font-size:1.12rem}.subtitle{display:none}
-            .nav-wrap{gap:6px}
+            .bar{min-height:60px;padding:8px 12px;gap:6px}
+            .identity{gap:8px}
+            .mark{width:36px;height:36px;border-radius:10px}.mark svg{width:22px;height:22px}
+            .brand{font-size:1.05rem;gap:4px}.subtitle{display:none}
+            .nav-wrap{gap:5px;flex:0 0 auto}
             nav.nav>.navlink{display:none}
-            .theme-btn{min-height:42px;min-width:42px;padding:6px 9px;font-size:.74rem}
-            .theme-btn .t-label{display:none}
-            details.toolmenu>summary{min-height:42px;width:44px;border:1px solid #c9d8ef;border-radius:11px;background:#f4f8ff;gap:0;padding:0}
+            .theme-btn,.install-btn{min-height:40px;min-width:40px;padding:6px 8px;font-size:.74rem}
+            .theme-btn .t-label,.install-btn .i-label{display:none}
+            details.toolmenu>summary{min-height:40px;width:42px;border:1px solid #c9d8ef;border-radius:11px;background:#f4f8ff;gap:0;padding:0}
             :host([data-theme="dark"]) details.toolmenu>summary, header.is-dark details.toolmenu>summary{background:#112039;border-color:#263d61}
             details.toolmenu>summary span:not(.chev){font-size:0;line-height:0}
             details.toolmenu>summary span:not(.chev):before{content:"☰";font-size:20px;color:#1d4ed8;line-height:1}
@@ -221,7 +223,7 @@
               </div>
             </div>
             <div class="nav-wrap">
-              <button type="button" class="install-btn" id="installPwaBtn" hidden>📲 Instalar</button>
+              <button type="button" class="install-btn" id="installPwaBtn" aria-label="Instalar aplicativo GO Nexus" title="Instalar aplicativo" hidden><svg class="i-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span class="i-label">Instalar</span></button>
               <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="Alternar tema"><span class="t-icon" aria-hidden="true"></span><span class="t-label"></span></button>
               <nav class="nav" aria-label="Navegação principal">
                 <a class="navlink${current==='index.html'?' active':''}" href="index.html"${current==='index.html'?' aria-current="page"':''}>Início</a>

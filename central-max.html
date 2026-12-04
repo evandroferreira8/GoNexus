@@ -32,7 +32,7 @@
 <go-nexus-header></go-nexus-header>
 <main class="mx3-shell" id="topo">
 <section class="mx3-hero" aria-labelledby="mx3Title">
- <div class="mx3-hero-content"><span class="mx3-kicker">GO NEXUS / GUIA INTERATIVO</span>
+ <div class="mx3-hero-content"><span class="mx3-kicker">GO NEXUS / GUIA INTERATIVO · <a href="central-poderes.html?aba=mega" style="color:#fde047;text-decoration:underline">Ver Mega &amp; Max unificados ↗</a></span>
   <h1 id="mx3Title">Central <em>Max.</em></h1>
   <p>Entenda as Batalhas Max, escolha a função da equipe e calcule seus recursos. Sem complicação.</p>
   <div class="mx3-hero-links"><a href="#mx3Basics">Aprender rápido <span aria-hidden="true">→</span></a><a href="#mx3Roles">Escolher equipe <span aria-hidden="true">→</span></a><a href="#mx3Invest">Calcular custos <span aria-hidden="true">→</span></a></div>
@@ -165,6 +165,7 @@ const DYNAMAX=["Bulbasaur → Ivysaur → Venusaur", "Charmander → Charmeleon 
 const FUTURE=[];
 const G_AVAILABLE=["Venusaur", "Charizard", "Blastoise", "Butterfree", "Pikachu", "Meowth", "Machamp", "Gengar", "Kingler", "Lapras", "Snorlax", "Rillaboom", "Cinderace", "Duraludon", "Inteleon", "Toxtricity", "Grimmsnarl"];
 const G_UNAVAILABLE=["Eevee", "Garbodor", "Melmetal", "Corviknight", "Orbeetle", "Drednaw", "Coalossal", "Flapple", "Appletun", "Sandaconda", "Centiskorch", "Hatterene", "Alcremie", "Copperajah", "Urshifu — Golpe Decisivo", "Urshifu — Golpe Fluido"];
+window.DYNAMAX=DYNAMAX;window.FUTURE=FUTURE;window.G_AVAILABLE=G_AVAILABLE;window.G_UNAVAILABLE=G_UNAVAILABLE;
 const $=s=>document.querySelector(s);
 function norm(v){return (v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR')}
 function render(){ if(typeof window.maxHubRender==="function") window.maxHubRender(); }

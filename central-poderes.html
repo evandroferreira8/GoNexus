@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1f5fb">
+<title>Central Mega &amp; Max | GO Nexus 3.0</title>
+<meta name="description" content="Painel unificado do GO Nexus para Megaevolução, Dinamax, Gigamax, calculadoras de Megaenergia, Partículas Max e listas completas.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="theme.css?v=3.0">
+<link rel="stylesheet" href="nexus-studio.css?v=3.0">
+<style>
+.cp-wrap{width:min(1180px,calc(100% - 28px));margin:16px auto 0}
+.cp-switcher{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 16px;border:1px solid var(--gn-edge,#c4d5ee);border-radius:18px;background:var(--gn-surface,#fff);box-shadow:var(--gn-shadow)}
+.cp-switcher-copy small{display:block;color:var(--gn-blue,#1d4ed8);font:800 .67rem var(--gn-code,monospace);letter-spacing:.1em;text-transform:uppercase}
+.cp-switcher-copy strong{display:block;margin-top:3px;font-size:1.05rem;color:var(--gn-ink,#0a1b3d)}
+.cp-tabs{display:inline-flex;gap:6px;padding:5px;border-radius:14px;background:var(--gn-soft,#e8f0fe);border:1px solid var(--gn-edge,#c4d5ee)}
+.cp-tab{min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:transparent;color:var(--gn-muted,#4b6183);font:750 .86rem var(--gn-font);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .15s,color .15s,box-shadow .15s}
+.cp-tab[aria-selected="true"]{background:var(--gn-blue,#1d4ed8);color:#fff;box-shadow:0 4px 12px rgba(29,78,216,.24)}
+.cp-tab:focus-visible{outline:3px solid var(--gn-blue,#1d4ed8);outline-offset:2px}
+.cp-stage{min-height:360px}
+.cp-loading{width:min(1060px,calc(100% - 28px));margin:22px auto;padding:28px 18px;text-align:center;border:1px dashed var(--gn-edge,#c4d5ee);border-radius:16px;color:var(--gn-muted,#4b6183);font-size:.9rem}
+@media(max-width:640px){
+  .cp-wrap{width:calc(100% - 22px);margin-top:10px}
+  .cp-switcher{padding:12px}
+  .cp-tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .cp-tab{justify-content:center;padding:8px 10px;font-size:.82rem}
+}
+html[data-theme="dark"] .cp-tab[aria-selected="true"]{background:#2563eb;color:#fff}
+html[data-theme="dark"] .cp-switcher-copy small{color:#fde047}
+</style>
+</head>
+<body class="page-mega" data-studio-page="central-mega">
+<go-nexus-header></go-nexus-header>
+<div class="cp-wrap">
+  <div class="gn-breadcrumb">
+    <a href="index.html#ferramentas">Todas as ferramentas</a>
+    <span class="gn-slash">/</span>
+    <span class="gn-current">Central Mega &amp; Max</span>
+  </div>
+  <section class="cp-switcher" aria-label="Alternar painel de evolução e poder">
+    <div class="cp-switcher-copy">
+      <small>PAINEL UNIFICADO · GO NEXUS 3.0</small>
+      <strong>Central Mega &amp; Max</strong>
+    </div>
+    <div class="cp-tabs" role="tablist" aria-label="Escolher sistema">
+      <button type="button" class="cp-tab" role="tab" data-panel="mega" aria-selected="true">🔷 Megaevolução</button>
+      <button type="button" class="cp-tab" role="tab" data-panel="max" aria-selected="false">⚡ Dinamax &amp; Gigamax</button>
+    </div>
+  </section>
+</div>
+<div id="cpStage" class="cp-stage" aria-live="polite">
+  <div class="cp-loading">Carregando painel sob demanda…</div>
+</div>
+<go-nexus-footer></go-nexus-footer>
+<script src="nav.js?v=3.0"></script>
+<script src="theme.js?v=3.0"></script>
+<script src="result-share.js?v=studio-clean-20261013" defer></script>
+<script>
+(() => {
+  "use strict";
+
+  const stage = document.getElementById("cpStage");
+  const tabs = [...document.querySelectorAll(".cp-tab[data-panel]")];
+
+  const PANELS = {
+    mega: {
+      url: "central-mega.html",
+      bodyClass: "page-mega",
+      studioPage: "central-mega",
+      styles: [],
+      extraScripts: [],
+      frag: null,
+      loaded: false
+    },
+    max: {
+      url: "central-max.html",
+      bodyClass: "page-max",
+      studioPage: "central-max",
+      styles: ["central-max-v3.css?v=3.0.1", "central-max-accordions.css?v=3.0.1"],
+      extraScripts: ["central-max-v3.js?v=3.0.1", "central-max-accordions.js?v=3.0.1"],
+      frag: null,
+      loaded: false
+    }
+  };
+
+  let activeKey = null;
+  const loadedAssets = new Set();
+
+  function loadStylesheet(href) {
+    if (loadedAssets.has(href)) return Promise.resolve();
+    loadedAssets.add(href);
+    return new Promise(resolve => {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = href;
+      link.onload = resolve;
+      link.onerror = resolve;
+      document.head.appendChild(link);
+    });
+  }
+
+  function loadScript(src) {
+    if (loadedAssets.has(src)) return Promise.resolve();
+    loadedAssets.add(src);
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.body.appendChild(s);
+    });
+  }
+
+  async function ensurePanel(key) {
+    const cfg = PANELS[key];
+    if (cfg.loaded) return cfg;
+
+    await Promise.all(cfg.styles.map(loadStylesheet));
+    const res = await fetch(cfg.url);
+    if (!res.ok) throw new Error("Falha ao carregar " + cfg.url);
+    const html = await res.text();
+    const doc = new DOMParser().parseFromString(html, "text/html");
+
+    // Mount scoped inline styles once
+    doc.querySelectorAll("head style").forEach(st => {
+      const styleEl = document.createElement("style");
+      styleEl.dataset.cpPanel = key;
+      styleEl.textContent = st.textContent;
+      document.head.appendChild(styleEl);
+    });
+
+    const main = doc.querySelector("main");
+    if (!main) throw new Error("Painel principal ausente em " + cfg.url);
+    main.querySelector(".gn-breadcrumb")?.remove();
+
+    const frag = document.createDocumentFragment();
+    frag.appendChild(document.importNode(main, true));
+    cfg.frag = frag;
+
+    // Collect inline logic scripts (excluding nav/theme/result-share/external max scripts)
+    cfg.inlineScripts = [...doc.querySelectorAll("body script")]
+      .filter(s => !s.src && s.textContent.trim())
+      .map(s => s.textContent);
+
+    return cfg;
+  }
+
+  async function activate(key, updateUrl = true) {
+    const targetKey = key === "max" ? "max" : "mega";
+    if (activeKey === targetKey) return;
+
+    tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.panel === targetKey)));
+
+    // Detach previous panel into its fragment so #search and IDs never collide
+    if (activeKey && PANELS[activeKey].loaded) {
+      const prevFrag = document.createDocumentFragment();
+      while (stage.firstChild) prevFrag.appendChild(stage.firstChild);
+      PANELS[activeKey].frag = prevFrag;
+    }
+
+    if (!PANELS[targetKey].loaded) {
+      stage.innerHTML = '<div class="cp-loading">Carregando painel ' + (targetKey === "max" ? "Dinamax &amp; Gigamax" : "Megaevolução") + '…</div>';
+    }
+
+    try {
+      const cfg = await ensurePanel(targetKey);
+      document.body.className = cfg.bodyClass;
+      document.body.dataset.studioPage = cfg.studioPage;
+      stage.replaceChildren(cfg.frag);
+
+      if (!cfg.loaded) {
+        for (const code of cfg.inlineScripts) {
+          const s = document.createElement("script");
+          s.textContent = "(() => {\n" + code + "\n})();";
+          document.body.appendChild(s);
+        }
+        for (const src of cfg.extraScripts) {
+          await loadScript(src);
+        }
+        cfg.loaded = true;
+      }
+
+      activeKey = targetKey;
+      if (updateUrl) {
+        const url = new URL(location.href);
+        url.searchParams.set("aba", targetKey);
+        history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+    } catch (err) {
+      stage.innerHTML = '<div class="cp-loading">Não foi possível carregar este painel agora. <a href="' + PANELS[targetKey].url + '">Abrir página direta →</a></div>';
+    }
+  }
+
+  tabs.forEach(btn => btn.addEventListener("click", () => activate(btn.dataset.panel, true)));
+
+  const params = new URLSearchParams(location.search);
+  const initial = params.get("aba") === "max" || location.hash === "#max" ? "max" : "mega";
+  activate(initial, false);
+})();
+</script>
+</body>
+</html>

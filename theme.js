@@ -1,20 +1,59 @@
 (() => {
   "use strict";
 
+  const STORAGE_KEY = "go-nexus-theme";
+  const VALID_MODES = new Set(["auto", "light", "dark"]);
   const root = document.documentElement;
+  const mediaQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
-  function enforceStudioTheme() {
-    root.dataset.theme = "light";
-    root.style.colorScheme = "light";
-
+  function readSavedMode() {
     try {
-      localStorage.removeItem("go-nexus-theme");
-    } catch (_) {}
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return VALID_MODES.has(saved) ? saved : "auto";
+    } catch (_) {
+      return "auto";
+    }
+  }
+
+  function resolveTheme(mode) {
+    if (mode === "light" || mode === "dark") return mode;
+    return mediaQuery && mediaQuery.matches ? "dark" : "light";
+  }
+
+  function applyTheme(modeInput) {
+    const mode = VALID_MODES.has(modeInput) ? modeInput : readSavedMode();
+    const resolved = resolveTheme(mode);
+
+    root.dataset.themeMode = mode;
+    root.dataset.theme = resolved;
+    root.style.colorScheme = resolved;
+    root.classList.toggle("dark", resolved === "dark");
 
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", "#f8f9fb");
+    if (meta && !document.body?.classList.contains("season-page") && !document.body?.classList.contains("alola-page") && !document.body?.classList.contains("events-page")) {
+      meta.setAttribute("content", resolved === "dark" ? "#060e1c" : "#f1f5fb");
+    }
 
-    // Header/footer use the same light design tokens as the page.
+    window.dispatchEvent(new CustomEvent("gn-theme-change", {
+      detail: { mode, theme: resolved }
+    }));
+  }
+
+  function setMode(mode) {
+    const next = VALID_MODES.has(mode) ? mode : "auto";
+    try {
+      if (next === "auto") localStorage.removeItem(STORAGE_KEY);
+      else localStorage.setItem(STORAGE_KEY, next);
+    } catch (_) {}
+    applyTheme(next);
+    return next;
+  }
+
+  function cycleMode() {
+    const current = readSavedMode();
+    const order = ["auto", "dark", "light"];
+    const next = order[(order.indexOf(current) + 1) % order.length];
+    return setMode(next);
   }
 
   function loadMonetization() {
@@ -25,13 +64,28 @@
     document.head.appendChild(script);
   }
 
-  enforceStudioTheme();
+  window.GoNexusTheme = {
+    getMode: readSavedMode,
+    getResolved: () => resolveTheme(readSavedMode()),
+    setMode,
+    cycleMode
+  };
+
+  applyTheme();
   loadMonetization();
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", enforceStudioTheme, { once: true });
+  if (mediaQuery) {
+    const onSystemChange = () => {
+      if (readSavedMode() === "auto") applyTheme("auto");
+    };
+    if (typeof mediaQuery.addEventListener === "function") {
+      mediaQuery.addEventListener("change", onSystemChange);
+    } else if (typeof mediaQuery.addListener === "function") {
+      mediaQuery.addListener(onSystemChange);
+    }
   }
 
-  // O tema é aplicado no carregamento e novamente após o DOM estar pronto.
-  // Observar cada atualização da página gerava trabalho extra desnecessário.
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => applyTheme(), { once: true });
+  }
 })();

@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0c2042">
-<meta name="description" content="Agenda GO Nexus: eventos do Pokémon GO, encontros da comunidade em Natal e próximas datas da Temporada 25.">
-<title>Agenda GO · Eventos e encontros em Natal | GO Nexus</title>
-<link rel="stylesheet" href="theme.css?v=studio-depth-20261013a">
+<meta name="theme-color" content="#f1f5fb">
+<meta name="description" content="Agenda GO Nexus: eventos do Pokémon GO, Google Agenda em um toque, fuso automático e encontros da comunidade em Natal.">
+<title>Agenda GO · Eventos e encontros em Natal | GO Nexus 3.0</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="theme.css?v=3.0">
 <style>
 :root{--ag-ink:#10264a;--ag-blue:#255ed4;--ag-edge:#d8e1f1;--ag-soft:#f2f6fc;--ag-yellow:#ffd548;--ag-sub:#5e718e}
 body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;font-family:var(--gn-font,'DM Sans',system-ui,sans-serif)!important}
@@ -773,6 +774,34 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
 .ag-rumor-note{padding:8px 10px!important;border-left:3px solid #d79a32;background:#fff8e8;border-radius:0 8px 8px 0;color:#77551c!important}
 .ag-source-label{font-size:.68rem!important;color:#8291a5!important;margin-top:5px!important}
 @media(max-width:520px){.ag-meta #agUpdatedAt{display:inline-flex}}
+
+/* GO Nexus 3.0: Fuso horário, Lembretes, Google Agenda e Modo Escuro */
+.ag-tz-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 10px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:700 .72rem var(--gn-font,sans-serif);cursor:pointer}
+.ag-m-tz-btn{display:inline-flex;align-items:center;gap:5px;min-height:34px;margin-top:8px;padding:5px 10px;border:1px solid #c4d5ee;border-radius:999px;background:#e8f0fe;color:#1d4ed8;font:700 .72rem var(--gn-font,sans-serif);cursor:pointer}
+.ag-action.gcal{background:#e8f0fe;border-color:#bfd4f6;color:#1d4ed8;font-weight:750}
+.ag-my-remind{min-height:42px;padding:8px 13px;border:1px solid #c4d5ee;border-radius:10px;background:#f4f8ff;color:#1d4ed8;font:750 .78rem var(--gn-font,sans-serif);cursor:pointer}
+.ag-my-remind[aria-pressed="true"]{background:#fef08a;border-color:#eab308;color:#0a1b3d}
+html[data-theme="dark"] body.agenda-page{background:#060e1c!important;color:#e2e8f0!important}
+html[data-theme="dark"] .agenda-page :is(.ag-panel,.ag-side .ag-places,.ag-all-fold,.ag-m-app,.ag-m-card,.ag-m-fold,.ag-m-weekbar,.ag-m-strip button,.ag-m-monthpanel,.ag-m-daypick,.ag-event,.ag-compact-event,.ag-day-row,.ag-spotlight,.ag-month-selected,.ag-peek-details,.ag-my-agenda,.ag-s25-event,.ag-m-overview-list button,.ag-m-rotation,.ag-month,.ag-week-item,.ag-fold,.ag-rotations-fold .ag-feature,.ag-meetup-row){background:#112039!important;background-image:none!important;border-color:#243858!important;color:#e2e8f0!important}
+html[data-theme="dark"] .agenda-page :is(.ag-calendar-surface,.ag-days button,.ag-m-monthgrid button,.ag-m-switch,.ag-filters button,.ag-month-nav-mobile,.ag-my-items,.ag-my-review summary,.ag-peek-details summary,.ag-day-expanded,.ag-day-row-toggle,.ag-day-row.is-focus .ag-day-row-toggle,.ag-editorial-status,.ag-count-tag){background:#0c172b!important;background-image:none!important;border-color:#243858!important;color:#e2e8f0!important}
+html[data-theme="dark"] .agenda-page .ag-day-row.is-focus .ag-day-row-toggle{background:#162a48!important;border-bottom:1px solid #2a4168!important}
+html[data-theme="dark"] .agenda-page :is(h1,h2,h3,h4,strong,.ag-m-date,.ag-spotlight-content strong,.ag-my-total strong,.ag-month-nav span,.ag-my-review summary,.ag-peek-details summary,.ag-day-row-toggle,.ag-day-brief-date,.ag-day-brief-date strong,.ag-day-brief-main strong,.ag-compact-event-head strong,.ag-compact-event-where b,.ag-week-item h3,.ag-meetup-row strong){color:#f8fafc!important}
+html[data-theme="dark"] .agenda-page :is(p,small,.ag-when,.ag-m-card-meta,.ag-m-weekday,.ag-m-hint,.ag-week-sub,.ag-week-note,.ag-disclaimer,.ag-credits,.ag-my-status,.ag-spotlight-content p,.ag-day-brief-main small,.ag-day-brief-right,.ag-compact-event-where,.ag-mini-detail p,.ag-mini-detail li,.ag-week-topic,.ag-week-detail,.ag-meetup-row span){color:#cbd5e1!important}
+html[data-theme="dark"] .agenda-page :is(.ag-compact-event-note,.ag-rumor-note,.ag-editorial-status){color:#fde047!important}
+html[data-theme="dark"] .agenda-page :is(.ag-mini-detail summary,.ag-mini-action button,.ag-mini-action a,.ag-week-actions a,.ag-week-actions button){color:#93c5fd!important}
+html[data-theme="dark"] .agenda-page .ag-month-nav button{background:#162a48!important;border-color:#2a4168!important;color:#fde047!important}
+html[data-theme="dark"] .agenda-page :is(p,small,.ag-when,.ag-m-card-meta,.ag-m-weekday,.ag-m-hint,.ag-week-sub,.ag-week-note,.ag-disclaimer,.ag-credits,.ag-my-status,.ag-spotlight-content p){color:#94a3b8!important}
+html[data-theme="dark"] .agenda-page :is(.ag-section-kicker,.ag-week-caption,.ag-selected-kicker,.ag-my-kicker,.ag-spotlight-kicker,.ag-m-overline,.ag-m-heading-kicker){color:#fde047!important}
+html[data-theme="dark"] .agenda-page .ag-days button[aria-pressed="true"],
+html[data-theme="dark"] .agenda-page .ag-m-strip button[aria-pressed="true"],
+html[data-theme="dark"] .agenda-page .ag-m-monthgrid button[aria-pressed="true"],
+html[data-theme="dark"] .agenda-page .ag-filters button[aria-pressed="true"],
+html[data-theme="dark"] .agenda-page .ag-m-switch button[aria-selected="true"]{background:#2563eb!important;border-color:#3b82f6!important;color:#fff!important}
+html[data-theme="dark"] .agenda-page .ag-search,
+html[data-theme="dark"] .agenda-page .ag-my-image-format{background:#0c172b!important;border-color:#2a4168!important;color:#f8fafc!important}
+html[data-theme="dark"] .agenda-page :is(.ag-action,.ag-compact-event-actions a,.ag-compact-event-actions button,.ag-m-card-actions a,.ag-m-card-actions button,.ag-my-remind,.ag-m-tz-btn){background:#162a48!important;border-color:#2a4168!important;color:#93c5fd!important}
+html[data-theme="dark"] .agenda-page .ag-my-remind[aria-pressed="true"]{background:#fde047!important;border-color:#fde047!important;color:#07111f!important}
+html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047;border-color:#2a4168}
 </style>
 <link rel="stylesheet" href="agenda-depth.css?v=20261109g">
 </head>
@@ -787,6 +816,7 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
         <div><h1 id="agMTitle">Agenda GO</h1><p id="agMMonthLabel">Novembro de 2026</p></div>
         <span class="ag-m-ufrn">Comunidade UFRN</span>
       </div>
+      <button type="button" class="ag-m-tz-btn" id="agMTzBtn">🕒 Fuso automático</button>
       <nav class="ag-month-nav ag-month-nav-mobile" aria-label="Navegar entre meses">
         <button type="button" id="agMMonthPrev" aria-label="Mês anterior">‹</button>
         <span id="agMMonthNavLabel">Novembro de 2026</span>
@@ -837,6 +867,7 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
         <div class="ag-my-toolbar">
           <button type="button" class="ag-my-export" id="agMMyICS" disabled>↓ Baixar (.ics)</button>
           <button type="button" class="ag-my-export secondary" id="agMMyPDF" disabled>▤ Salvar PDF</button>
+          <button type="button" class="ag-my-remind" id="agMMyRemind" aria-pressed="false">🔔 Lembretes</button>
 
             <div class="ag-my-image-tools">
               <label for="agMMyImageFormat">Formato da imagem</label>
@@ -870,7 +901,7 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
     <div class="ag-kicker">GO NEXUS / AGENDA 2026</div>
     <h1 id="agHeroTitle">Novembro <span>em jogo.</span></h1>
     <p>Eventos do jogo e encontros na UFRN, sem complicação.</p>
-    <div class="ag-meta"><span id="agMetaMonth">Dezembro de 2026</span><span>Horário de Natal · UTC−3</span><span id="agUpdatedAt">Atualização: carregando</span></div>
+    <div class="ag-meta"><span id="agMetaMonth">Dezembro de 2026</span><button type="button" class="ag-tz-btn" id="agTzBtn">🕒 Fuso automático</button><span id="agUpdatedAt">Atualização: carregando</span></div>
   </div>
   <section class="ag-spotlight ag-spotlight-desktop" aria-label="Próximo evento em destaque" aria-live="polite">
     <span class="ag-spotlight-loading">Carregando próximo evento…</span>
@@ -928,6 +959,7 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
           <div class="ag-my-toolbar">
             <button type="button" class="ag-my-export" id="agMyICS" disabled>↓ Baixar calendário (.ics)</button>
             <button type="button" class="ag-my-export secondary" id="agMyPDF" disabled>▤ Salvar PDF</button>
+            <button type="button" class="ag-my-remind" id="agMyRemind" aria-pressed="false">🔔 Ativar lembretes</button>
 
             <div class="ag-my-image-tools">
               <label for="agMyImageFormat">Formato da imagem</label>
@@ -987,6 +1019,7 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
         <div class="ag-heading"><div><h2 id="programacaoTitulo">Todos os eventos</h2><p>Lista detalhada do mês, com filtros por atividade e local habitual.</p></div></div>
         <div class="ag-filters" id="agFilters" role="group" aria-label="Filtrar tipo de evento">
           <button type="button" data-filter="todos" aria-pressed="true">Tudo</button>
+          <button type="button" data-filter="minha" aria-pressed="false">Minha Agenda</button>
           <button type="button" data-filter="natal" aria-pressed="false">Encontros em Natal</button>
           <button type="button" data-filter="evento" aria-pressed="false">Eventos</button>
           <button type="button" data-filter="atividade" aria-pressed="false">Atividades especiais</button>
@@ -997,6 +1030,7 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
         </div>
         <div class="ag-tools">
           <input id="agSearch" class="ag-search" type="search" placeholder="Pesquisar evento ou Pokémon..." aria-label="Pesquisar evento">
+          <label class="ag-future"><input id="agTodayOnly" type="checkbox"> Só hoje</label>
           <label class="ag-future"><input id="agFuture" type="checkbox"> Apenas próximos</label>
         </div>
         <div class="ag-results-info"><span id="agCount" aria-live="polite">Carregando programação…</span><button type="button" id="agClear" hidden>Limpar filtros</button></div>
@@ -1030,19 +1064,30 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
   <p class="ag-credits">GO Nexus é um projeto independente. Datas sujeitas a alterações oficiais. <a href="index.html">Voltar ao início</a>.</p>
 </main>
 <go-nexus-footer></go-nexus-footer>
-<script src="nav.js?v=studio-clean-20261013b"></script>
-<script src="theme.js?v=studio-v4-policy-links"></script>
+<script src="nav.js?v=3.0"></script>
+<script src="theme.js?v=3.0"></script>
 <script>
 (function(){
   'use strict';
   var data=[], singleEvents=[], rotations=[], weeklyRoutines=[], seasonDates=[], selectedDay=null, selectedFilter='todos', weekStart=null, weekFocusDay=null, mobileMode='week', mobileSelected=null, mobileWeek=null, myAgendaIds=new Set(), minMonth='2026-11', maxMonth='2026-11';
   var daysNode=document.getElementById('agDays'),list=document.getElementById('agList');
   var count=document.getElementById('agCount'),search=document.getElementById('agSearch');
-  var future=document.getElementById('agFuture'), clear=document.getElementById('agClear');
+  var future=document.getElementById('agFuture'), todayOnly=document.getElementById('agTodayOnly'), clear=document.getElementById('agClear');
   var categories={natal:'Encontro em Natal',evento:'Evento',atividade:'Atividade especial',destaque:'Grande evento',reide:'Reide',max:'Batalha Max',holofote:'Hora do Holofote',amizade:'Sexta da Amizade',comunidade:'Dia Comunitário',tour:'Pokémon GO Tour'};
   var prio={natal:0,destaque:1,comunidade:2,max:3,reide:4,holofote:5,amizade:6,evento:7,tour:1};
+  var DEVICE_TZ=(function(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Fortaleza'}catch(_){return 'America/Fortaleza'}})();
+  var TZ_KEY='gn-agenda-tz-mode', REMIND_KEY='gn-agenda-reminders-on';
+  var tzMode=(function(){try{return localStorage.getItem(TZ_KEY)==='natal'?'natal':'auto'}catch(_){return 'auto'}})();
+  var remindersOn=(function(){try{return localStorage.getItem(REMIND_KEY)==='1'}catch(_){return false}})();
+  function activeTimeZone(){return tzMode==='natal'?'America/Fortaleza':DEVICE_TZ}
+  function syncTzButtons(){
+    var label=tzMode==='natal'?'🕒 Natal/RN (UTC−3)':'🕒 Fuso auto ('+DEVICE_TZ.split('/').pop().replace(/_/g,' ')+')';
+    ['agTzBtn','agMTzBtn'].forEach(function(id){
+      var b=document.getElementById(id);if(b){b.textContent=label;b.title='Fuso ativo: '+activeTimeZone()+'. Toque para alternar.'}
+    });
+  }
   function localToday(){
-    var parts=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Fortaleza',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    var parts=new Intl.DateTimeFormat('pt-BR',{timeZone:activeTimeZone(),year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
     var out={};parts.forEach(function(p){out[p.type]=p.value;});
     return out.year+'-'+out.month+'-'+out.day;
   }
@@ -1052,7 +1097,7 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
   function range(e){var a=datePt(e.start,{day:'numeric',month:'short'}),b=datePt(e.end,{day:'numeric',month:'short'});return e.start===e.end?a:a+'–'+b}
   function applies(e,date){return e.start<=date&&date<=e.end}
   function passed(e){return e.end<current}
-  function kindMatches(e){if(selectedFilter==='todos')return true;if(selectedFilter==='natal')return e.kind==='natal'||e.routine===true;if(selectedFilter==='evento')return ['evento','destaque','comunidade','tour'].includes(e.kind);return e.kind===selectedFilter}
+  function kindMatches(e){if(selectedFilter==='todos')return true;if(selectedFilter==='minha')return myAgendaIds.has(e.id);if(selectedFilter==='natal')return e.kind==='natal'||e.routine===true;if(selectedFilter==='evento')return ['evento','destaque','comunidade','tour'].includes(e.kind);return e.kind===selectedFilter}
   function normal(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 
   function toISO(d){return d.toISOString().slice(0,10)}
@@ -1238,7 +1283,7 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
       more.map(function(item){return '<li>'+esc(item)+'</li>'}).join('')+'</ul></details>':'');
   }
   function renderSpotlight(){
-    var nowParts=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Fortaleza',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    var nowParts=new Intl.DateTimeFormat('pt-BR',{timeZone:activeTimeZone(),hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
     var clock={};nowParts.forEach(function(p){clock[p.type]=p.value});
     var nowMinutes=Number(clock.hour)*60+Number(clock.minute);
     var upcoming=data.filter(function(e){
@@ -1289,7 +1334,8 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
     var bonus=e.bonus?'<p><b>Bônus:</b> '+esc(e.bonus)+'</p>':'';
     var actions=(e.source?'<a href="'+safeHref(e.source)+'" target="_blank" rel="noopener noreferrer">Fonte ↗</a>':'')+
       (e.maps?'<a href="'+safeHref(e.maps)+'" target="_blank" rel="noopener noreferrer">Mapa ↗</a>':'')+campfireLink(e)+campfireDateLinks(e)+
-      '<button type="button" data-add="'+esc(e.id)+'">Salvar no calendário</button>'+
+      '<a href="'+googleCalendarUrl(e)+'" target="_blank" rel="noopener noreferrer">Google Agenda ↗</a>'+
+      '<button type="button" data-add="'+esc(e.id)+'">Baixar .ics</button>'+
       '<button type="button" data-share="'+esc(e.id)+'">Compartilhar</button>';
     return '<article class="ag-compact-event" data-kind="'+esc(e.kind)+'"><div class="ag-compact-event-head">'+
       '<span class="ag-compact-event-type">'+esc(categories[e.kind]||'Evento')+'</span><strong>'+subject+'</strong></div>'+
@@ -1501,7 +1547,7 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
   }
   function matches(e){
     var query=normal(search.value.trim());
-    return kindMatches(e)&&(!future.checked||!passed(e))&&(!query||normal([e.title,e.description,e.location,e.kind].join(' ')).includes(query));
+    return kindMatches(e)&&(!future.checked||!passed(e))&&(!todayOnly||!todayOnly.checked||applies(e,current))&&(!query||normal([e.title,e.description,e.location,e.kind].join(' ')).includes(query));
   }
   function editorialStatus(e){
     if(e.status==='rumor')return 'Rumor / datamine';
@@ -1529,7 +1575,8 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
     var links=(e.source?'<a class="ag-action" href="'+safeHref(e.source)+'" target="_blank" rel="noopener noreferrer">'+(e.routine?'Tema no Campfire':'Fonte oficial')+' ↗</a>':'')+
       (e.maps?'<a class="ag-action" href="'+safeHref(e.maps)+'" target="_blank" rel="noopener noreferrer">Mapa ↗</a>':'')+campfireLink(e)+campfireDateLinks(e)+
       myEventAction(e)+
-      '<button class="ag-action add" type="button" data-add="'+esc(e.id)+'">+ Adicionar ao calendário</button>'+
+      '<a class="ag-action gcal" href="'+googleCalendarUrl(e)+'" target="_blank" rel="noopener noreferrer">Google Agenda ↗</a>'+
+      '<button class="ag-action add" type="button" data-add="'+esc(e.id)+'">+ Baixar .ics</button>'+
       '<button class="ag-action add" type="button" data-share="'+esc(e.id)+'">Compartilhar</button>';
     return '<article class="ag-event" data-kind="'+esc(e.kind)+'">'+
       '<div class="ag-date"><span class="ag-day">'+dateNum(e.start)+'</span><span class="ag-mo">'+monthAbbr+'</span></div>'+ 
@@ -1584,7 +1631,8 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
       (e.source_label?'<p class="ag-source-label">Origem: '+esc(e.source_label)+'</p>':'')+bonus;
     var actions=(e.source?'<a href="'+safeHref(e.source)+'" target="_blank" rel="noopener noreferrer">Fonte ↗</a>':'')+
       (e.maps?'<a href="'+safeHref(e.maps)+'" target="_blank" rel="noopener noreferrer">Ver no mapa ↗</a>':'')+campfireLink(e)+campfireDateLinks(e)+
-      '<button type="button" data-add="'+esc(e.id)+'">Adicionar ao calendário</button>'+
+      '<a href="'+googleCalendarUrl(e)+'" target="_blank" rel="noopener noreferrer">Google Agenda ↗</a>'+
+      '<button type="button" data-add="'+esc(e.id)+'">Baixar .ics</button>'+
       '<button type="button" data-share="'+esc(e.id)+'">Compartilhar</button>';
     return '<article class="ag-m-card" data-kind="'+esc(mobileKind(e))+'">'+
       '<div class="ag-m-card-type">'+esc(categories[e.kind]||'Evento do jogo')+'</div>'+
@@ -1688,7 +1736,7 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
     list.innerHTML=visible.length?visible.map(card).join(''):'<div class="ag-empty">Nenhum evento encontrado para este filtro. Experimente outra data ou categoria.</div>';
     document.getElementById('agAllSummary').textContent=visible.length+' registros · busca e filtros';
     count.textContent=visible.length+' '+(visible.length===1?'registro':'registros')+' na programação';
-    clear.hidden=selectedFilter==='todos'&&!search.value&&!future.checked;
+    clear.hidden=selectedFilter==='todos'&&!search.value&&!future.checked&&(!todayOnly||!todayOnly.checked);
     renderMyAgenda();
   }
 
@@ -1725,7 +1773,21 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
   function icsDate(s){return s.replace(/-/g,'')}
   function nextDay(s){var d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10)}
   function icsEscape(s){return String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,function(c){return '\\'+c})}
+  function googleCalendarUrl(e){
+    var tz=activeTimeZone();
+    var dates=(e.from&&e.to)?(icsDate(e.start)+'T'+e.from.replace(':','')+'00/'+icsDate(e.end)+'T'+e.to.replace(':','')+'00'):(icsDate(e.start)+'/'+icsDate(nextDay(e.end)));
+    var details='No jogo: '+localWhen(e,e.start)+(e.description?' | '+e.description:'')+(e.source?' | Fonte: '+e.source:'');
+    var u=new URL('https://calendar.google.com/calendar/render');
+    u.searchParams.set('action','TEMPLATE');
+    u.searchParams.set('text',eventTitle(e));
+    u.searchParams.set('dates',dates);
+    u.searchParams.set('details',details);
+    if(e.location)u.searchParams.set('location',e.location);
+    if(e.from&&e.to)u.searchParams.set('ctz',tz);
+    return esc(u.toString());
+  }
   function addCalendar(e){
+    var tz=activeTimeZone();
     var stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
     var check=eventMeetups(e,e.start).map(function(m){return 'Check-in Campfire: '+hourLabel(m.from)+' · '+(m.location_short||m.location||'')}).join(' | ');
     var desc='No jogo: '+localWhen(e,e.start)+' | '+e.description+(check?' | '+check:'')+
@@ -1734,8 +1796,8 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
     var fields=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GO Nexus//Agenda GO//PT-BR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+e.id+'-'+month+'@gonexus','DTSTAMP:'+stamp,'SUMMARY:'+icsEscape(e.title),'DESCRIPTION:'+icsEscape(desc)];
     if(e.location)fields.push('LOCATION:'+icsEscape(e.location));
     if(e.from&&e.to){
-      fields.push('DTSTART;TZID=America/Fortaleza:'+icsDate(e.start)+'T'+e.from.replace(':','')+'00');
-      fields.push('DTEND;TZID=America/Fortaleza:'+icsDate(e.end)+'T'+e.to.replace(':','')+'00');
+      fields.push('DTSTART;TZID='+tz+':'+icsDate(e.start)+'T'+e.from.replace(':','')+'00');
+      fields.push('DTEND;TZID='+tz+':'+icsDate(e.end)+'T'+e.to.replace(':','')+'00');
     }else{
       fields.push('DTSTART;VALUE=DATE:'+icsDate(e.start));
       fields.push('DTEND;VALUE=DATE:'+icsDate(nextDay(e.end)));
@@ -1755,8 +1817,9 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
     var fields=['BEGIN:VEVENT','UID:'+e.id+'-'+month+'@gonexus','DTSTAMP:'+stamp,'SUMMARY:'+icsEscape(eventTitle(e)),'DESCRIPTION:'+icsEscape(desc)];
     if(e.location)fields.push('LOCATION:'+icsEscape(e.location));
     if(e.from&&e.to){
-      fields.push('DTSTART;TZID=America/Fortaleza:'+icsDate(e.start)+'T'+e.from.replace(':','')+'00');
-      fields.push('DTEND;TZID=America/Fortaleza:'+icsDate(e.end)+'T'+e.to.replace(':','')+'00');
+      var tz=activeTimeZone();
+      fields.push('DTSTART;TZID='+tz+':'+icsDate(e.start)+'T'+e.from.replace(':','')+'00');
+      fields.push('DTEND;TZID='+tz+':'+icsDate(e.end)+'T'+e.to.replace(':','')+'00');
     }else{
       fields.push('DTSTART;VALUE=DATE:'+icsDate(e.start));
       fields.push('DTEND;VALUE=DATE:'+icsDate(nextDay(e.end)));
@@ -1770,7 +1833,7 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
     var chosen=selectedMyEvents();
     if(!chosen.length)return;
     var stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
-    var fields=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GO Nexus//Minha Agenda GO//PT-BR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:GO Nexus - Minha Agenda','X-WR-TIMEZONE:America/Fortaleza'];
+    var fields=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GO Nexus//Minha Agenda GO//PT-BR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:GO Nexus - Minha Agenda','X-WR-TIMEZONE:'+activeTimeZone()];
     chosen.forEach(function(e){fields=fields.concat(myCalendarBlock(e,stamp))});
     fields.push('END:VCALENDAR');
     var blob=new Blob([fields.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
@@ -1970,8 +2033,68 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
     drawWeek();
   });
   document.getElementById('agFilters').addEventListener('click',function(ev){var btn=ev.target.closest('[data-filter]');if(btn){selectedFilter=btn.dataset.filter;render()}});
-  search.addEventListener('input',render);future.addEventListener('change',render);
-  clear.addEventListener('click',function(){selectedFilter='todos';search.value='';future.checked=false;render()});
+  search.addEventListener('input',render);future.addEventListener('change',render);if(todayOnly)todayOnly.addEventListener('change',render);
+  clear.addEventListener('click',function(){selectedFilter='todos';search.value='';future.checked=false;if(todayOnly)todayOnly.checked=false;render()});
+  function syncRemindUI(){
+    ['agMyRemind','agMMyRemind'].forEach(function(id){
+      var b=document.getElementById(id);
+      if(!b)return;
+      b.setAttribute('aria-pressed',String(remindersOn));
+      b.textContent=remindersOn?'🔔 Lembretes ativos':'🔔 Ativar lembretes';
+    });
+  }
+  function checkScheduledReminders(){
+    if(!remindersOn||typeof Notification==='undefined'||Notification.permission!=='granted')return;
+    var today=localToday();
+    var nowParts=new Intl.DateTimeFormat('pt-BR',{timeZone:activeTimeZone(),hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    var clock={};nowParts.forEach(function(p){clock[p.type]=p.value;});
+    var nowMin=Number(clock.hour)*60+Number(clock.minute);
+    selectedMyEvents().forEach(function(e){
+      if(!applies(e,today)||!e.from)return;
+      var startMin=Number(e.from.slice(0,2))*60+Number(e.from.slice(3,5));
+      var diff=startMin-nowMin;
+      var seenKey='gn-reminded-'+e.id+'-'+today;
+      if(diff>=0&&diff<=30&&!sessionStorage.getItem(seenKey)){
+        sessionStorage.setItem(seenKey,'1');
+        try{new Notification('GO Nexus · '+eventTitle(e),{body:'Começa em '+diff+' min ('+hourLabel(e.from)+') no fuso '+activeTimeZone()+'.'});}catch(_){}
+      }
+    });
+  }
+  function toggleReminders(){
+    if(!remindersOn&&typeof Notification!=='undefined'&&Notification.permission==='default'){
+      Notification.requestPermission().then(function(perm){
+        remindersOn=perm==='granted';
+        try{localStorage.setItem(REMIND_KEY,remindersOn?'1':'0');}catch(_){}
+        syncRemindUI();
+        var msg=remindersOn?'Lembretes por horário ativados (30 min antes, com o app aberto).':'Permissão de notificação negada no navegador.';
+        document.getElementById('agMyStatus').textContent=msg;
+        document.getElementById('agMMyStatus').textContent=msg;
+        checkScheduledReminders();
+      });
+      return;
+    }
+    remindersOn=!remindersOn;
+    try{localStorage.setItem(REMIND_KEY,remindersOn?'1':'0');}catch(_){}
+    syncRemindUI();
+    var msg=remindersOn?'Lembretes por horário ativados (30 min antes, para eventos salvos na Minha Agenda).':'Lembretes desativados.';
+    document.getElementById('agMyStatus').textContent=msg;
+    document.getElementById('agMMyStatus').textContent=msg;
+    checkScheduledReminders();
+  }
+  ['agMyRemind','agMMyRemind'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',toggleReminders)});
+  ['agTzBtn','agMTzBtn'].forEach(function(id){
+    var b=document.getElementById(id);
+    if(b)b.addEventListener('click',function(){
+      tzMode=tzMode==='natal'?'auto':'natal';
+      try{localStorage.setItem(TZ_KEY,tzMode);}catch(_){}
+      current=localToday();
+      syncTzButtons();
+      render();
+    });
+  });
+  syncTzButtons();
+  syncRemindUI();
+  setInterval(checkScheduledReminders,60000);
   function onAction(ev){
     var myBtn=ev.target.closest('[data-my-add]');
     if(myBtn){toggleMyEvent(myBtn.dataset.myAdd);return}

@@ -10,7 +10,7 @@ html body.page-formas .switch{
 html body.page-formas[data-studio-page="formas-especiais"] .switch .tab{
  position:relative;display:flex;align-items:center;justify-content:center;
  gap:9px;min-height:50px;padding:11px 10px;
- font:800 .82rem/1.25 var(--gn-font,'DM Sans',sans-serif);
+ font:800 .82rem/1.25 var(--gn-font,'Inter',sans-serif);
  border:1px solid var(--fx-edge);border-radius:10px;
  background:#fff;box-shadow:0 2px 9px #14385c09;
  color:#234465;transition:background .15s,border-color .15s,box-shadow .15s;
@@ -64,7 +64,7 @@ html body.page-formas[data-studio-page="formas-especiais"] #fusion .fusion-famil
 html body.page-formas[data-studio-page="formas-especiais"] #fusion .fusion-family .family-copy{flex:1;min-width:0}
 html body.page-formas[data-studio-page="formas-especiais"] #fusion .fusion-family .family-head h2{
  display:flex;align-items:center;gap:12px;
- margin:0;color:var(--fx-navy)!important;font:850 1.16rem/1.15 var(--gn-title,'Outfit',sans-serif);
+ margin:0;color:var(--fx-navy)!important;font:850 1.16rem/1.15 var(--gn-title,'Inter',sans-serif);
 }
 html body.page-formas[data-studio-page="formas-especiais"] #fusion .fusion-family .family-head .fusion-avatar{
  flex:none;width:54px;height:54px;object-fit:contain;display:block;
@@ -86,7 +86,7 @@ html body.page-formas[data-studio-page="formas-especiais"] #fusion .fusion-famil
  box-sizing:border-box;
  border:1px solid #c6daef;border-radius:9px;
  background:#e8f2ff;color:#1d5bb9;
- font:500 1.7rem/1 var(--gn-font,'DM Sans',sans-serif);
+ font:500 1.7rem/1 var(--gn-font,'Inter',sans-serif);
  transform:rotate(90deg);transition:transform .16s,background .16s;
 }
 html body.page-formas[data-studio-page="formas-especiais"] #fusion .fusion-family.open .family-head::after{

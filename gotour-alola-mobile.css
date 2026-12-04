@@ -220,6 +220,7 @@ body.alola-page .gn-back-to-top{right:16px;bottom:96px}
 
 /* Mobile: uma coluna para conteúdo editorial e ritmo vertical uniforme. */
 @media(max-width:760px){
+  html{scroll-padding-top:60px}
   body.alola-page{padding-bottom:88px!important}
   body.alola-page .al-wrap{width:calc(100% - 28px);max-width:620px}
   body.alola-page .al-breadcrumb{margin:9px 1px 10px;font-size:.62rem;white-space:nowrap;overflow:hidden}
@@ -294,12 +295,12 @@ body.alola-page .gn-back-to-top{right:16px;bottom:96px}
   body.alola-page .al-nav{
     top:0;
     gap:6px;
-    margin:0 -2px 21px;
+    margin:0 -2px 12px;
     padding:7px;
     border-radius:13px;
   }
   body.alola-page .al-nav a{padding:8px 11px;font-size:.62rem}
-  body.alola-page .al-chapter{gap:9px;margin:27px 0 10px}
+  body.alola-page .al-chapter{gap:9px;margin:18px 0 8px}
   body.alola-page .al-chapter b{width:29px;height:29px;font-size:.6rem}
   body.alola-page .al-chapter span{font-size:.55rem;letter-spacing:.09em}
   body.alola-page .al-section{

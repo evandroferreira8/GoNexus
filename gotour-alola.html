@@ -10,7 +10,7 @@
 :root{--al-ink:#102e3b;--al-muted:#5d7780;--al-paper:#f4f1e6;--al-card:#fffdf5;--al-teal:#08a89a;--al-coral:#ff795f;--al-yellow:#f6d65b;--al-line:#d8e1d7;--al-night:#092331}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:18px}
-body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-family:var(--gn-font,'DM Sans',system-ui,sans-serif)}
+body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-family:var(--gn-font,'Inter',system-ui,sans-serif)}
 .al-wrap{width:min(1180px,calc(100% - 30px));margin:auto}
 .al-breadcrumb{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0;color:var(--al-muted);font:600 .7rem var(--gn-code,monospace)}
 .al-breadcrumb a{color:#087f78;text-decoration:none}
@@ -172,9 +172,11 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 @media(prefers-reduced-motion:no-preference){.al-habitat img{transition:transform .35s ease}.al-habitat:hover img{transform:scale(1.025)}}
 
 </style>
-<link rel="stylesheet" href="theme.css?v=studio-depth-20261013a">
-<link rel="stylesheet" href="gotour-alola-visual.css?v=habitat-final-fix-20261202b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="theme.css?v=3.0">
+<link rel="stylesheet" href="gotour-alola-visual.css?v=3.0">
 <link rel="stylesheet" href="gotour-alola-mobile.css?v=20261202-hierarchy-4">
+<script src="theme.js?v=3.0"></script>
 </head>
 <body class="alola-page" data-studio-page>
 <go-nexus-header></go-nexus-header>
@@ -345,7 +347,7 @@ body.alola-page{margin:0;background:var(--al-paper);color:var(--al-ink);font-fam
 </section>
 </main>
 <go-nexus-footer></go-nexus-footer>
-<script src="nav.js?v=gotour-alola-2027"></script>
+<script src="nav.js?v=3.0"></script>
 <script>
 (function(){
   var target=new Date(2027,1,27,10,0,0,0).getTime();

@@ -292,3 +292,25 @@ html,body{max-width:100%;overflow-x:clip}
 @media(max-width:380px){
  .al-species{grid-template-columns:1fr!important}
 }
+
+/* === GO NEXUS 3.0 DARK MODE — GO TOUR ALOLA === */
+html[data-theme="dark"] body.alola-page{background:#060e1c!important;background-image:none!important;color:#e2e8f0!important}
+html[data-theme="dark"] body.alola-page:before{opacity:.05}
+html[data-theme="dark"] .alola-page .al-breadcrumb{background:#112039!important;border-color:#243858!important;color:#cbd5e1!important}
+html[data-theme="dark"] .alola-page .al-breadcrumb a,html[data-theme="dark"] .alola-page .al-eyebrow,html[data-theme="dark"] .alola-page .al-chapter span,html[data-theme="dark"] .alola-page .al-source a,html[data-theme="dark"] .alola-page .al-footer a{color:#fde047!important}
+html[data-theme="dark"] .alola-page .al-nav{background:#091426ee!important;border-color:#243858!important}
+html[data-theme="dark"] .alola-page .al-nav a{background:#112039!important;border-color:#263d61!important;color:#e2e8f0!important}
+html[data-theme="dark"] .alola-page .al-nav a:hover{border-color:#fde047!important;color:#fde047!important}
+html[data-theme="dark"] .alola-page :is(.al-story,.al-section,.al-route-stop,.al-card,.al-habitat,.al-chip,.al-check,.al-tab){background:#112039!important;background-image:none!important;border-color:#243858!important;color:#e2e8f0!important}
+html[data-theme="dark"] .alola-page .al-card.featured{background:#152c52!important;border-color:#3b82f6!important}
+html[data-theme="dark"] .alola-page .al-card.night,html[data-theme="dark"] .alola-page .al-section.dark,html[data-theme="dark"] .alola-page .al-raid,html[data-theme="dark"] .alola-page .al-ticket{background:#0e1c34!important;border-color:#2a4168!important}
+html[data-theme="dark"] .alola-page :is(.al-story h2,.al-route-head h2,.al-route-stop strong,.al-head h2,.al-card h3,.al-habitat h3){color:#f8fafc!important}
+html[data-theme="dark"] .alola-page :is(.al-story p,.al-route-head p,.al-route-stop small,.al-head p,.al-card p,.al-note,.al-source,.al-footer,.al-progress-meta){color:#cbd5e1!important}
+html[data-theme="dark"] .alola-page .al-tab[aria-pressed="true"]{background:#2563eb!important;border-color:#3b82f6!important;color:#fff!important}
+html[data-theme="dark"] .alola-page .al-btn.primary{background:#ffd45b!important;color:#0b2637!important;box-shadow:0 4px 0 #b88b2e!important}
+html[data-theme="dark"] .alola-page .al-btn.ghost{background:#092036cc!important;border-color:#60a5fa!important;color:#f8fafc!important}
+html[data-theme="dark"] .alola-page .al-time{background:#162a48!important;color:#fde047!important}
+html[data-theme="dark"] .alola-page .al-habitat img{background:#0c172b!important}
+html[data-theme="dark"] .alola-page .al-progress{background:#162a48!important}
+html[data-theme="dark"] .alola-page .al-footer{border-color:#243858!important}
+

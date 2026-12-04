@@ -1,6 +1,12 @@
 (() => {
   "use strict";
 
+  if(!document.querySelector('link[href*="fonts.googleapis.com/css2?family=Inter"]')){
+    const font=document.createElement('link');
+    font.rel='stylesheet';
+    font.href='https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap';
+    document.head.appendChild(font);
+  }
   if(!document.querySelector('link[rel="icon"]')){
     const icon=document.createElement('link');
     icon.rel='icon';icon.type='image/svg+xml';icon.href='favicon.svg?v=3.0';
@@ -50,13 +56,13 @@
   };
 
   const TOOLS = [
-    { file: "pokedex.html", icon: ICONS.pokedex, label: "Pokédex & Filtros", desc: "Espécies, modelos 3D e filtros de busca" },
+    { file: "pokedex.html", icon: ICONS.pokedex, label: "Pokédex 3D", desc: "Espécies, evoluções e modelos 3D" },
     { file: "lendarios.html", icon: ICONS.lendarios, label: "Lendários no GO", desc: "Lendários, Míticos e Gigamax inéditos" },
     { file: "central-poderes.html", icon: ICONS.poderes, label: "Central Mega & Max", desc: "Megaevoluções, Dinamax e custos" },
     { file: "colecao-fundos.html", icon: ICONS.fundos, label: "Coleção de Fundos", desc: "Checklist de fundos do Pokémon GO" },
     { file: "tipagens.html", icon: ICONS.combate, label: "Central de Combate", desc: "Fraquezas, tipos, Reides e clima" },
     { file: "gerador-pesquisas.html", icon: ICONS.gerador, label: "Gerador de Pesquisas", desc: "Converta listas em números da Pokédex" },
-    { file: "guia-busca.html", icon: ICONS.busca, label: "Guia de Busca", desc: "Catálogo completo de comandos PT/EN" },
+    { file: "guia-busca.html", icon: ICONS.busca, label: "Guia de Busca", desc: "Módulo de filtros e comandos PT/EN" },
     { file: "calculadora.html", icon: ICONS.caixa, label: "Vale a Caixa?", desc: "Compare ofertas em moedas e R$" },
     { file: "poeira-estelar.html", icon: ICONS.poeira, label: "Poeira Estelar", desc: "Pokémon com Poeira extra e bônus" },
     { file: "efeitos-aventura.html", icon: ICONS.efeitos, label: "Efeitos Aventura", desc: "Custos, duração e efeitos fora de batalha" },
@@ -110,7 +116,7 @@
       root.innerHTML=`
         <style>
           ${baseStyles}
-          header{width:100%;background:#ffffff;border-bottom:1px solid #d4e0f2;position:relative;z-index:800;transition:background .15s,border-color .15s}
+          header{width:100%;background:#ffffff;border-bottom:1px solid #d4e0f2;position:relative;z-index:800}
           .bar{width:min(1190px,100%);min-height:68px;padding:10px 20px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
           .identity{display:flex;align-items:center;gap:10px;min-width:0}
           .mark{width:43px;height:43px;display:grid;place-items:center;flex:none;border-radius:13px;background:#1d4ed8;border:2px solid #0a1b3d;box-shadow:0 4px 12px rgba(29,78,216,.24)}
@@ -172,6 +178,10 @@
           :host([data-theme="dark"]) .navlink:focus-visible,:host([data-theme="dark"]) summary:focus-visible,:host([data-theme="dark"]) .menu a:focus-visible,:host([data-theme="dark"]) .theme-btn:focus-visible,
           header.is-dark .navlink:focus-visible, header.is-dark summary:focus-visible, header.is-dark .menu a:focus-visible, header.is-dark .theme-btn:focus-visible{outline-color:#fde047}
 
+          @media(max-width:940px){
+            .theme-btn .t-label{display:none}
+            .theme-btn{min-width:42px;padding:6px 9px}
+          }
           @media(max-width:768px){
             .bar{min-height:60px;padding:8px 14px;gap:8px}
             .mark{width:38px;height:38px;border-radius:11px}.mark svg{width:23px;height:23px}
@@ -208,7 +218,6 @@
               </a>
               <div class="brand-wrap">
                 <a class="brand" href="index.html" aria-label="GO Nexus — início">GO <span class="nexus">NEXUS</span><span class="version">3.0</span></a>
-                <div class="subtitle">Central mobile-first de Pokémon GO</div>
               </div>
             </div>
             <div class="nav-wrap">

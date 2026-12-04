@@ -44,12 +44,15 @@ html[data-theme] body{
  -webkit-font-smoothing:antialiased;
  text-rendering:optimizeLegibility;
 }
-html[data-theme] body :is(h1,h2,h3,h4){
- font-family:var(--gn-title);
+html[data-theme] body :is(h1,h2,h3,h4,h5,h6){
+ font-family:var(--gn-title)!important;
  letter-spacing:-.026em;
 }
 html[data-theme] body :is(input,select,textarea,button){
- font-family:var(--gn-font);
+ font-family:var(--gn-font)!important;
+}
+html[data-theme] body :is(code,kbd,pre,.mono){
+ font-family:var(--gn-code);
 }
 html[data-theme="light"] body :is(input,select,textarea,button,a,summary):focus-visible{
  outline:3px solid #1d4ed8!important;outline-offset:2px!important;

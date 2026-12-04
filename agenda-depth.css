@@ -313,3 +313,252 @@
  .ag-my-image-format{min-width:0}
  .ag-my-image-button{white-space:normal;line-height:1.2}
 }
+
+/* === GO NEXUS 3.0 DARK MODE COMPLETO — AGENDA GO (Desktop + Mobile) === */
+html[data-theme="dark"] body.agenda-page{
+  background:#060e1c!important;
+  background-image:none!important;
+  color:#e2e8f0!important;
+}
+html[data-theme="dark"] .agenda-page :is(
+  .ag-panel,.ag-month-panel,.ag-week-panel,.ag-side .ag-places,.ag-all-fold,.ag-fold,.ag-places,
+  .ag-my-agenda,.ag-m-my-agenda,.ag-m-app,.ag-s25-fold,.ag-s25-fold>.ag-s25-content,
+  .ag-spotlight,.ag-month-selected,.ag-peek-details,.ag-local
+){
+  background:#112039!important;
+  background-image:none!important;
+  border-color:#243858!important;
+  color:#e2e8f0!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.38)!important;
+}
+html[data-theme="dark"] .agenda-page :is(
+  .ag-calendar-surface,.ag-day-expanded,.ag-m-monthpanel,.ag-m-switch,.ag-month-nav-mobile,
+  .ag-all-fold>.ag-all-panel,.ag-rotations-fold .ag-feature-grid,.ag-m-overview-list,.ag-m-rotations
+){
+  background:#0c172b!important;
+  background-image:none!important;
+  border-color:#243858!important;
+  color:#e2e8f0!important;
+}
+html[data-theme="dark"] .agenda-page :is(
+  .ag-event,.ag-event[data-kind=natal],.ag-event[data-kind=atividade],
+  .ag-compact-event,.ag-day-row,.ag-week-item,.ag-m-card,.ag-m-fold,.ag-m-overview-list button,
+  .ag-m-rotation,.ag-s25-event,.ag-s25-event[data-kind=tour],.ag-rotations-fold .ag-feature,
+  .ag-meetup-row,.ag-my-item,.ag-day-pick,.ag-m-daypick,.ag-local-big,.ag-my-total
+){
+  background:#142542!important;
+  background-image:none!important;
+  border-color:#294168!important;
+  color:#e2e8f0!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] .agenda-page :is(
+  .ag-days button,.ag-m-monthgrid button,.ag-m-strip button,.ag-week-tab,.ag-filters button,
+  .ag-week-tools button,.ag-m-weekbuttons button,.ag-month-nav button
+){
+  background:#0e1c34!important;
+  background-image:none!important;
+  border-color:#263d61!important;
+  color:#e2e8f0!important;
+}
+html[data-theme="dark"] .agenda-page .ag-days .ag-outside-day{
+  background:#091324!important;
+  border-color:#1b2c49!important;
+  color:#64748b!important;
+}
+html[data-theme="dark"] .agenda-page :is(
+  .ag-days button:hover,.ag-filters button:hover,.ag-week-tools button:hover:not(:disabled),
+  .ag-day-row-toggle:hover
+){
+  background:#172b4d!important;
+}
+html[data-theme="dark"] .agenda-page :is(
+  .ag-days button[aria-pressed="true"],.ag-m-monthgrid button[aria-pressed="true"],
+  .ag-m-strip button[aria-pressed="true"],.ag-week-tab[aria-pressed="true"],
+  .ag-filters button[aria-pressed="true"],.ag-m-switch button[aria-selected="true"]
+){
+  background:#2563eb!important;
+  border-color:#3b82f6!important;
+  color:#ffffff!important;
+}
+html[data-theme="dark"] .agenda-page :is(
+  .ag-days button.has-my-events,.ag-m-strip button.has-my-events,.ag-m-monthgrid button.has-my-events
+){
+  border-color:#fde047!important;
+}
+html[data-theme="dark"] .agenda-page .ag-day-row-toggle{
+  background:transparent!important;
+  color:#f8fafc!important;
+}
+html[data-theme="dark"] .agenda-page .ag-day-row.is-focus .ag-day-row-toggle{
+  background:#182e52!important;
+  border-bottom:1px solid #2c466f!important;
+}
+html[data-theme="dark"] .agenda-page :is(
+  .ag-s25-fold>summary,.ag-fold>summary,.ag-my-review>summary,.ag-peek-details>summary,.ag-m-fold>summary
+){
+  background:#142542!important;
+  background-image:none!important;
+  color:#f8fafc!important;
+}
+html[data-theme="dark"] .agenda-page :is(
+  .ag-date,.ag-s25-date,.ag-s25-event[data-kind=tour] .ag-s25-date,
+  .ag-spotlight-emblem,.ag-fold-icon,.ag-m-fold-icon,.ag-s25-fold>summary .ag-fold-icon,
+  .ag-m-ufrn,.ag-m-daycount,.ag-count-tag,.ag-week-tab em,.ag-week-badge,.ag-more-bonuses>summary
+){
+  background:#192e52!important;
+  border-color:#2e4a73!important;
+  color:#fde047!important;
+}
+html[data-theme="dark"] .agenda-page :is(
+  .ag-empty,.ag-week-empty,.ag-m-empty
+){
+  background:#0c172b!important;
+  border-color:#294168!important;
+  color:#94a3b8!important;
+}
+html[data-theme="dark"] .agenda-page :is(
+  h1,h2,h3,h4,strong,.ag-heading h2,.ag-month,.ag-month-nav span,.ag-local h2,.ag-local-big strong,
+  .ag-m-heading-row h1,.ag-m-dayheading h2,.ag-m-card h3,.ag-m-date,.ag-m-strip .ag-m-date,
+  #agMWeekRange,.ag-week-range,.ag-week-day-label,.ag-week-day-label strong,.ag-week-tab strong,
+  .ag-week-item h3,.ag-content h3,.ag-spotlight-content strong,.ag-my-total strong,.ag-my-heading h3,
+  .ag-my-item strong,.ag-s25-fold>summary b,.ag-s25-info strong,.ag-s25-event[data-kind=tour] .ag-s25-info strong,
+  .ag-day-brief-date,.ag-day-brief-date strong,.ag-day-brief-main strong,.ag-compact-event-head strong,
+  .ag-compact-event-where b,.ag-when strong,.ag-week-detail b,.ag-meetup-row strong,
+  .ag-peek-details>summary strong,.ag-m-overview-list button strong,.ag-m-rotation summary
+){
+  color:#f8fafc!important;
+}
+html[data-theme="dark"] .agenda-page :is(
+  p,small,.ag-when,.ag-m-heading-row p,.ag-m-card-meta,.ag-m-weekday,.ag-m-strip .ag-m-weekday,
+  .ag-m-hint,.ag-m-strip .ag-m-hint,.ag-m-monthintro,.ag-m-weeknames span,.ag-m-key span,
+  .ag-m-swipe-hint,.ag-m-footnote,.ag-m-card details p,.ag-m-card details li,.ag-m-rotation p,
+  .ag-week-sub,.ag-week-note,.ag-week-detail,.ag-week-topic,.ag-week-day-label small,
+  .ag-disclaimer,.ag-credits,.ag-my-status,.ag-my-empty,.ag-my-heading p,.ag-my-total span,
+  .ag-my-item small,.ag-my-review>summary span,.ag-my-image-tools label,.ag-day-pick p,.ag-m-daypick p,
+  .ag-spotlight-content p,.ag-day-brief-main small,.ag-day-brief-right,.ag-compact-event-where,
+  .ag-mini-detail p,.ag-mini-detail li,.ag-meetup-row span,.ag-s25-fold>summary small,.ag-s25-source,
+  .ag-s25-month,.ag-local-lede,.ag-local-note,.ag-location,.ag-local-big span,.ag-weekdays span,
+  .ag-future,.ag-peek-details>summary small,.ag-month-legend span,.ag-m-overline
+){
+  color:#cbd5e1!important;
+}
+html[data-theme="dark"] .agenda-page :is(
+  .ag-section-kicker,.ag-week-caption,.ag-selected-kicker,.ag-my-kicker,.ag-spotlight-kicker,
+  .ag-m-heading-kicker,.ag-local-kicker,.ag-day-pick>span,.ag-compact-event-note,.ag-m-confirm,
+  .ag-rumor-note,.ag-week-warning,.ag-editorial-status
+){
+  color:#fde047!important;
+}
+html[data-theme="dark"] .agenda-page :is(.ag-rumor-note,.ag-week-warning,.ag-editorial-status){
+  background:#1f1c12!important;
+  border-color:#6b5314!important;
+}
+html[data-theme="dark"] .agenda-page .ag-live{
+  background:#0f2f24!important;
+  color:#6ee7b7!important;
+}
+html[data-theme="dark"] .agenda-page :is(.ag-search,.ag-my-image-format){
+  background:#091324!important;
+  border-color:#2a4168!important;
+  color:#f8fafc!important;
+}
+html[data-theme="dark"] .agenda-page :is(
+  .ag-action,.ag-action.add,.ag-action.gcal,.ag-compact-event-actions a,.ag-compact-event-actions button,
+  .ag-m-card-actions a,.ag-m-card-actions button,.ag-mini-detail summary,.ag-mini-action button,
+  .ag-mini-action a,.ag-week-actions a,.ag-week-actions button,.ag-my-remind,.ag-m-tz-btn,
+  .ag-my-pick,.ag-my-toolbar button,.ag-my-toolbar .ag-my-export,.ag-my-toolbar .ag-my-export.secondary,
+  .ag-m-card-select .ag-my-pick,.ag-compact-select .ag-my-pick,.ag-local-links a:last-child,
+  .ag-m-card details summary,.ag-m-rotation a,.ag-s25-actions a,.ag-s25-actions button,
+  .ag-s25-source a,.ag-peek-local-links a,.ag-results-info button
+){
+  background:#162a48!important;
+  border-color:#2e4a73!important;
+  color:#93c5fd!important;
+}
+html[data-theme="dark"] .agenda-page :is(.ag-action,.ag-m-card-actions a,.ag-m-card-actions button,.ag-mini-action a,.ag-mini-action button,.ag-week-actions a,.ag-week-actions button,.ag-s25-actions a,.ag-s25-actions button){
+  background:transparent!important;
+  border-color:transparent!important;
+}
+html[data-theme="dark"] .agenda-page :is(.ag-my-pick.is-picked,.ag-m-card-select .ag-my-pick.is-picked,.ag-compact-select .ag-my-pick.is-picked){
+  background:#0f2f24!important;
+  border-color:#22664d!important;
+  color:#6ee7b7!important;
+}
+html[data-theme="dark"] .agenda-page :is(.ag-my-remind[aria-pressed="true"],.ag-my-toolbar .ag-my-image-button){
+  background:#fde047!important;
+  border-color:#fde047!important;
+  color:#07111f!important;
+}
+html[data-theme="dark"] .agenda-page :is(.ag-day-pick .ag-my-day-action,.ag-m-daypick .ag-my-day-action,.ag-my-toolbar .ag-my-day-action,.ag-spotlight-action,.ag-meetup-row a,.ag-meetup-direct){
+  background:#2563eb!important;
+  border-color:#3b82f6!important;
+  color:#ffffff!important;
+}
+html[data-theme="dark"] .agenda-page .ag-my-item button{
+  background:#2d1620!important;
+  border-color:#6b2c3b!important;
+  color:#fda4af!important;
+}
+html[data-theme="dark"] .agenda-page :is(.ag-days button,.ag-m-monthgrid button,.ag-week-daygroup+.ag-week-daygroup,.ag-my-review,.ag-mini-detail,.ag-m-card details,.ag-m-agenda,.ag-week-note,.ag-local-note,.ag-s25-source,.ag-places-content){
+  border-color:#243858!important;
+}
+html[data-theme="dark"] .agenda-page .ag-tile-total{
+  background:#162a48!important;
+  color:#fde047!important;
+  border:1px solid #2e4a73!important;
+}
+html[data-theme="dark"] .agenda-page .ag-day-chip{
+  --cat-bg:#162a48;
+  --cat-fg:#e2e8f0;
+  background:#162a48!important;
+  color:#e2e8f0!important;
+  border:1px solid #2a4168!important;
+}
+html[data-theme="dark"] .agenda-page .ag-day-chip:is([data-kind=natal],[data-kind=amizade],[data-kind=comunidade],[data-kind=holofote]){
+  color:#fde047!important;
+  border-color:#5b4a18!important;
+}
+html[data-theme="dark"] .agenda-page .ag-day-chip[data-kind=max]{
+  color:#f9a8d4!important;
+  border-color:#692a54!important;
+}
+html[data-theme="dark"] .agenda-page .ag-day-chip:is([data-kind=reide],[data-kind=mega],[data-kind=sombra]){
+  color:#c4b5fd!important;
+  border-color:#44347a!important;
+}
+html[data-theme="dark"] .agenda-page .ag-s25-type{
+  background:#162a48!important;
+  color:#fde047!important;
+  border:1px solid #2c466f!important;
+}
+html[data-theme="dark"] .agenda-page .ag-places-mark{
+  background:#162a48!important;
+  color:#fde047!important;
+  border:1px solid #2e4a73!important;
+}
+html[data-theme="dark"] .agenda-page :is(.ag-places>summary b,.ag-place-line b,.ag-places-event strong,.ag-places-location){
+  color:#f8fafc!important;
+}
+html[data-theme="dark"] .agenda-page :is(.ag-places>summary small,.ag-place-line span,.ag-places-content>p,.ag-places-event>span){
+  color:#cbd5e1!important;
+}
+html[data-theme="dark"] .agenda-page .ag-place-divider{
+  background:#243858!important;
+}
+html[data-theme="dark"] .agenda-page .ag-places-links a{
+  color:#93c5fd!important;
+}
+@media(max-width:600px){
+  .agenda-page .ag-s25-event{grid-template-columns:66px minmax(0,1fr)!important}
+  .agenda-page .ag-s25-date{font-size:.76rem!important;padding:4px!important;white-space:nowrap!important}
+}
+@media(max-width:900px){
+  .agenda-page .ag-m-monthgrid button{padding-top:13px!important}
+  .agenda-page .ag-m-my-check{top:3px!important;right:3px!important;width:14px!important;height:14px!important;font-size:8px!important}
+}
+@media(min-width:901px){
+  .agenda-page .ag-calendar-surface .ag-days button .ag-my-day-mark{top:9px;right:8px;width:16px;height:16px;font-size:.6rem}
+  .agenda-page .ag-calendar-surface .ag-days button:has(.ag-tile-total) .ag-my-day-mark{right:36px}
+}
+

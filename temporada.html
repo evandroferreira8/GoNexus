@@ -6,11 +6,12 @@
 <meta name="theme-color" content="#071426">
 <meta name="description" content="Explore Destinos dos Sonhos, a nova temporada de Pokémon GO, com novidades, eventos e destaques no GO Nexus.">
 <title>Destinos dos Sonhos · Temporada Pokémon GO | GO Nexus</title>
-<link rel="stylesheet" href="theme.css?v=studio-depth-20261013a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="theme.css?v=3.0">
 <style>
 :root{--sd-ink:#f5f7fb;--sd-muted:#b8c8dc;--sd-gold:#f8d66d;--sd-blue:#77baff;--sd-line:#ffffff20}
 *{box-sizing:border-box}
-body.season-page{margin:0;background:#071426;color:var(--sd-ink);font-family:var(--gn-font,'DM Sans',system-ui,sans-serif)}
+body.season-page{margin:0;background:#071426;color:var(--sd-ink);font-family:var(--gn-font,'Inter',system-ui,sans-serif)}
 .season-wrap{width:min(1160px,calc(100% - 28px));margin:auto}
 .sd-hero{position:relative;isolation:isolate;min-height:610px;margin:16px 0 24px;overflow:hidden;border:1px solid #ffffff20;border-radius:28px;background:#102b4b}
 .sd-hero:before{content:"";position:absolute;z-index:-2;inset:0;background-image:url("https://lh3.googleusercontent.com/GNoJEQ03i_y7tS62MbULgDXu3uNONLwvHkomQIfYNYqQ3Q5KPb0mIEDg57od6aiO-BHRBrfld4OyKc8DAYyCNCo2kG4vZCzZKMp4o6QI7Q=s0-e365");background-size:cover;background-position:center 42%;transform:scale(1.02)}
@@ -235,6 +236,21 @@ body.season-page{background:#f4f1e7;color:#19334b}
  .sd-research-card summary:after{flex-basis:23px;width:23px}
 }
 
+html[data-theme="dark"] body.season-page{--sd-ink:#f8fafc;--sd-muted:#cbd5e1;--sd-gold:#fde047;--sd-blue:#60a5fa;--sd-line:#243858;background:#060e1c!important;color:#e2e8f0!important}
+html[data-theme="dark"] .season-page .sd-nav a,html[data-theme="dark"] .season-page .sd-share-button{background:#112039!important;border-color:#243858!important;color:#e2e8f0!important;box-shadow:none!important}
+html[data-theme="dark"] .season-page .sd-section,html[data-theme="dark"] .season-page #pesquisa-campo{background:#0c172b!important;border-color:#243858!important}
+html[data-theme="dark"] .season-page :is(.sd-card,.sd-card.featured,.sd-rotation-card,.sd-research-card,.sd-date,.sd-rotation-details summary){background:#112039!important;background-image:none!important;border-color:#243858!important;color:#e2e8f0!important}
+html[data-theme="dark"] .season-page :is(.sd-section h2,.sd-card h3,.sd-rotation-head strong,.sd-date b,.sd-research-card summary,.sd-research-card summary span){color:#f8fafc!important}
+html[data-theme="dark"] .season-page :is(.sd-section-head p,.sd-card p,.sd-rotation-note,.sd-species b,.sd-date span,.sd-note,.sd-research-card li,.sd-reward span,.sd-footer,.sd-share-feedback){color:#cbd5e1!important}
+html[data-theme="dark"] .season-page .sd-research-card summary small{background:#162a48!important;color:#fde047!important}
+html[data-theme="dark"] .season-page .sd-research-card summary:after{background:#162a48!important;border-color:#2a4168!important;color:#fde047!important}
+html[data-theme="dark"] .season-page .sd-research-card[open] summary:after{background:#1c355c!important;border-color:#3b5b82!important;color:#fde047!important}
+html[data-theme="dark"] .season-page .sd-rotation-details summary:after{color:#fde047!important}
+html[data-theme="dark"] .season-page .sd-research-note{background:#162a48!important;border-left-color:#fde047!important;color:#cbd5e1!important}
+html[data-theme="dark"] .season-page :is(.sd-eyebrow,.sd-card a,.sd-footer a){color:#93c5fd!important}
+html[data-theme="dark"] .season-page :is(.sd-card small,.sd-rotation-head span,.sd-date em){color:#fde047!important}
+html[data-theme="dark"] .season-page :is(.sd-research-card li,.sd-reward-list){border-color:#243858!important}
+
 </style>
 </head>
 <body class="season-page" data-studio-page>
@@ -378,6 +394,7 @@ var node=document.getElementById('seasonStatus');
 node.textContent=now<'2026-12-01'?'A TEMPORADA COMEÇA EM BREVE':now<'2027-03-01'?'TEMPORADA EM ANDAMENTO':'TEMPORADA ENCERRADA';
 })();
 </script>
-<script src="nav.js?v=season-global-navigation-20261202"></script>
+<script src="nav.js?v=3.0"></script>
+<script src="theme.js?v=3.0"></script>
 </body>
 </html>

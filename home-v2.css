@@ -207,6 +207,7 @@ html[data-theme="dark"] .page-home .gn-explore-card.gn-cosmic-card{background:#1
 html[data-theme="dark"] .page-home .gn-cosmic-card button{background:#162a48!important;border-color:#2a4168!important}
 html[data-theme="dark"] .page-home .gn-cosmic-card .gn-cosmic-copy strong{color:#f8fafc}
 html[data-theme="dark"] .page-home .gn-cosmic-card .gn-cosmic-copy small{color:#94a3b8}
+.page-home .gn-cosmic-card .gn-cosmic-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
 html[data-theme="dark"] .page-home #featureUpdates .nx-update strong,
 html[data-theme="dark"] .page-home #featureUpdates .nx-update b,
 html[data-theme="dark"] .page-home #featureUpdates .nx-update a{color:#fde047!important}

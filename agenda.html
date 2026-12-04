@@ -803,7 +803,7 @@ html[data-theme="dark"] .agenda-page :is(.ag-action,.ag-compact-event-actions a,
 html[data-theme="dark"] .agenda-page .ag-my-remind[aria-pressed="true"]{background:#fde047!important;border-color:#fde047!important;color:#07111f!important}
 html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047;border-color:#2a4168}
 </style>
-<link rel="stylesheet" href="agenda-depth.css?v=3.0.3">
+<link rel="stylesheet" href="agenda-depth.css?v=3.0.6">
 </head>
 <body class="agenda-page" data-studio-page>
 <go-nexus-header></go-nexus-header>
@@ -817,6 +817,7 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
         <span class="ag-m-ufrn">Comunidade UFRN</span>
       </div>
       <button type="button" class="ag-m-tz-btn" id="agMTzBtn">🕒 Fuso automático</button>
+      <button type="button" class="ag-gcal-hero-btn ag-gcal-mobile-btn" id="agMGcalAllBtn"><span aria-hidden="true">📅</span><span><strong>Levar agenda para o Google Agenda</strong><small>Sincronizar todos os eventos ou baixar (.ics)</small></span><span class="ag-gcal-arr" aria-hidden="true">↗</span></button>
       <nav class="ag-month-nav ag-month-nav-mobile" aria-label="Navegar entre meses">
         <button type="button" id="agMMonthPrev" aria-label="Mês anterior">‹</button>
         <span id="agMMonthNavLabel">Novembro de 2026</span>
@@ -902,6 +903,7 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
     <h1 id="agHeroTitle">Novembro <span>em jogo.</span></h1>
     <p>Eventos do jogo e encontros na UFRN, sem complicação.</p>
     <div class="ag-meta"><span id="agMetaMonth">Dezembro de 2026</span><button type="button" class="ag-tz-btn" id="agTzBtn">🕒 Fuso automático</button><span id="agUpdatedAt">Atualização: carregando</span></div>
+    <div class="ag-hero-sync"><button type="button" class="ag-gcal-hero-btn" id="agGcalAllBtn"><span aria-hidden="true">📅</span><span><strong>Levar agenda completa para o Google Agenda</strong><small>Assine todos os eventos com 1 clique ou baixe em arquivo (.ics)</small></span><span class="ag-gcal-arr" aria-hidden="true">↗</span></button></div>
   </div>
   <section class="ag-spotlight ag-spotlight-desktop" aria-label="Próximo evento em destaque" aria-live="polite">
     <span class="ag-spotlight-loading">Carregando próximo evento…</span>
@@ -1063,6 +1065,39 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
   </div>
   <p class="ag-credits">GO Nexus é um projeto independente. Datas sujeitas a alterações oficiais. <a href="index.html">Voltar ao início</a>.</p>
 </main>
+<dialog class="ag-gcal-dialog" id="agGcalDialog" aria-labelledby="agGcalTitle">
+  <div class="ag-gcal-head">
+    <span class="ag-gcal-kicker">Sincronização completa · .ICS</span>
+    <h2 id="agGcalTitle">Levar toda a agenda para o Google Agenda</h2>
+    <p id="agGcalSummary">Exporte todos os eventos cadastrados de uma só vez no fuso ativo.</p>
+    <button type="button" class="ag-gcal-close" id="agGcalClose" aria-label="Fechar opções do Google Agenda" title="Fechar">×</button>
+  </div>
+  <div class="ag-gcal-body">
+    <div class="ag-gcal-card">
+      <strong>1. Assinar automaticamente no Google Agenda (computador)</strong>
+      <p>Abre o Google Agenda já com o endereço oficial da Agenda GO para importar e atualizar novos eventos automaticamente.</p>
+      <a class="ag-gcal-primary" id="agGcalSubscribeLink" href="https://calendar.google.com/calendar/render?cid=https%3A%2F%2Fevandroferreira8.github.io%2FGoNexus%2Fagenda-gonexus.ics" target="_blank" rel="noopener noreferrer">📅 Abrir no Google Agenda ↗</a>
+    </div>
+    <div class="ag-gcal-card">
+      <strong>2. Baixar arquivo .ics completo (celular e computador)</strong>
+      <p>No Android ou iPhone, baixe o arquivo abaixo e toque nele para importar todos os eventos de uma vez no Google Agenda ou Calendário.</p>
+      <div class="ag-gcal-btn-row">
+        <button type="button" class="ag-gcal-secondary" id="agDownloadAllICS">↓ Agenda completa (.ics)</button>
+        <button type="button" class="ag-gcal-secondary" id="agDownloadMonthICS">↓ Só este mês (.ics)</button>
+      </div>
+    </div>
+    <div class="ag-gcal-card">
+      <strong>3. Ou adicionar pelo link da agenda (Do URL)</strong>
+      <p>Copie o endereço do feed e cole no Google Agenda em Configurações → Adicionar agenda → Do URL.</p>
+      <div class="ag-gcal-feed-row">
+        <input type="url" id="agGcalFeedInput" value="https://evandroferreira8.github.io/GoNexus/agenda-gonexus.ics" readonly aria-label="Link oficial do feed da Agenda GO">
+        <button type="button" class="ag-gcal-secondary" id="agCopyFeedBtn">Copiar link</button>
+      </div>
+      <p class="ag-gcal-status" id="agGcalStatus" role="status" aria-live="polite"></p>
+      <a class="ag-gcal-alt-link" href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl" target="_blank" rel="noopener noreferrer">Abrir "Adicionar por URL" no Google Agenda ↗</a>
+    </div>
+  </div>
+</dialog>
 <go-nexus-footer></go-nexus-footer>
 <script src="nav.js?v=3.0"></script>
 <script src="theme.js?v=3.0"></script>
@@ -1170,10 +1205,10 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
   }
   function datePt(s,opt){return new Intl.DateTimeFormat('pt-BR',Object.assign({timeZone:'UTC'},opt||{})).format(fromISO(s))}
   function weekday(s){return fromISO(s).getUTCDay()}
-  function expandRoutines(rules){
-    var result=[], total=new Date(Number(month.slice(0,4)),Number(month.slice(5,7)),0).getDate();
+  function expandRoutinesForMonth(rules,targetMonth){
+    var result=[], total=new Date(Number(targetMonth.slice(0,4)),Number(targetMonth.slice(5,7)),0).getDate();
     for(var day=1;day<=total;day++){
-      var iso=month+'-'+String(day).padStart(2,'0');
+      var iso=targetMonth+'-'+String(day).padStart(2,'0');
       rules.forEach(function(r){
         if(Number(r.weekday)!==weekday(iso)||(Array.isArray(r.skip_dates)&&r.skip_dates.includes(iso)))return;
         var topic=r.topics&&r.topics[iso], description=r.description||'Rotina semanal da comunidade.';
@@ -1186,6 +1221,16 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
       });
     }
     return result;
+  }
+  function expandRoutines(rules){return expandRoutinesForMonth(rules,month)}
+  function allAgendaEvents(){
+    var months=[], y=Number(minMonth.slice(0,4)), m=Number(minMonth.slice(5,7)), ey=Number(maxMonth.slice(0,4)), em=Number(maxMonth.slice(5,7));
+    while(y<ey||(y===ey&&m<=em)){
+      months.push(y+'-'+String(m).padStart(2,'0'));
+      m++;if(m>12){m=1;y++;}
+    }
+    var routines=[];months.forEach(function(mm){routines=routines.concat(expandRoutinesForMonth(weeklyRoutines,mm))});
+    return singleEvents.concat(calendarSeasonEvents(),routines);
   }
   function calendarSeasonEvents(){
     return seasonDates.filter(function(e){
@@ -1829,17 +1874,29 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
     fields.push('END:VEVENT');
     return fields;
   }
-  function downloadMyICS(){
-    var chosen=selectedMyEvents();
-    if(!chosen.length)return;
+  function downloadICSCollection(events,calName,filename){
+    if(!events||!events.length)return;
     var stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
-    var fields=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GO Nexus//Minha Agenda GO//PT-BR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:GO Nexus - Minha Agenda','X-WR-TIMEZONE:'+activeTimeZone()];
-    chosen.forEach(function(e){fields=fields.concat(myCalendarBlock(e,stamp))});
+    var fields=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GO Nexus//'+calName+'//PT-BR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+calName,'X-WR-TIMEZONE:'+activeTimeZone()];
+    events.forEach(function(e){fields=fields.concat(myCalendarBlock(e,stamp))});
     fields.push('END:VCALENDAR');
     var blob=new Blob([fields.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download='go-nexus-minha-agenda-'+month+'.ics';document.body.appendChild(a);a.click();a.remove();
+    a.download=filename;document.body.appendChild(a);a.click();a.remove();
     setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  }
+  function downloadMyICS(){
+    var chosen=selectedMyEvents();
+    if(!chosen.length)return;
+    downloadICSCollection(chosen,'GO Nexus - Minha Agenda','go-nexus-minha-agenda-'+month+'.ics');
+  }
+  function downloadFullICS(scope){
+    var events=scope==='month'?data:allAgendaEvents();
+    var label=scope==='month'?'GO Nexus - Agenda ('+month+')':'GO Nexus - Agenda Pokémon GO';
+    var file=scope==='month'?'go-nexus-agenda-'+month+'.ics':'go-nexus-agenda-completa.ics';
+    downloadICSCollection(events,label,file);
+    var status=document.getElementById('agGcalStatus');
+    if(status)status.textContent='Arquivo '+file+' baixado ('+events.length+' eventos).';
   }
   function downloadMyPDF(){
     var chosen=selectedMyEvents();
@@ -2152,6 +2209,45 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
   document.getElementById('agMMyClear').addEventListener('click',clearMyAgenda);
   document.getElementById('agMyICS').addEventListener('click',downloadMyICS);
   document.getElementById('agMMyICS').addEventListener('click',downloadMyICS);
+  var gcalDialog=document.getElementById('agGcalDialog');
+  function openGcalDialog(){
+    if(!gcalDialog)return;
+    var totalAll=allAgendaEvents().length;
+    var monthTotal=data.length;
+    var summary=document.getElementById('agGcalSummary');
+    if(summary)summary.textContent=totalAll+' eventos disponíveis de '+monthLabel(minMonth)+' a '+monthLabel(maxMonth)+' (fuso ativo: '+activeTimeZone()+').';
+    var allBtn=document.getElementById('agDownloadAllICS');
+    if(allBtn)allBtn.textContent='↓ Agenda completa ('+totalAll+' eventos .ics)';
+    var monthBtn=document.getElementById('agDownloadMonthICS');
+    if(monthBtn)monthBtn.textContent='↓ Só '+monthShort+' ('+monthTotal+' eventos .ics)';
+    var st=document.getElementById('agGcalStatus');if(st)st.textContent='';
+    if(typeof gcalDialog.showModal==='function')gcalDialog.showModal();
+    else gcalDialog.setAttribute('open','');
+  }
+  function closeGcalDialog(){
+    if(!gcalDialog)return;
+    if(typeof gcalDialog.close==='function'&&gcalDialog.open)gcalDialog.close();
+    else gcalDialog.removeAttribute('open');
+  }
+  ['agGcalAllBtn','agMGcalAllBtn'].forEach(function(id){
+    var b=document.getElementById(id);if(b)b.addEventListener('click',openGcalDialog);
+  });
+  if(gcalDialog){
+    document.getElementById('agGcalClose').addEventListener('click',closeGcalDialog);
+    gcalDialog.addEventListener('click',function(ev){if(ev.target===gcalDialog)closeGcalDialog()});
+    document.getElementById('agDownloadAllICS').addEventListener('click',function(){downloadFullICS('all')});
+    document.getElementById('agDownloadMonthICS').addEventListener('click',function(){downloadFullICS('month')});
+    document.getElementById('agCopyFeedBtn').addEventListener('click',function(){
+      var input=document.getElementById('agGcalFeedInput');
+      var st=document.getElementById('agGcalStatus');
+      var url=input?input.value:'https://evandroferreira8.github.io/GoNexus/agenda-gonexus.ics';
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){if(st)st.textContent='Link do calendário copiado!';}).catch(function(){if(input){input.select();if(st)st.textContent='Selecione e copie o link acima.'}});
+      }else if(input){
+        input.select();try{document.execCommand('copy');if(st)st.textContent='Link do calendário copiado!';}catch(_){if(st)st.textContent='Selecione e copie o link acima.';}
+      }
+    });
+  }
   document.getElementById('agMyPDF').addEventListener('click',downloadMyPDF);
   document.getElementById('agMMyPDF').addEventListener('click',downloadMyPDF);
   document.getElementById('agMyImage').addEventListener('click',downloadMyImage);

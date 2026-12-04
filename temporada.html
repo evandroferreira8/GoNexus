@@ -64,7 +64,8 @@ body.season-page{margin:0;background:#071426;color:var(--sd-ink);font-family:var
 @media(max-width:760px){.sd-card{padding-right:118px;min-height:158px}.sd-pokemon-art{width:108px;height:108px;right:3px}.sd-pokemon-duo img{width:68px;height:88px}}
 
 
-.sd-rotation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sd-rotation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.sd-rotation-grid>.sd-rotation-card:last-child:nth-child(odd){grid-column:1 / -1}
 .sd-rotation-card{min-width:0;padding:17px;border:1px solid #cddbd7;border-radius:12px;background:linear-gradient(145deg,#f7f2e4,#e6efeb)}
 .sd-rotation-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:13px}
 .sd-rotation-head strong{color:#173e68;font-size:1.25rem;letter-spacing:-.04em}
@@ -122,13 +123,14 @@ body.season-page{background:#f4f1e7;color:#19334b}
 .gn-breadcrumb a:hover{text-decoration:underline}
 .gn-breadcrumb .gn-slash{color:#a2afc1}
 .gn-breadcrumb .gn-current{color:#395274}
-.gn-back-to-top{position:fixed;right:13px;bottom:17px;z-index:950;display:grid;place-items:center;min-width:48px;min-height:48px;padding:0 12px;border:1px solid #bfcfe5;border-radius:999px;background:#fff;box-shadow:0 6px 25px #132d4c22;color:#1652b5;font:700 .75rem var(--gn-font);cursor:pointer}
+.gn-back-to-top{position:fixed;right:13px;bottom:76px;z-index:950;display:grid;place-items:center;min-width:48px;min-height:48px;padding:0 12px;border:1px solid #bfcfe5;border-radius:999px;background:#fff;box-shadow:0 6px 25px #132d4c22;color:#1652b5;font:700 .75rem var(--gn-font);cursor:pointer}
 .gn-back-to-top[hidden]{display:none!important}
 @media(max-width:768px){body.season-page{padding-bottom:80px}.gn-back-to-top{bottom:84px}}
 
 
 /* Pesquisa de Campo sazonal */
-.sd-research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sd-research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.sd-research-card[open],.sd-research-grid>.sd-research-card:last-child:nth-child(odd){grid-column:1 / -1}
 .sd-research-card{min-width:0;border:1px solid #cddbd7;border-radius:12px;background:linear-gradient(145deg,#f7f2e4,#e6efeb);overflow:hidden}
 .sd-research-card summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;color:#173e68;font-weight:900;cursor:pointer;list-style:none}
 .sd-research-card summary::-webkit-details-marker{display:none}

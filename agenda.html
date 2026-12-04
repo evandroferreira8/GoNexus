@@ -1248,18 +1248,23 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
         if(nowMinutes>closing)return false;
       }
       return !e.routine;
-    }).sort(function(a,b){return a.start.localeCompare(b.start)||eventDaySort(a,b,a.start)});
-    var next=upcoming[0];
+    });
+    var startingNowOrNext=upcoming.filter(function(e){return e.start>=current})
+      .sort(function(a,b){return a.start.localeCompare(b.start)||eventDaySort(a,b,a.start)});
+    var ongoing=upcoming.filter(function(e){return e.start<current})
+      .sort(function(a,b){return eventDaySort(a,b,current)||a.end.localeCompare(b.end)});
+    var next=startingNowOrNext[0]||ongoing[0];
     document.querySelectorAll('.ag-spotlight').forEach(function(node){
       if(!next){node.hidden=true;return}
-      node.hidden=false;node.dataset.date=next.start;
-      var dayLabel=datePt(next.start,{weekday:'short',day:'numeric',month:'short'});
+      var targetDate=next.start<current?current:next.start;
+      node.hidden=false;node.dataset.date=targetDate;
+      var dayLabel=next.start<current?'Em andamento · até '+datePt(next.end,{day:'numeric',month:'short'}):datePt(next.start,{weekday:'short',day:'numeric',month:'short'});
       var place=next.location_short||next.location||'';
       node.innerHTML='<div class="ag-spotlight-emblem" aria-hidden="true"><span>✦</span></div>'+
-        '<div class="ag-spotlight-content"><span class="ag-spotlight-kicker">PRÓXIMO DESTAQUE</span>'+
+        '<div class="ag-spotlight-content"><span class="ag-spotlight-kicker">'+(next.start<current?'EM ANDAMENTO':'PRÓXIMO DESTAQUE')+'</span>'+
         '<strong>'+esc(eventTitle(next))+'</strong><p>'+esc(dayLabel)+
-        ' · '+esc(localWhen(next,next.start))+(place?' · '+esc(place):'')+'</p></div>'+
-        '<button type="button" class="ag-spotlight-action" data-spotlight-jump="'+esc(next.start)+'" aria-label="Ver '+esc(eventTitle(next))+' na agenda">Ver dia <span aria-hidden="true">→</span></button>';
+        ' · '+esc(localWhen(next,targetDate))+(place?' · '+esc(place):'')+'</p></div>'+
+        '<button type="button" class="ag-spotlight-action" data-spotlight-jump="'+esc(targetDate)+'" aria-label="Ver '+esc(eventTitle(next))+' na agenda">Ver dia <span aria-hidden="true">→</span></button>';
     });
   }
 
@@ -1537,19 +1542,19 @@ body.agenda-page{margin:0;background:#edf2f9!important;color:#10264a!important;f
   }
 
   function mobileLabel(e){
-    if(e.kind==='tour')return 'GO Tour';
+    if(e.kind==='tour')return 'Tour';
     if(e.routine){
       if(e.kind==='max')return 'Max';
       if(e.kind==='reide')return 'Reide';
-      if(e.kind==='holofote')return 'Holofote';
-      if(e.kind==='amizade')return 'Amizade';
+      if(e.kind==='holofote')return 'Holo';
+      if(e.kind==='amizade')return 'Amigos';
     }
-    if(e.kind==='natal'||e.kind==='comunidade')return 'Encontro';
+    if(e.kind==='natal'||e.kind==='comunidade')return 'Natal';
     if(e.kind==='max')return 'Max';
     if(e.kind==='reide')return 'Reide';
-    if(e.kind==='destaque')return 'Especial';
-    if(e.kind==='holofote')return 'Holofote';
-    return 'Evento';
+    if(e.kind==='destaque')return 'Dest.';
+    if(e.kind==='holofote')return 'Holo';
+    return 'GO';
   }
   function mobileKind(e){return e.kind==='mega'?'reide':e.kind}
   function mobileBest(date){

@@ -61,7 +61,7 @@ html[data-theme="light"] body .gn-back-to-top:hover{background:#ebf2ff}
 html[data-theme="light"] body{padding-bottom:74px!important}
 @media(min-width:769px){
  html[data-theme="light"] body{padding-bottom:0!important}
- html[data-theme="light"] body .gn-back-to-top{bottom:17px}
+ html[data-theme="light"] body .gn-back-to-top{bottom:76px}
 }
 @media(max-width:640px){
  html[data-theme="light"] body .gn-breadcrumb{margin:10px 0 12px;font-size:.69rem}

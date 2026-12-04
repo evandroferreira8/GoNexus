@@ -116,6 +116,7 @@ body.page-stardust main .hero h1 span{background:none;-webkit-text-fill-color:#2
 body.page-stardust main .hero .lead{max-width:850px;margin:0;color:#46617e;font-size:.99rem;line-height:1.48}
 body.page-stardust main > section.hero.wrap .toolbar{max-width:none;grid-template-columns:minmax(0,1fr) minmax(174px,220px);margin:13px 0 0!important;gap:9px}
 body.page-stardust main .hero .search input,body.page-stardust main .hero .toolbar select{height:46px;border-radius:12px;font-size:.92rem}
+body.page-stardust main .hero .toolbar select{width:100%;padding:0 34px 0 12px}
 body.page-stardust main .hero .search:before{top:6px}
 body.page-stardust .stardust-workspace{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(315px,.85fr);gap:14px;align-items:start}
 body.page-stardust .stardust-selector{min-width:0}
@@ -124,6 +125,7 @@ body.page-stardust .stardust-section-head h2{color:#112e56;margin:0 0 3px;font-s
 body.page-stardust .stardust-section-head p{color:#536c89;margin:0;font-size:.84rem;line-height:1.45}
 body.page-stardust #groups.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start;padding-bottom:0}
 body.page-stardust #groups .group{min-width:0;margin:0;border-radius:12px;box-shadow:none;overflow:hidden;background:#fff;border:1px solid #c8d8ed}
+body.page-stardust #groups .group:last-child:nth-child(3n+1){grid-column:1/-1}
 body.page-stardust #groups .group[open]{grid-column:1/-1;border-color:#8bb0e7;box-shadow:0 3px 12px rgba(37,99,235,.08)}
 body.page-stardust #groups .group-head{min-height:53px;margin:0;padding:9px 11px;gap:5px;align-items:center}
 body.page-stardust #groups .group-title{min-width:0;gap:0}
@@ -169,6 +171,8 @@ body.page-stardust .feedback{padding:25px 0}
  body.page-stardust main .hero h1{font-size:clamp(2rem,9vw,2.55rem)}
  body.page-stardust main > section.hero.wrap .toolbar{grid-template-columns:minmax(0,1fr)!important;gap:7px;margin-top:11px!important}
  body.page-stardust #groups.groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ body.page-stardust #groups .group:last-child:nth-child(3n+1){grid-column:auto}
+ body.page-stardust #groups .group:last-child:nth-child(odd){grid-column:1/-1}
  body.page-stardust #groups .group-head{padding:8px 10px}
  body.page-stardust #groups .group-count{min-width:24px;min-height:24px}
  body.page-stardust #groups .pokemon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}

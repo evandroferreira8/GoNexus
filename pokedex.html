@@ -212,7 +212,12 @@ function modelForms(id,inv){
  return out;
 }
 function generationLabel(id){const labels={1:'I · Kanto',2:'II · Johto',3:'III · Hoenn',4:'IV · Sinnoh',5:'V · Unova',6:'VI · Kalos',7:'VII · Alola',8:'VIII · Galar',9:'IX · Paldea'};return labels[Number(gen(id))]||'—'}
-let portugueseDexCatalogPromise=null;\nfunction loadPortugueseDexCatalog(){\n if(!portugueseDexCatalogPromise) portugueseDexCatalogPromise=fetch('data/pokedex-descriptions-pt.json').then(r=>{if(!r.ok)throw Error('Catálogo ainda não publicado');return r.json()});\n return portugueseDexCatalogPromise;\n}\nasync function openDetail(id){
+let portugueseDexCatalogPromise=null;
+function loadPortugueseDexCatalog(){
+ if(!portugueseDexCatalogPromise) portugueseDexCatalogPromise=fetch('data/pokedex-descriptions-pt.json').then(r=>{if(!r.ok)throw Error('Catálogo ainda não publicado');return r.json()});
+ return portugueseDexCatalogPromise;
+}
+async function openDetail(id){
  activeDexId=id;
  updateDexNav();
  const token=++detailToken;
@@ -220,7 +225,7 @@ let portugueseDexCatalogPromise=null;\nfunction loadPortugueseDexCatalog(){\n if
  try{
   const [p,s,inv]=await Promise.all([fetch(API+'/pokemon/'+id).then(r=>{if(!r.ok)throw Error('pokemon');return r.json()}),fetch(API+'/pokemon-species/'+id).then(r=>{if(!r.ok)throw Error('species');return r.json()}),getModelInventory()]);
   if(token!==detailToken)return;
-  const cleanFlavor=x=>x?.flavor_text?.replace(/[\\f\\n\\r]/g,' ').replace(/\\s+/g,' ').trim()||'';
+  const cleanFlavor=x=>x?.flavor_text?.replace(/[\f\n\r]/g,' ').replace(/\s+/g,' ').trim()||'';
   const entries=(s.flavor_text_entries||[]).filter(x=>cleanFlavor(x));
   const ptBr=entries.filter(x=>x.language.name==='pt-br');
   const pt=entries.filter(x=>x.language.name==='pt');

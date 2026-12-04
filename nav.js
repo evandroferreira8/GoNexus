@@ -10,6 +10,7 @@
   const FEEDBACK = "https://docs.google.com/forms/d/e/1FAIpQLSem76XFAbhD59iByOcJGgVR8tvYhuROQXgmUWOtKPatzjTGBA/viewform?usp=publish-editor";
   const TOOLS = [
     { file: "pokedex.html", icon: "◉", label: "Pokédex", desc: "Conheça espécies, tipos, evoluções e modelos 3D" },
+    { file: "lendarios.html", icon: "👑", label: "Lendários no GO", desc: "Lendários, Míticos e Gigamax que faltam estrear" },
     { file: "colecao-fundos.html", icon: "▧", label: "Coleção de Fundos", desc: "Seu checklist de fundos do Pokémon GO" },
     { file: "guia-busca.html", icon: "🔎", label: "Guia de Busca", desc: "Filtros e comandos de pesquisa" },
     { file: "gerador-pesquisas.html", icon: "🔢", label: "Gerador de Pesquisas", desc: "Converta listas em números da Pokédex" },
@@ -191,11 +192,11 @@ details.toolmenu>summary:hover .chev{background:#dceaff;border-color:#8db1e5}
 
   const mountBreadcrumb=()=>{
     const page=currentFile();
-    if(page==='index.html'||document.querySelector('.gn-breadcrumb'))return;
-    const main=document.querySelector('main');
+    if(page==='index.html'||document.querySelector('.gn-breadcrumb,.al-breadcrumb'))return;
+    const main=document.querySelector('body.page-search > header')||document.querySelector('main');
     if(!main)return;
     const match=TOOLS.find(tool=>tool.file===page);
-    const title=match?.label||({'quiz.html':'Quiz GO Nexus','anuncie.html':'Anuncie','privacidade.html':'Privacidade','termos.html':'Termos de Uso'}[page]||'GO Nexus');
+    const title=match?.label||({'quiz.html':'Quiz GO Nexus','eventos.html':'Outros eventos','temporada.html':'Destinos dos Sonhos','agenda.html':'Agenda GO','anuncie.html':'Anuncie','privacidade.html':'Privacidade','termos.html':'Termos de Uso'}[page]||'GO Nexus');
     const crumbs=document.createElement('div');
     crumbs.className='gn-breadcrumb';
     const link=document.createElement('a');

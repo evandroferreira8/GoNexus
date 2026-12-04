@@ -211,7 +211,8 @@
 .ag-my-pick{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 10px;border:1px solid #c6d7ed;border-radius:8px;background:#f3f7fd;color:#24558f;font-size:.72rem;font-weight:850;cursor:pointer}
 .ag-my-pick.is-picked{border-color:#a8c8ed;background:#e5f0ff;color:#1453a3}
 .ag-calendar-surface .ag-days button.has-my-events{border-color:#79a7df!important}
-.ag-calendar-surface .ag-days button .ag-my-day-mark{position:absolute;top:5px;right:6px;width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:#1d61bb;color:#fff;font-size:.65rem;font-weight:900}
+.ag-calendar-surface .ag-days button .ag-my-day-mark{position:absolute;top:9px;right:8px;width:16px;height:16px;display:grid;place-items:center;border-radius:50%;background:#1d61bb;color:#fff;font-size:.6rem;font-weight:900}
+.ag-calendar-surface .ag-days button:has(.ag-tile-total) .ag-my-day-mark{right:36px!important}
 .ag-actions .ag-my-pick{margin-right:4px}
 .ag-m-card-actions .ag-my-pick,.ag-mini-action .ag-my-pick{margin:4px 5px 4px 0}
 @media(min-width:901px){.ag-m-my-agenda{display:none}}

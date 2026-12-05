@@ -1,7 +1,12 @@
 {
   "source": "https://pokemongo.com/pt-BR/news",
-  "updated_at": "2026-12-03T12:40:34+00:00",
+  "updated_at": "2026-12-05T03:40:05+00:00",
   "items": [
+    {
+      "title": "Aproveitem o verão deste lado do mundo com Pokémon tipo Água!",
+      "url": "https://pokemongo.com/pt-BR/news/pokemon-go-summer-splash-2026",
+      "image": "https://lh3.googleusercontent.com/LuuaSxQW32WODqD9PYv6rITblNJQcLWbY4RCMYLaUfy6QcSLNoDvzuFZcKoqZgPP1BND5PCjEJ9nzyO3weIhHTemyoEN7FaYbXm2h1TYrWM"
+    },
     {
       "title": "Encontre surpresas festivas durante o evento Festas de fim de ano do Pokémon GO!",
       "url": "https://pokemongo.com/pt-BR/news/winter-holiday-2026",
@@ -21,11 +26,6 @@
       "title": "Os Pokémon Clones contra-atacam durante o Dia de Reides Especial: Clones!",
       "url": "https://pokemongo.com/pt-BR/news/clone-special-raid-day-2026",
       "image": "https://lh3.googleusercontent.com/aG9yK7gdGOfhtN-f24ejvJ5EnURdM8-aIBflBnO1Zt7iOm4sbKtMj06Duu9YO5UEh87wZMZFGhtaHkbU8CB9HS7I30hu8hXGG8DCXkTvTrEb"
-    },
-    {
-      "title": "O Pokémon Agente Secreto está em uma missão importante. Preparem-se para o Dia de Batalhas Max com Inteleon Gigamax.",
-      "url": "https://pokemongo.com/pt-BR/news/gigantamax-inteleon-max-battle-day-2026",
-      "image": "https://lh3.googleusercontent.com/888Loq1T5DFCRDq3sK8yLv4eGMtc4A27YQ52O4aTy9epQ0jefToZtmmOWQHg_THwPQtPsj9pVyxl2rXK0Tp-7lCJII4ejpCyH862C_8ifZQ"
     }
   ]
 }

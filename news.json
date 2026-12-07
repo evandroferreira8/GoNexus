@@ -1,7 +1,12 @@
 {
   "source": "https://pokemongo.com/pt-BR/news",
-  "updated_at": "2026-12-05T03:40:05+00:00",
+  "updated_at": "2026-12-07T23:51:40+00:00",
   "items": [
+    {
+      "title": "Celebre o início de 2027 com o evento Ano Novo do Pokémon GO!",
+      "url": "https://pokemongo.com/pt-BR/news/new-years-2027",
+      "image": "https://lh3.googleusercontent.com/lrsq_PTmEK_r1yH9-VGIE6V844HtNyec7udZCW7NtHK57TiPZH-edyIO52md6FNDWxwsylzuvgdi21ueTNiG9Ms6cn4Ci5an_aCwspiKhw"
+    },
     {
       "title": "Aproveitem o verão deste lado do mundo com Pokémon tipo Água!",
       "url": "https://pokemongo.com/pt-BR/news/pokemon-go-summer-splash-2026",
@@ -21,11 +26,6 @@
       "title": "Uma experiência de compra de ingressos renovada, bem a tempo para o Pokémon GO Tour: Alola!",
       "url": "https://pokemongo.com/pt-BR/news/live-events-ticketing-improvements-2026",
       "image": "https://lh3.googleusercontent.com/ZD_ZnJIVRb8a2RWD8L9wF4UR3f0fBAT2ZKk9lLB58yOlXhKOrghIstmijArGABhFlVacGQU56R514Pl0NsA9tTqEpGxbIo4D4oipystojQ"
-    },
-    {
-      "title": "Os Pokémon Clones contra-atacam durante o Dia de Reides Especial: Clones!",
-      "url": "https://pokemongo.com/pt-BR/news/clone-special-raid-day-2026",
-      "image": "https://lh3.googleusercontent.com/aG9yK7gdGOfhtN-f24ejvJ5EnURdM8-aIBflBnO1Zt7iOm4sbKtMj06Duu9YO5UEh87wZMZFGhtaHkbU8CB9HS7I30hu8hXGG8DCXkTvTrEb"
     }
   ]
 }

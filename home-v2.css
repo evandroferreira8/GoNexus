@@ -59,7 +59,7 @@
 
 /* Cards & Redesigned Minimalist Cobalt + Neon Yellow Icons */
 .page-home .gn-card-wrap{position:relative;min-width:0;display:flex}
-.page-home .gn-v2-card{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:84px;padding:11px 52px 11px 12px;border:1px solid var(--gn-edge);border-radius:15px;background:var(--gn-surface);color:var(--gn-ink);text-decoration:none;box-shadow:0 5px 15px rgba(17,45,98,.06);min-width:0;transition:transform .18s,box-shadow .18s,border-color .18s}
+.page-home .gn-v2-card{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:84px;padding:11px 52px 11px 12px;border:1px solid var(--gn-edge);border-radius:15px;background:var(--gn-surface);color:var(--gn-ink);text-decoration:none;box-shadow:0 5px 15px rgba(17,45,98,.06);min-width:0;overflow:hidden;touch-action:manipulation;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,border-color .2s ease}
 .page-home .gn-v2-card:hover{transform:translateY(-2px);border-color:#6090ea;box-shadow:0 9px 22px rgba(29,78,216,.12)}
 .page-home .gn-card-mark{width:56px;height:56px;flex:0 0 56px;border:1px solid #1e40af;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#1d4ed8,#16389c);color:#ffffff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
 .page-home .gn-card-mark svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
@@ -72,7 +72,7 @@
 .page-home .gn-fav-toggle[aria-pressed="true"]{background:#fef08a;border-color:#eab308;color:#0a1b3d}
 
 .page-home .gn-two-lanes{display:grid;grid-template-columns:1fr;gap:10px}
-.page-home .gn-explore-card{display:flex;align-items:center;gap:13px;border:1px solid var(--gn-edge);border-radius:14px;background:var(--gn-surface);padding:14px;box-shadow:0 6px 17px rgba(17,45,98,.06)}
+.page-home .gn-explore-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;border:1px solid var(--gn-edge);border-radius:14px;background:var(--gn-surface);padding:14px;box-shadow:0 6px 17px rgba(17,45,98,.06);touch-action:manipulation;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .page-home .gn-explore-icon{display:grid;place-items:center;width:54px;height:54px;flex:0 0 54px;border-radius:12px;background:#fef08a;color:#0a1b3d;font-size:24px}
 .page-home .gn-explore-card h3{font:700 1rem/1.25 var(--gn-display)!important;color:var(--gn-ink)!important;margin:1px 0 3px}
 .page-home .gn-explore-card p{font-size:.77rem;color:var(--gn-muted)!important;line-height:1.35;margin:0}
@@ -305,4 +305,71 @@ html[data-theme="dark"] .page-home .home-weekend-cta{background:#fde047;color:#0
   .page-home .home-weekend-date b{font-size:1.08rem}
   .page-home .home-weekend-cta span{display:none}
   .page-home .home-weekend-cta{width:34px;height:34px;padding:0;justify-content:center;border-radius:50%;font-size:1rem}
+}
+
+/* Mobile-first tap feedback + Scroll Reveal + Desktop Spotlight/Tilt/Magnetic */
+.page-home :is(.gn-v2-card,.gn-fav-pill,.home-weekend-card,.home-other-events,.home-season-banner,.home-gotour-feature,.gn-explore-card,.news-card){
+  position:relative;overflow:hidden;touch-action:manipulation;
+}
+.page-home :is(.gn-v2-card,.gn-fav-pill,.home-weekend-card,.home-other-events,.home-season-banner,.home-gotour-feature,.gn-explore-card,.news-card,.gn-search-button,.gn-whatsnew-trigger,.gn-whatsnew-cta,.news-nav button,.gn-fav-toggle):active{
+  transform:scale(.982);
+}
+.page-home [data-gn-reveal="pending"]{
+  opacity:0;transform:translateY(16px);
+}
+.page-home [data-gn-reveal="done"]{
+  opacity:1;transform:none;
+  transition:opacity .44s cubic-bezier(.22,1,.36,1) var(--gn-delay,0ms),transform .44s cubic-bezier(.22,1,.36,1) var(--gn-delay,0ms);
+}
+
+@media(hover:hover) and (pointer:fine){
+  .page-home :is(.gn-card-action,.home-other-arrow,.home-weekend-cta,.home-season-cta b,.home-gotour-cta b){
+    transition:transform .2s cubic-bezier(.22,1,.36,1),background-color .18s ease;
+  }
+  .page-home .gn-v2-card:hover .gn-card-action,
+  .page-home .home-other-events:hover .home-other-arrow,
+  .page-home .home-weekend-card:hover .home-weekend-cta{
+    transform:translateX(3px);
+  }
+  .page-home .home-season-banner:hover .home-season-cta b,
+  .page-home .home-gotour-feature:hover .home-gotour-cta b{
+    transform:translate(2px,-2px);
+  }
+  .page-home :is(.gn-search-button,.home-season-cta,.home-gotour-cta,.gn-whatsnew-cta){
+    transition:transform .22s cubic-bezier(.22,1,.36,1),background-color .16s ease,box-shadow .18s ease;
+  }
+  .page-home :is(.gn-v2-card,.gn-explore-card,#dailyPokemon,#featureUpdates,.news-card,.home-weekend-card,.home-other-events){
+    --mx:50%;--my:50%;
+  }
+  .page-home :is(.gn-v2-card,.gn-explore-card,#dailyPokemon,#featureUpdates,.news-card,.home-weekend-card,.home-other-events)::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;
+    background:radial-gradient(240px circle at var(--mx) var(--my),rgba(29,78,216,.09),rgba(250,204,21,.05) 42%,transparent 74%);
+    transition:opacity .24s ease;
+  }
+  html[data-theme="dark"] .page-home :is(.gn-v2-card,.gn-explore-card,#dailyPokemon,#featureUpdates,.news-card,.home-weekend-card,.home-other-events)::after{
+    background:radial-gradient(260px circle at var(--mx) var(--my),rgba(96,165,250,.18),rgba(250,204,21,.08) 44%,transparent 74%);
+  }
+  .page-home :is(.gn-v2-card,.gn-explore-card,#dailyPokemon,#featureUpdates,.news-card,.home-weekend-card,.home-other-events):hover::after{
+    opacity:1;
+  }
+  html[data-theme="dark"] .page-home .gn-v2-card:hover,
+  html[data-theme="dark"] .page-home .gn-explore-card:hover,
+  html[data-theme="dark"] .page-home .news-card:hover{
+    border-color:#4b78bd;
+    box-shadow:0 12px 30px rgba(0,0,0,.44),0 0 0 1px rgba(96,165,250,.22);
+  }
+  .page-home :is(.gn-v2-card,.home-season-banner,.home-gotour-feature){
+    transform-style:preserve-3d;
+    transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,border-color .22s ease;
+  }
+  .page-home :is(.gn-v2-card,.home-season-banner,.home-gotour-feature).is-tilting{
+    transition:transform .06s linear,box-shadow .2s ease,border-color .2s ease;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .page-home [data-gn-reveal="pending"]{opacity:1!important;transform:none!important}
+  .page-home [data-gn-reveal="done"]{transition:none!important}
+  .page-home :is(.gn-v2-card,.gn-fav-pill,.home-weekend-card,.home-other-events,.home-season-banner,.home-gotour-feature,.gn-explore-card,.news-card,.gn-search-button,.gn-whatsnew-trigger,.gn-whatsnew-cta,.news-nav button,.gn-fav-toggle):active{transform:none!important}
+  .page-home :is(.gn-v2-card,.gn-explore-card,#dailyPokemon,#featureUpdates,.news-card,.home-weekend-card,.home-other-events)::after{display:none!important}
 }

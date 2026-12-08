@@ -36,7 +36,7 @@ html[data-theme="dark"]{
  --green:#4ade80;--red:#fb7185;--yellow:#fde047;
  --accent:#3b82f6;--bad:#fb7185;--warn:#fde047;
 }
-html{scroll-behavior:smooth;scroll-padding-top:24px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--gn-header-h,68px) + 14px)}
 html[data-theme] body{
  background:var(--gn-bg)!important;
  color:var(--gn-text)!important;
@@ -83,8 +83,14 @@ html[data-theme] body .gn-back-to-top{
  display:grid;place-items:center;padding:0 12px;min-height:48px;min-width:48px;
  border-radius:999px;border:1px solid var(--gn-edge);background:var(--gn-surface);
  box-shadow:0 6px 25px rgba(10,27,61,.18);color:var(--gn-blue);
- font:700 .75rem var(--gn-font);cursor:pointer;
+ font:700 .75rem var(--gn-font);cursor:pointer;touch-action:manipulation;
+ opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px) scale(.96);
+ transition:opacity .2s ease,transform .2s ease,visibility .2s ease,background-color .16s ease
 }
+html[data-theme] body .gn-back-to-top.is-visible{
+ opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)
+}
+html[data-theme] body .gn-back-to-top:active{transform:scale(.95)}
 html[data-theme="dark"] body .gn-back-to-top{
  border-color:#2b4368;background:#112039;color:#fde047;box-shadow:0 8px 25px rgba(0,0,0,.45);
 }

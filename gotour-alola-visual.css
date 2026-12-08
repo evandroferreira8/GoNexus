@@ -42,7 +42,7 @@ body.alola-page:before{content:"";position:fixed;inset:0;z-index:-1;pointer-even
 .al-route-stop b{display:grid;place-items:center;width:29px;height:29px;margin:-8px 0 8px;border:3px solid var(--al-sand);border-radius:50%;background:var(--al-coral);color:#fff;font:900 .68rem var(--gn-code,monospace)}
 .al-route-stop strong{font-size:.85rem;line-height:1.2}
 .al-route-stop small{margin-top:6px;color:#6b8986;font:700 .62rem var(--gn-code,monospace)}
-.al-nav{position:sticky;top:0;z-index:20;margin:0 -8px 20px;padding:10px 8px 13px;background:#f5eddaed;border:1px solid #e4d8bb;border-radius:99px;box-shadow:0 8px 26px #174b3a12;backdrop-filter:blur(16px)}
+.al-nav{position:sticky;top:calc(var(--gn-header-h,64px) + 8px);z-index:20;margin:0 -8px 20px;padding:10px 8px 13px;background:#f5eddaed;border:1px solid #e4d8bb;border-radius:99px;box-shadow:0 8px 26px #174b3a12;backdrop-filter:blur(16px)}
 .al-nav a{border:1px solid #c9d9c9;border-radius:99px;background:#fffaf0;color:#1d665c}
 .al-chapter{position:relative;display:flex;align-items:center;gap:13px;margin:44px 0 14px;padding-left:3px}
 .al-chapter b{width:42px;height:42px;border:3px solid #f4eddd;background:var(--al-leaf);box-shadow:0 0 0 1px #7cae96;color:#fff;font-size:.75rem}
@@ -99,7 +99,7 @@ body.alola-page:before{content:"";position:fixed;inset:0;z-index:-1;pointer-even
  .al-route-stop b{margin:-7px 0 7px}
  .al-route-stop strong{font-size:.75rem}
  .al-route-stop small{font-size:.58rem}
- .al-nav{top:0;margin:0 -5px 16px;padding:8px 5px 10px;border-radius:15px}
+ .al-nav{top:calc(var(--gn-header-h,54px) + 6px);margin:0 -5px 16px;padding:8px 5px 10px;border-radius:15px}
  .al-nav a{font-size:.65rem;padding:9px 12px}
  .al-chapter{margin:28px 0 11px;gap:10px}
  .al-chapter b{width:35px;height:35px}
@@ -168,7 +168,7 @@ html,body{max-width:100%;overflow-x:clip}
   .al-route-stop b{width:23px;height:23px;font-size:.6rem;margin:-5px 0 5px}
   .al-route-stop strong{font-size:.68rem;line-height:1.1}
   .al-route-stop small{font-size:.55rem;margin-top:4px}
-  .al-nav{position:sticky;top:0;z-index:20;margin:0 -2px 12px;padding:6px 5px 8px;border-radius:12px}
+  .al-nav{position:sticky;top:calc(var(--gn-header-h,56px) + 6px);z-index:20;margin:0 -2px 12px;padding:6px 5px 8px;border-radius:12px}
   .al-nav a{padding:7px 10px;font-size:.61rem}
   .al-chapter{margin:20px 0 8px;gap:8px}
   .al-chapter b{width:28px;height:28px;font-size:.62rem}

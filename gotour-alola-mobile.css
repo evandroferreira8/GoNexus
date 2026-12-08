@@ -103,7 +103,7 @@ body.alola-page .al-route-stop img{width:clamp(110px,12vw,156px);height:clamp(11
 body.alola-page .al-route-stop strong{font-size:.86rem}
 body.alola-page .al-nav{
   position:sticky;
-  top:0;
+  top:calc(var(--gn-header-h,60px) + 6px);
   z-index:30;
   display:flex;
   gap:7px;
@@ -293,7 +293,7 @@ body.alola-page .gn-back-to-top{right:16px;bottom:96px}
   body.alola-page .al-route-stop strong{font-size:.7rem;line-height:1.15}
   body.alola-page .al-route-stop small{font-size:.56rem}
   body.alola-page .al-nav{
-    top:0;
+    top:calc(var(--gn-header-h,54px) + 6px);
     gap:6px;
     margin:0 -2px 12px;
     padding:7px;

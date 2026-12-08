@@ -1188,13 +1188,13 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
     document.getElementById('agLocalSource').href=first.campfire||first.source||'#';
     var map=document.getElementById('agLocalMap');map.hidden=!first.maps;if(first.maps)map.href=first.maps;
   }
-  function changeMonth(next){
+  function changeMonth(next,keepMobileMode){
     if(next<minMonth||next>maxMonth||next===month)return;
     saveMyAgenda();
     month=next;
     selectedDay=null;
     weekFocusDay=null;
-    mobileMode='week';
+    if(!keepMobileMode)mobileMode='week';
     mobileSelected=current.slice(0,7)===month?current:month+'-01';
     mobileWeek=startWeek(mobileSelected);
     weekStart=startWeek(mobileSelected);
@@ -2172,8 +2172,8 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
   document.getElementById('agMTabMonth').addEventListener('click',function(){mobileMode='month';renderMobile()});
   document.getElementById('agMonthPrev').addEventListener('click',function(){changeMonth(shiftMonth(month,-1))});
   document.getElementById('agMonthNext').addEventListener('click',function(){changeMonth(shiftMonth(month,1))});
-  document.getElementById('agMMonthPrev').addEventListener('click',function(){changeMonth(shiftMonth(month,-1))});
-  document.getElementById('agMMonthNext').addEventListener('click',function(){changeMonth(shiftMonth(month,1))});
+  document.getElementById('agMMonthPrev').addEventListener('click',function(){changeMonth(shiftMonth(month,-1),true)});
+  document.getElementById('agMMonthNext').addEventListener('click',function(){changeMonth(shiftMonth(month,1),true)});
   document.getElementById('agMPrev').addEventListener('click',function(){
     if(mobileWeek<=firstWeek())return;
     var target=addDays(mobileSelected,-7);

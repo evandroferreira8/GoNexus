@@ -73,6 +73,7 @@ async function check(width, height) {
       assert.match(await page.locator('#agMEvents .ag-m-card').first().innerText(), /Clefable/, 'Evento pontual deve aparecer primeiro');
       assert.match(await page.locator('#agMEvents .ag-m-card').first().innerText(), /CTEC/, 'CTEC visível');
       assert.match(await page.locator('#agMEvents .ag-m-card').first().innerText(), /check-in no Campfire a confirmar/, 'Diferença entre local e check-in');
+      await page.locator('#agMMonthGrid [data-m-month="2026-11-21"]').click();
 
       await page.locator('#agMTabWeek').click();
       assert.equal(await page.locator('#agMWeekPanel').isVisible(), true);

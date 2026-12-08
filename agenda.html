@@ -1105,7 +1105,7 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
 <script>
 (function(){
   'use strict';
-  var data=[], singleEvents=[], rotations=[], weeklyRoutines=[], seasonDates=[], selectedDay=null, selectedFilter='todos', weekStart=null, weekFocusDay=null, mobileMode='week', mobileSelected=null, mobileWeek=null, myAgendaIds=new Set(), minMonth='2026-11', maxMonth='2026-11';
+  var data=[], singleEvents=[], rotations=[], weeklyRoutines=[], seasonDates=[], selectedDay=null, selectedFilter='todos', weekStart=null, weekFocusDay=null, mobileMode='week', mobileSelected=null, mobileWeek=null, myAgendaIds=new Set(), minMonth='2026-12', maxMonth='2026-12';
   var daysNode=document.getElementById('agDays'),list=document.getElementById('agList');
   var count=document.getElementById('agCount'),search=document.getElementById('agSearch');
   var future=document.getElementById('agFuture'), todayOnly=document.getElementById('agTodayOnly'), clear=document.getElementById('agClear');
@@ -1127,7 +1127,7 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
     var out={};parts.forEach(function(p){out[p.type]=p.value;});
     return out.year+'-'+out.month+'-'+out.day;
   }
-  var current=localToday(), month=current.slice(0,7), monthLong='novembro', monthShort='nov', monthAbbr='NOV';
+  var current=localToday(), month=current.slice(0,7), monthLong='dezembro', monthShort='dez', monthAbbr='DEZ';
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function dateNum(iso){return Number(iso.slice(8,10))}
   function range(e){var a=datePt(e.start,{day:'numeric',month:'short'}),b=datePt(e.end,{day:'numeric',month:'short'});return e.start===e.end?a:a+'–'+b}
@@ -1277,7 +1277,7 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
   function campfireDateLinks(e){
     if(!e.campfire_dates)return '';
     return '<div class="ag-mini-action">Encontros publicados: '+Object.keys(e.campfire_dates).sort().map(function(date){
-      return '<a href="'+safeHref(e.campfire_dates[date])+'" target="_blank" rel="noopener noreferrer">'+esc(dateNum(date))+' nov ↗</a>';
+      return '<a href="'+safeHref(e.campfire_dates[date])+'" target="_blank" rel="noopener noreferrer">'+esc(datePt(date,{day:'numeric',month:'short'}).replace('.',''))+' ↗</a>';
     }).join(' ')+'</div>';
   }
   function selectedCampfireUrl(e,date){
@@ -1618,7 +1618,7 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
     var meta='<span><b>No jogo:</b> '+esc(localWhen(e,e.start))+'</span><span>◫ '+esc(dateText)+'</span>';
     if(e.location&&!eventMeetups(e,e.start).length)meta+='<span>◎ '+(e.location_status==='habitual'?'Local habitual: ':'')+esc(e.location)+'</span>'; 
     if(e.topic)meta+='<span>Em destaque: '+esc(e.topic)+'</span>';
-    var links=(e.source?'<a class="ag-action" href="'+safeHref(e.source)+'" target="_blank" rel="noopener noreferrer">'+(e.routine?'Tema no Campfire':'Fonte oficial')+' ↗</a>':'')+
+    var links=(e.source?'<a class="ag-action" href="'+safeHref(e.source)+'" target="_blank" rel="noopener noreferrer">'+(e.routine&&String(e.source).indexOf('campfire')>=0?'Tema no Campfire':'Fonte oficial')+' ↗</a>':'')+
       (e.maps?'<a class="ag-action" href="'+safeHref(e.maps)+'" target="_blank" rel="noopener noreferrer">Mapa ↗</a>':'')+campfireLink(e)+campfireDateLinks(e)+
       myEventAction(e)+
       '<a class="ag-action gcal" href="'+googleCalendarUrl(e)+'" target="_blank" rel="noopener noreferrer">Google Agenda ↗</a>'+

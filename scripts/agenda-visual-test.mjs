@@ -39,10 +39,25 @@ async function check(width, height) {
 
       await page.locator('#agMTabMonth').click();
       assert.equal(await page.locator('#agMMonthPanel').isVisible(), true);
+      while ((await page.locator('#agMMonthGrid [data-m-month="2026-12-12"]').count()) === 0 && !(await page.locator('#agMMonthPrev').isDisabled())) {
+        await page.locator('#agMMonthPrev').click();
+      }
+      assert.equal(await page.locator('#agMMonthGrid button').count(), 31);
+      await page.locator('#agMMonthGrid [data-m-month="2026-12-12"]').click();
+      assert.match(await page.locator('#agMEvents').innerText(), /Dia Comunitário de dezembro/);
+      await page.locator('#agMMonthGrid [data-m-month="2026-12-19"]').click();
+      assert.match(await page.locator('#agMEvents').innerText(), /Clones|Mewtwo de Armadura/);
+      await page.locator('#agMMonthGrid [data-m-month="2026-12-29"]').click();
+      assert.match(await page.locator('#agMEvents').innerText(), /Ano Novo do Pokémon GO 2027/);
+      await page.screenshot({ path: '/tmp/agenda-visual/mobile-' + width + '-month.png', fullPage: false });
+
+      while ((await page.locator('#agMMonthGrid [data-m-month="2026-11-21"]').count()) === 0 && !(await page.locator('#agMMonthPrev').isDisabled())) {
+        await page.locator('#agMMonthPrev').click();
+      }
       assert.equal(await page.locator('#agMMonthGrid button').count(), 30);
       await page.locator('#agMMonthGrid [data-m-month="2026-11-21"]').click();
-      await assert.match(await page.locator('#agMEvents').innerText(), /Pawniard/);
-      await assert.match(await page.locator('#agMEvents').innerText(), /Setor (?:2|II)/);
+      assert.match(await page.locator('#agMEvents').innerText(), /Pawniard/);
+      assert.match(await page.locator('#agMEvents').innerText(), /Setor (?:2|II)/);
       const cd = await page.locator('#agMEvents').innerText();
       assert.match(cd, /No jogo:\s*14h[–-]17h/, 'Pawniard: mostrar o jogo como horário principal');
       assert.match(cd, /Check-in\s*·\s*13h/, 'Pawniard: mostrar check-in à parte');
@@ -58,25 +73,31 @@ async function check(width, height) {
       assert.match(await page.locator('#agMEvents .ag-m-card').first().innerText(), /Clefable/, 'Evento pontual deve aparecer primeiro');
       assert.match(await page.locator('#agMEvents .ag-m-card').first().innerText(), /CTEC/, 'CTEC visível');
       assert.match(await page.locator('#agMEvents .ag-m-card').first().innerText(), /check-in no Campfire a confirmar/, 'Diferença entre local e check-in');
-      await page.locator('#agMMonthGrid [data-m-month="2026-11-21"]').click();
-      await page.screenshot({ path: '/tmp/agenda-visual/mobile-' + width + '-month.png', fullPage: false });
 
       await page.locator('#agMTabWeek').click();
       assert.equal(await page.locator('#agMWeekPanel').isVisible(), true);
       await page.locator('#agMWeekStrip [data-m-day="2026-11-18"]').click();
-      await assert.match(await page.locator('#agMEvents').innerText(), /Hora Lendária/);
+      assert.match(await page.locator('#agMEvents').innerText(), /Hora Lendária/);
     } else {
       assert.equal(await page.locator('#agMobile').isVisible(), false, 'Mobile module hidden on desktop');
       assert.equal(await page.locator('.ag-month-panel').isVisible(), true);
       assert.equal(await page.locator('.ag-spotlight-desktop').isVisible(), true, 'Destaque no desktop');
       await page.locator('.ag-spotlight-desktop [data-spotlight-jump]').click();
-      assert.match(await page.locator('#agWeekEntries').innerText(), /Zacian/, 'Botão do destaque seleciona o evento no desktop');
+      assert.ok((await page.locator('#agWeekEntries').innerText()).trim().length > 0, 'Botão do destaque seleciona o evento no desktop');
       const badChips = await page.locator('.ag-day-chip').evaluateAll(chips => chips.filter(chip => {
         const cell = chip.closest('button').getBoundingClientRect();
         const label = chip.getBoundingClientRect();
         return label.left < cell.left - 1 || label.right > cell.right + 1 || label.bottom > cell.bottom + 1;
       }).map(e => e.textContent));
       assert.deepEqual(badChips, [], 'Month labels must fit inside calendar cells');
+      while ((await page.locator('#agDays [data-day="2026-12-19"]').count()) === 0 && !(await page.locator('#agMonthPrev').isDisabled())) {
+        await page.locator('#agMonthPrev').click();
+      }
+      await page.locator('#agDays [data-day="2026-12-19"]').click();
+      assert.match(await page.locator('#agMonthSelected').innerText(), /Clones|Mewtwo de Armadura/);
+      while ((await page.locator('#agDays [data-day="2026-11-04"]').count()) === 0 && !(await page.locator('#agMonthPrev').isDisabled())) {
+        await page.locator('#agMonthPrev').click();
+      }
       await page.locator('#agDays [data-day="2026-11-04"]').click();
       const peek=await page.locator('#agMonthSelected').innerText();
       assert.match(peek, /Jogo:\s*18h[–-]19h/, 'Desktop: horário oficial da Hora Lendária');

@@ -254,19 +254,19 @@ for(const s of sizes){
      await tab.screenshot({path:path.join(OUT,s.name+'-'+file.replace('.html','')+'-scroll.jpg'),type:'jpeg',quality:73,animations:'disabled'});
    }
    if(file==='index.html'){
+     const whatsNewClose=tab.locator('#gnWhatsNewDialog[open] .gn-whatsnew-close');
+     if(await whatsNewClose.count())await whatsNewClose.click();
      if(a.eggSource&&!a.eggSource.includes('egg-original.png'))errors.push('Imagem do ovo original não utilizada');
      const egg=tab.locator('#gnx-egg-placeholder');
      if(await egg.count()){
        const widget=tab.locator('go-nexus-cosmic-egg');
-       await egg.locator('button').click({force:true});
-       // O componente é carregado sob demanda; repetir a ação se a primeira
-       // tentativa não anexar o elemento, mantendo falha real após nova tentativa.
+       await egg.locator('button').click();
        if(!(await widget.waitFor({state:'attached',timeout:12000}).then(()=>true).catch(()=>false))){
-         await egg.locator('button').click({force:true});
+         await egg.locator('button').click();
          await widget.waitFor({state:'attached',timeout:15000});
        }
-       await widget.locator('.egg').click({force:true});
-       await widget.locator('.egg').click({force:true});
+       await egg.locator('.gn-cosmic-copy strong').filter({hasText:'O ovo reagiu!'}).waitFor({timeout:15000});
+       await egg.locator('button').click();
        await widget.locator('.overlay.open').waitFor({state:'visible',timeout:9000});
        await tab.screenshot({path:path.join(OUT,s.name+'-cosmos-open.jpg'),type:'jpeg',quality:70});
      }

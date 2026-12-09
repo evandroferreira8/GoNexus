@@ -93,6 +93,8 @@
 .page-home #featureUpdates .nx-updates-kicker{color:var(--gn-blue)}
 .page-home #featureUpdates :where(h2,h3){color:var(--gn-ink)!important}
 .page-home #featureUpdates :where(p,span,small){color:var(--gn-muted)}
+.page-home #featureUpdates .nx-updates-head p,.page-home #featureUpdates .nx-update p,.page-home #featureUpdates .nx-updates-bottom{color:var(--gn-muted)}
+.page-home #featureUpdates .nx-update small,.page-home #featureUpdates .nx-update strong{color:var(--gn-blue)}
 .page-home #featureUpdates .nx-update{background:var(--gn-soft)!important;border:1px solid var(--gn-edge);border-radius:12px}
 .page-home #featureUpdates .nx-update-icon{background:var(--gn-surface);border-color:var(--gn-edge)}
 .page-home #featureUpdates button{border-color:var(--gn-edge);background:var(--gn-soft);color:var(--gn-blue)}

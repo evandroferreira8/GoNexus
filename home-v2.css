@@ -83,6 +83,7 @@
 .page-home #dailyPokemon .daily-pokemon-main{grid-template-columns:82px 1fr;gap:12px;margin-top:12px}
 .page-home #dailyPokemon .daily-name{font-size:1.3rem;color:var(--gn-ink)}
 .page-home #dailyPokemon .daily-head h2{font-size:1.12rem!important;color:var(--gn-ink)}
+.page-home #dailyPokemon .daily-head p{color:var(--gn-muted)}
 .page-home #dailyPokemon .daily-kicker{color:var(--gn-blue)}
 .page-home #dailyPokemon .daily-meta{font-size:.77rem;color:var(--gn-muted)}
 .page-home #dailyPokemon .daily-tag{background:var(--gn-soft);color:var(--gn-ink);border-color:var(--gn-edge)}

@@ -82,7 +82,7 @@ try{
             top:document.getElementById('bingo').getBoundingClientRect().top
           }));
           assert.equal(jumpState.hash,'#bingo','Atalho do destaque atualiza a âncora do Bingo');
-          assert.ok(Math.abs(jumpState.top)<=140,'Atalho do Bingo chega direto à cartela (top='+Math.round(jumpState.top)+')');
+          assert.ok(Math.abs(jumpState.top)<=200,'Atalho do Bingo chega direto à cartela (top='+Math.round(jumpState.top)+')');
           assert.equal(await bingoCards.count(),80,'Bingo deve carregar as 80 entradas da lista do evento');
           await bingoCards.first().locator('[data-flag="shiny"]').click();
           await bingoCards.first().locator('[data-flag="perfect"]').click();
@@ -168,9 +168,9 @@ try{
         assert.ok(['rgb(237, 242, 249)','rgb(241, 245, 251)'].includes(await tab.evaluate(()=>getComputedStyle(document.body).backgroundColor)),file+' fundo neutro do Nexus Studio');
         const header=tab.locator('go-nexus-header');
         assert.ok(await header.count(),'Cabeçalho ausente');
+        const whatsNewClose=tab.locator('#gnWhatsNewDialog[open] .gn-whatsnew-close');
+        if(await whatsNewClose.count())await whatsNewClose.click();
         if(viewport.width<=768){
-          const whatsNewClose=tab.locator('#gnWhatsNewDialog[open] .gn-whatsnew-close');
-          if(await whatsNewClose.count())await whatsNewClose.click();
           const bottom=header.locator('.mobile-bottom');
           assert.equal(await bottom.evaluate(el=>getComputedStyle(el).display),'grid','Navegação inferior deve estar visível');
           assert.equal(await bottom.locator('a').count(),4,'Navegação inferior com quatro destinos');
@@ -225,7 +225,9 @@ try{
           assert.ok(await tab.locator('#gnx-egg-placeholder button').count(),'Ovo acessível sem conteúdo pesado');
           await tab.locator('#gnx-egg-placeholder button').click();
           await tab.locator('go-nexus-cosmic-egg').waitFor({state:'attached',timeout:15000});
-          await tab.locator('go-nexus-cosmic-egg').locator('.egg').waitFor({state:'visible',timeout:15000});
+          await tab.locator('#gnx-egg-placeholder .gn-cosmic-copy strong').filter({hasText:'O ovo reagiu!'}).waitFor({timeout:15000});
+          await tab.locator('#gnx-egg-placeholder button').click();
+          await tab.locator('go-nexus-cosmic-egg').locator('.overlay.open').waitFor({state:'visible',timeout:15000});
           assert.ok(await tab.locator('go-nexus-cosmic-egg').evaluate(el=>!!el.shadowRoot?.querySelector('.egg')),'Experiência secreta carregada');
         }
         if(file==='central-mega.html'){

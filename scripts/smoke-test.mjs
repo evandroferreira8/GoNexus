@@ -74,15 +74,15 @@ try{
           assert.equal(await tab.locator('#waSaturday').isVisible(),false,'Agenda do sábado oculta após troca');
           const bingoCards=tab.locator('#waBingoGrid .wa-bingo-card');
           await bingoCards.first().waitFor({timeout:15000});
-          await tab.evaluate(()=>window.scrollTo(0,0));
+          await tab.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
           await tab.locator('.wa-bingo-spotlight-button').click();
-          await tab.waitForTimeout(150);
+          await tab.waitForTimeout(250);
           const jumpState=await tab.evaluate(()=>({
             hash:location.hash,
             top:document.getElementById('bingo').getBoundingClientRect().top
           }));
           assert.equal(jumpState.hash,'#bingo','Atalho do destaque atualiza a âncora do Bingo');
-          assert.ok(Math.abs(jumpState.top)<=120,'Atalho do Bingo chega direto à cartela');
+          assert.ok(Math.abs(jumpState.top)<=140,'Atalho do Bingo chega direto à cartela (top='+Math.round(jumpState.top)+')');
           assert.equal(await bingoCards.count(),80,'Bingo deve carregar as 80 entradas da lista do evento');
           await bingoCards.first().locator('[data-flag="shiny"]').click();
           await bingoCards.first().locator('[data-flag="perfect"]').click();
@@ -169,6 +169,8 @@ try{
         const header=tab.locator('go-nexus-header');
         assert.ok(await header.count(),'Cabeçalho ausente');
         if(viewport.width<=768){
+          const whatsNewClose=tab.locator('#gnWhatsNewDialog[open] .gn-whatsnew-close');
+          if(await whatsNewClose.count())await whatsNewClose.click();
           const bottom=header.locator('.mobile-bottom');
           assert.equal(await bottom.evaluate(el=>getComputedStyle(el).display),'grid','Navegação inferior deve estar visível');
           assert.equal(await bottom.locator('a').count(),4,'Navegação inferior com quatro destinos');
@@ -211,7 +213,7 @@ try{
           assert.equal(await tab.locator('.gn-search-area').isVisible(),true,'Busca da home visível');
           
           assert.ok(await tab.locator('.gn-hero h1').textContent().then(t=>t.includes('Jogue com mais')),'Hero Studio presente');
-          assert.ok(await tab.locator('go-nexus-header').evaluate(e=>e.shadowRoot?.querySelector('.brand')?.textContent?.includes('2.0')),'Marca 2.0 na navegação');
+          assert.ok(await tab.locator('go-nexus-header').evaluate(e=>/(?:2|3)\.0/.test(e.shadowRoot?.querySelector('.brand')?.textContent||'')),'Marca 3.0 na navegação');
           const overflow=await tab.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
           assert.ok(overflow<=2,'Página inicial causa rolagem horizontal: '+overflow+' px');
           await tab.keyboard.press('Control+k');

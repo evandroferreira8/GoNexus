@@ -20,7 +20,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2026-11-01@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261101
 DTEND;VALUE=DATE:20261102
 END:VEVENT
@@ -40,8 +41,9 @@ UID:segunda-max-2026-11-02@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Segunda Max: Machop
 DESCRIPTION:Horário: Bônus de segunda (dia todo) | Bônus de Segunda Max 
- ao longo do dia. Consulte o Pokémon da semana. | Fonte: https://campfire
- .scopely.com/discover/collection/7744fa1d-1e1b-4fe0-8de2-37051e8213da
+ ao longo do dia. Consulte o Pokémon da semana. | Check-in Campfire: 17:0
+ 0 (CTEC · UFRN) | Fonte: https://campfire.scopely.com/discover/collectio
+ n/7744fa1d-1e1b-4fe0-8de2-37051e8213da
 LOCATION:Complexo Tecnológico de Engenharia (CTEC / UFRN)
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
@@ -52,8 +54,9 @@ BEGIN:VEVENT
 UID:terca-vitrine-2026-11-03@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Terça de Vitrine
-DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
- ada\; mais Vitrines em mais Poképaradas.
+DESCRIPTION:Horário: Bônus de terça (dia todo) | Treinadores podem parti
+ cipar de até cinco Vitrines de Poképarada\; mais Vitrines em mais Poké
+ paradas.
 DTSTART;VALUE=DATE:20261103
 DTEND;VALUE=DATE:20261104
 END:VEVENT
@@ -62,8 +65,9 @@ UID:hora-lendaria-2026-11-04@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Hora Lendária: Giratina (Forma Alterada)
 DESCRIPTION:Horário no jogo: 18:00–19:00 | Reides lendárias das 18h às
-  19h. O check-in no Campfire pode começar antes. | Fonte: https://campfi
- re.scopely.com/discover/collection/5222de4a-f24f-44f8-a299-0988998754fa
+  19h. O check-in no Campfire pode começar antes. | Check-in Campfire: 17
+ :00 (CTEC · UFRN) | Fonte: https://campfire.scopely.com/discover/collect
+ ion/5222de4a-f24f-44f8-a299-0988998754fa
 LOCATION:Complexo Tecnológico de Engenharia (CTEC / UFRN)
 DTSTART;TZID=America/Fortaleza:20261104T180000
 DTEND;TZID=America/Fortaleza:20261104T190000
@@ -88,8 +92,8 @@ BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-11-05@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Quinta de Batalhas GO
-DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia (exceto na semana 
- do GO Tour: Global).
+DESCRIPTION:Horário: Bônus de quinta (dia todo) | Bônus de Liga de Batal
+ ha GO ao longo do dia (exceto na semana do GO Tour: Global).
 DTSTART;VALUE=DATE:20261105
 DTEND;VALUE=DATE:20261106
 END:VEVENT
@@ -98,8 +102,9 @@ UID:sexta-amizade-2026-11-06@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Sexta da Amizade: Sexta da Amizade
 DESCRIPTION:Horário: Bônus de sexta (dia todo) | Bônus de amizade e troc
- as ao longo da sexta-feira. | Fonte: https://campfire.scopely.com/discove
- r/collection/f25d4113-d292-4b4b-aea0-b74efbda47fb
+ as ao longo da sexta-feira. | Check-in Campfire: 08:00 (BCZM · UFRN) | F
+ onte: https://campfire.scopely.com/discover/collection/f25d4113-d292-4b4b
+ -aea0-b74efbda47fb
 LOCATION:Biblioteca Central Zila Mamede (BCZM / UFRN)
 DTSTART;VALUE=DATE:20261106
 DTEND;VALUE=DATE:20261107
@@ -139,7 +144,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2026-11-08@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261108
 DTEND;VALUE=DATE:20261109
 END:VEVENT
@@ -186,8 +192,9 @@ BEGIN:VEVENT
 UID:terca-vitrine-2026-11-10@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Terça de Vitrine
-DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
- ada\; mais Vitrines em mais Poképaradas.
+DESCRIPTION:Horário: Bônus de terça (dia todo) | Treinadores podem parti
+ cipar de até cinco Vitrines de Poképarada\; mais Vitrines em mais Poké
+ paradas.
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 END:VEVENT
@@ -217,8 +224,8 @@ BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-11-12@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Quinta de Batalhas GO
-DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia (exceto na semana 
- do GO Tour: Global).
+DESCRIPTION:Horário: Bônus de quinta (dia todo) | Bônus de Liga de Batal
+ ha GO ao longo do dia (exceto na semana do GO Tour: Global).
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
 END:VEVENT
@@ -238,9 +245,10 @@ UID:natal-dia-1@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Encontro da Área Selvagem em Natal • Dia 1
 DESCRIPTION:Horário: 10h–18h | Dois pontos de encontro na UFRN. Consulte
-  o check-in de cada local no Campfire. | Campfire: https://campfire.scope
- ly.com/discover/collection/27acc9bc-340e-49d3-a26c-0d4304d56a28 | Fonte: 
- https://pokemongo.com/pt-BR/news/gowa-global-2026-brazil
+  o check-in de cada local no Campfire. | Check-in Campfire: 09:00 (Setor 
+ II · UFRN) | Check-in Campfire: 10:00 (CTEC · UFRN) | Campfire: https:/
+ /campfire.scopely.com/discover/collection/27acc9bc-340e-49d3-a26c-0d4304d
+ 56a28 | Fonte: https://pokemongo.com/pt-BR/news/gowa-global-2026-brazil
 LOCATION:Setor II (CCHLA) e CTEC\, UFRN
 DTSTART;VALUE=DATE:20261114
 DTEND;VALUE=DATE:20261115
@@ -263,7 +271,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2026-11-15@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261115
 DTEND;VALUE=DATE:20261116
 END:VEVENT
@@ -328,8 +337,9 @@ BEGIN:VEVENT
 UID:terca-vitrine-2026-11-17@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Terça de Vitrine
-DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
- ada\; mais Vitrines em mais Poképaradas.
+DESCRIPTION:Horário: Bônus de terça (dia todo) | Treinadores podem parti
+ cipar de até cinco Vitrines de Poképarada\; mais Vitrines em mais Poké
+ paradas.
 DTSTART;VALUE=DATE:20261117
 DTEND;VALUE=DATE:20261118
 END:VEVENT
@@ -364,8 +374,8 @@ BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-11-19@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Quinta de Batalhas GO
-DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia (exceto na semana 
- do GO Tour: Global).
+DESCRIPTION:Horário: Bônus de quinta (dia todo) | Bônus de Liga de Batal
+ ha GO ao longo do dia (exceto na semana do GO Tour: Global).
 DTSTART;VALUE=DATE:20261119
 DTEND;VALUE=DATE:20261120
 END:VEVENT
@@ -373,14 +383,15 @@ BEGIN:VEVENT
 UID:laic-2027-rewards@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:LAIC 2027: transmissões e recompensas
-DESCRIPTION:Horário no jogo: 09:00–20:00 | Assista às transmissões ofi
- ciais de Pokémon GO no Twitch.tv/PokemonGOAppBR. Com 30 minutos de exibi
- ção\, é possível obter Pesquisa Temporária inspirada na equipe campe
- ã do NAIC 2026\, com Samurott e Doces GG de Oshawott. Com 45 minutos\, 
- é possível obter o Pacote de Batalha do LAIC. Conclua e resgate a Pesqu
- isa Temporária até 04/12\, às 12h (horário do Pacífico). | Fonte: ht
- tps://pokemongo.com/pt-BR/news/latin-america-international-championships-
- 2026
+DESCRIPTION:Horário: Transmissões de 20 a 22/11\; janela publicada no hor
+ ário do Pacífico (aprox. 9h–20h em Natal) | Assista às transmissões
+  oficiais de Pokémon GO no Twitch.tv/PokemonGOAppBR. Com 30 minutos de e
+ xibição\, é possível obter Pesquisa Temporária inspirada na equipe c
+ ampeã do NAIC 2026\, com Samurott e Doces GG de Oshawott. Com 45 minutos
+ \, é possível obter o Pacote de Batalha do LAIC. Conclua e resgate a Pe
+ squisa Temporária até 04/12\, às 12h (horário do Pacífico). | Fonte:
+  https://pokemongo.com/pt-BR/news/latin-america-international-championshi
+ ps-2026
 DTSTART;TZID=America/Fortaleza:20261120T090000
 DTEND;TZID=America/Fortaleza:20261122T200000
 URL:https://pokemongo.com/pt-BR/news/latin-america-international-championsh
@@ -404,9 +415,10 @@ UID:community-pawniard@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Dia Comunitário: Pawniard
 DESCRIPTION:Horário no jogo: 14:00–17:00 | Jogo das 14h às 17h\; check-
- in no Campfire às 13h no Setor II. | Campfire: https://campfire.scopely.
- com/discover/collection/cc10c851-4fde-4478-bc8b-7b3c389b9310 | Fonte: htt
- ps://pokemongo.com/en/news/communityday-november-2026-pawniard
+ in no Campfire às 13h no Setor II. | Check-in Campfire: 13:00 (Setor II 
+ · UFRN) | Campfire: https://campfire.scopely.com/discover/collection/cc1
+ 0c851-4fde-4478-bc8b-7b3c389b9310 | Fonte: https://pokemongo.com/en/news/
+ communityday-november-2026-pawniard
 LOCATION:Setor II - CCHLA/UFRN
 DTSTART;TZID=America/Fortaleza:20261121T140000
 DTEND;TZID=America/Fortaleza:20261121T170000
@@ -432,7 +444,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2026-11-22@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261122
 DTEND;VALUE=DATE:20261123
 END:VEVENT
@@ -453,8 +466,9 @@ BEGIN:VEVENT
 UID:terca-vitrine-2026-11-24@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Terça de Vitrine
-DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
- ada\; mais Vitrines em mais Poképaradas.
+DESCRIPTION:Horário: Bônus de terça (dia todo) | Treinadores podem parti
+ cipar de até cinco Vitrines de Poképarada\; mais Vitrines em mais Poké
+ paradas.
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 END:VEVENT
@@ -502,8 +516,8 @@ BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-11-26@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Quinta de Batalhas GO
-DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia (exceto na semana 
- do GO Tour: Global).
+DESCRIPTION:Horário: Bônus de quinta (dia todo) | Bônus de Liga de Batal
+ ha GO ao longo do dia (exceto na semana do GO Tour: Global).
 DTSTART;VALUE=DATE:20261126
 DTEND;VALUE=DATE:20261127
 END:VEVENT
@@ -524,11 +538,11 @@ BEGIN:VEVENT
 UID:super-mega-28@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Dia de Super Megarreides: Clefable
-DESCRIPTION:Horário no jogo: 14:00–17:00 | Estreia de Mega Clefable nas 
- Super Megarreides\, com maior chance de Clefable Brilhante. Ponto de enco
- ntro indicado: CTEC/UFRN. O jogo acontece das 14h às 17h\; o horário do
-  check-in presencial no Campfire ainda não foi verificado. | Fonte: http
- s://pokemongo.com/pt-BR/news/clefable-super-mega-raid-day-2026
+DESCRIPTION:Horário: 14h–17h (horário do jogo) | Estreia de Mega Clefab
+ le nas Super Megarreides\, com maior chance de Clefable Brilhante. Ponto 
+ de encontro indicado: CTEC/UFRN. O jogo acontece das 14h às 17h\; o hor
+ ário do check-in presencial no Campfire ainda não foi verificado. | Fon
+ te: https://pokemongo.com/pt-BR/news/clefable-super-mega-raid-day-2026
 LOCATION:Complexo Tecnológico de Engenharia (CTEC)\, UFRN\, Natal/RN
 DTSTART;TZID=America/Fortaleza:20261128T140000
 DTEND;TZID=America/Fortaleza:20261128T170000
@@ -538,7 +552,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2026-11-29@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261129
 DTEND;VALUE=DATE:20261130
 END:VEVENT
@@ -559,14 +574,15 @@ BEGIN:VEVENT
 UID:go-pass-dezembro-2026@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Passe GO: dezembro
-DESCRIPTION:Horário no jogo: 10:00–10:00 | Passe GO de dezembro disponí
- vel de 1º/12 às 10h a 5/1/2027 às 10h. Recompensas incluem encontro co
- m Kyurem\, Doce Raro GG\, Passe de Batalha Premium\, Ovo da Sorte e\, no 
- Passe Deluxe\, Incubadora Temporária (até 12/1 às 10h) e Superincubado
- ra. Bônus de temporada incluem mais PE ao subir níveis de amizade e o d
- obro do dano de bônus de amizade em Reides. De 2/1 (0h) a 3/1 (23h59)\, 
- sem limite diário de Pontos GO. As recompensas expiram em 7/1 às 10h. |
-  Fonte: https://pokemongo.com/pt-BR/news/go-pass-december-2026
+DESCRIPTION:Horário no jogo: de 01/12 (10:00) até 05/01 (10:00) | Passe G
+ O de dezembro disponível de 1º/12 às 10h a 5/1/2027 às 10h. Recompens
+ as incluem encontro com Kyurem\, Doce Raro GG\, Passe de Batalha Premium\
+ , Ovo da Sorte e\, no Passe Deluxe\, Incubadora Temporária (até 12/1 à
+ s 10h) e Superincubadora. Bônus de temporada incluem mais PE ao subir n
+ íveis de amizade e o dobro do dano de bônus de amizade em Reides. De 2/
+ 1 (0h) a 3/1 (23h59)\, sem limite diário de Pontos GO. As recompensas ex
+ piram em 7/1 às 10h. | Fonte: https://pokemongo.com/pt-BR/news/go-pass-d
+ ecember-2026
 DTSTART;TZID=America/Fortaleza:20261201T100000
 DTEND;TZID=America/Fortaleza:20270105T100000
 URL:https://pokemongo.com/pt-BR/news/go-pass-december-2026
@@ -575,8 +591,9 @@ BEGIN:VEVENT
 UID:terca-vitrine-2026-12-01@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Terça de Vitrine
-DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
- ada\; mais Vitrines em mais Poképaradas.
+DESCRIPTION:Horário: Bônus de terça (dia todo) | Treinadores podem parti
+ cipar de até cinco Vitrines de Poképarada\; mais Vitrines em mais Poké
+ paradas.
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 END:VEVENT
@@ -635,8 +652,8 @@ BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-12-03@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Quinta de Batalhas GO
-DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia (exceto na semana 
- do GO Tour: Global).
+DESCRIPTION:Horário: Bônus de quinta (dia todo) | Bônus de Liga de Batal
+ ha GO ao longo do dia (exceto na semana do GO Tour: Global).
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 END:VEVENT
@@ -673,7 +690,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2026-12-06@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 END:VEVENT
@@ -725,8 +743,9 @@ BEGIN:VEVENT
 UID:terca-vitrine-2026-12-08@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Terça de Vitrine
-DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
- ada\; mais Vitrines em mais Poképaradas.
+DESCRIPTION:Horário: Bônus de terça (dia todo) | Treinadores podem parti
+ cipar de até cinco Vitrines de Poképarada\; mais Vitrines em mais Poké
+ paradas.
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 END:VEVENT
@@ -763,8 +782,8 @@ BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-12-10@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Quinta de Batalhas GO
-DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia (exceto na semana 
- do GO Tour: Global).
+DESCRIPTION:Horário: Bônus de quinta (dia todo) | Bônus de Liga de Batal
+ ha GO ao longo do dia (exceto na semana do GO Tour: Global).
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 END:VEVENT
@@ -794,13 +813,14 @@ BEGIN:VEVENT
 UID:community-december-2026@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Dia Comunitário de dezembro
-DESCRIPTION:Horário no jogo: 14:00–17:00 | Sábado: Vulpix\, Vulpix de A
- lola\, Grookey\, Scorbunny\, Lechonk e Tinkatink\; Piplup também poderá
-  aparecer. Domingo: Zorua\, Pawniard\, Sobble\, Nickit e Frigibax\; Gible
-  e Deino também poderão aparecer. Os Pokémon em destaque podem aparece
- r das 9h às 21h nos dois dias\, com chance de Fundo Especial e ataques e
- xclusivos de 2026 ao evoluir até 13/12 às 21h. | Fonte: https://pokemon
- go.com/pt-BR/news/community-day-december-2026
+DESCRIPTION:Horário: 14h–17h nos dois dias\; aparições extras das 9h 
+ às 21h | Sábado: Vulpix\, Vulpix de Alola\, Grookey\, Scorbunny\, Lecho
+ nk e Tinkatink\; Piplup também poderá aparecer. Domingo: Zorua\, Pawnia
+ rd\, Sobble\, Nickit e Frigibax\; Gible e Deino também poderão aparecer
+ . Os Pokémon em destaque podem aparecer das 9h às 21h nos dois dias\, c
+ om chance de Fundo Especial e ataques exclusivos de 2026 ao evoluir até 
+ 13/12 às 21h. | Fonte: https://pokemongo.com/pt-BR/news/community-day-de
+ cember-2026
 DTSTART;TZID=America/Fortaleza:20261212T140000
 DTEND;TZID=America/Fortaleza:20261213T170000
 URL:https://pokemongo.com/pt-BR/news/community-day-december-2026
@@ -809,7 +829,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2026-12-13@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 END:VEVENT
@@ -843,8 +864,9 @@ BEGIN:VEVENT
 UID:terca-vitrine-2026-12-15@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Terça de Vitrine
-DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
- ada\; mais Vitrines em mais Poképaradas.
+DESCRIPTION:Horário: Bônus de terça (dia todo) | Treinadores podem parti
+ cipar de até cinco Vitrines de Poképarada\; mais Vitrines em mais Poké
+ paradas.
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 END:VEVENT
@@ -876,8 +898,8 @@ BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-12-17@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Quinta de Batalhas GO
-DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia (exceto na semana 
- do GO Tour: Global).
+DESCRIPTION:Horário: Bônus de quinta (dia todo) | Bônus de Liga de Batal
+ ha GO ao longo do dia (exceto na semana do GO Tour: Global).
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 END:VEVENT
@@ -910,7 +932,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2026-12-20@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 END:VEVENT
@@ -930,8 +953,9 @@ BEGIN:VEVENT
 UID:terca-vitrine-2026-12-22@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Terça de Vitrine
-DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
- ada\; mais Vitrines em mais Poképaradas.
+DESCRIPTION:Horário: Bônus de terça (dia todo) | Treinadores podem parti
+ cipar de até cinco Vitrines de Poképarada\; mais Vitrines em mais Poké
+ paradas.
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 END:VEVENT
@@ -977,8 +1001,8 @@ BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-12-24@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Quinta de Batalhas GO
-DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia (exceto na semana 
- do GO Tour: Global).
+DESCRIPTION:Horário: Bônus de quinta (dia todo) | Bônus de Liga de Batal
+ ha GO ao longo do dia (exceto na semana do GO Tour: Global).
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 END:VEVENT
@@ -1007,7 +1031,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2026-12-27@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 END:VEVENT
@@ -1042,8 +1067,9 @@ BEGIN:VEVENT
 UID:terca-vitrine-2026-12-29@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Terça de Vitrine
-DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
- ada\; mais Vitrines em mais Poképaradas.
+DESCRIPTION:Horário: Bônus de terça (dia todo) | Treinadores podem parti
+ cipar de até cinco Vitrines de Poképarada\; mais Vitrines em mais Poké
+ paradas.
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 END:VEVENT
@@ -1075,8 +1101,8 @@ BEGIN:VEVENT
 UID:quinta-batalhas-go-2026-12-31@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Quinta de Batalhas GO
-DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia (exceto na semana 
- do GO Tour: Global).
+DESCRIPTION:Horário: Bônus de quinta (dia todo) | Bônus de Liga de Batal
+ ha GO ao longo do dia (exceto na semana do GO Tour: Global).
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 END:VEVENT
@@ -1106,7 +1132,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2027-01-03@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 END:VEVENT
@@ -1124,8 +1151,9 @@ BEGIN:VEVENT
 UID:terca-vitrine-2027-01-05@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Terça de Vitrine
-DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
- ada\; mais Vitrines em mais Poképaradas.
+DESCRIPTION:Horário: Bônus de terça (dia todo) | Treinadores podem parti
+ cipar de até cinco Vitrines de Poképarada\; mais Vitrines em mais Poké
+ paradas.
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 END:VEVENT
@@ -1153,8 +1181,8 @@ BEGIN:VEVENT
 UID:quinta-batalhas-go-2027-01-07@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Quinta de Batalhas GO
-DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia (exceto na semana 
- do GO Tour: Global).
+DESCRIPTION:Horário: Bônus de quinta (dia todo) | Bônus de Liga de Batal
+ ha GO ao longo do dia (exceto na semana do GO Tour: Global).
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 END:VEVENT
@@ -1183,7 +1211,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2027-01-10@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 END:VEVENT
@@ -1214,8 +1243,9 @@ BEGIN:VEVENT
 UID:terca-vitrine-2027-01-12@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Terça de Vitrine
-DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
- ada\; mais Vitrines em mais Poképaradas.
+DESCRIPTION:Horário: Bônus de terça (dia todo) | Treinadores podem parti
+ cipar de até cinco Vitrines de Poképarada\; mais Vitrines em mais Poké
+ paradas.
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 END:VEVENT
@@ -1243,8 +1273,8 @@ BEGIN:VEVENT
 UID:quinta-batalhas-go-2027-01-14@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Quinta de Batalhas GO
-DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia (exceto na semana 
- do GO Tour: Global).
+DESCRIPTION:Horário: Bônus de quinta (dia todo) | Bônus de Liga de Batal
+ ha GO ao longo do dia (exceto na semana do GO Tour: Global).
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 END:VEVENT
@@ -1273,7 +1303,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2027-01-17@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 END:VEVENT
@@ -1291,8 +1322,9 @@ BEGIN:VEVENT
 UID:terca-vitrine-2027-01-19@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Terça de Vitrine
-DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
- ada\; mais Vitrines em mais Poképaradas.
+DESCRIPTION:Horário: Bônus de terça (dia todo) | Treinadores podem parti
+ cipar de até cinco Vitrines de Poképarada\; mais Vitrines em mais Poké
+ paradas.
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 END:VEVENT
@@ -1320,8 +1352,8 @@ BEGIN:VEVENT
 UID:quinta-batalhas-go-2027-01-21@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Quinta de Batalhas GO
-DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia (exceto na semana 
- do GO Tour: Global).
+DESCRIPTION:Horário: Bônus de quinta (dia todo) | Bônus de Liga de Batal
+ ha GO ao longo do dia (exceto na semana do GO Tour: Global).
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 END:VEVENT
@@ -1350,7 +1382,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2027-01-24@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 END:VEVENT
@@ -1381,8 +1414,9 @@ BEGIN:VEVENT
 UID:terca-vitrine-2027-01-26@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Terça de Vitrine
-DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
- ada\; mais Vitrines em mais Poképaradas.
+DESCRIPTION:Horário: Bônus de terça (dia todo) | Treinadores podem parti
+ cipar de até cinco Vitrines de Poképarada\; mais Vitrines em mais Poké
+ paradas.
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
 END:VEVENT
@@ -1410,8 +1444,8 @@ BEGIN:VEVENT
 UID:quinta-batalhas-go-2027-01-28@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Quinta de Batalhas GO
-DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia (exceto na semana 
- do GO Tour: Global).
+DESCRIPTION:Horário: Bônus de quinta (dia todo) | Bônus de Liga de Batal
+ ha GO ao longo do dia (exceto na semana do GO Tour: Global).
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 END:VEVENT
@@ -1440,7 +1474,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2027-01-31@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 END:VEVENT
@@ -1458,8 +1493,9 @@ BEGIN:VEVENT
 UID:terca-vitrine-2027-02-02@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Terça de Vitrine
-DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
- ada\; mais Vitrines em mais Poképaradas.
+DESCRIPTION:Horário: Bônus de terça (dia todo) | Treinadores podem parti
+ cipar de até cinco Vitrines de Poképarada\; mais Vitrines em mais Poké
+ paradas.
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
 END:VEVENT
@@ -1487,8 +1523,8 @@ BEGIN:VEVENT
 UID:quinta-batalhas-go-2027-02-04@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Quinta de Batalhas GO
-DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia (exceto na semana 
- do GO Tour: Global).
+DESCRIPTION:Horário: Bônus de quinta (dia todo) | Bônus de Liga de Batal
+ ha GO ao longo do dia (exceto na semana do GO Tour: Global).
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270205
 END:VEVENT
@@ -1517,7 +1553,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2027-02-07@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 END:VEVENT
@@ -1535,8 +1572,9 @@ BEGIN:VEVENT
 UID:terca-vitrine-2027-02-09@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Terça de Vitrine
-DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
- ada\; mais Vitrines em mais Poképaradas.
+DESCRIPTION:Horário: Bônus de terça (dia todo) | Treinadores podem parti
+ cipar de até cinco Vitrines de Poképarada\; mais Vitrines em mais Poké
+ paradas.
 DTSTART;VALUE=DATE:20270209
 DTEND;VALUE=DATE:20270210
 END:VEVENT
@@ -1564,8 +1602,8 @@ BEGIN:VEVENT
 UID:quinta-batalhas-go-2027-02-11@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Quinta de Batalhas GO
-DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia (exceto na semana 
- do GO Tour: Global).
+DESCRIPTION:Horário: Bônus de quinta (dia todo) | Bônus de Liga de Batal
+ ha GO ao longo do dia (exceto na semana do GO Tour: Global).
 DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270212
 END:VEVENT
@@ -1594,7 +1632,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2027-02-14@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 END:VEVENT
@@ -1625,8 +1664,9 @@ BEGIN:VEVENT
 UID:terca-vitrine-2027-02-16@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Terça de Vitrine
-DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
- ada\; mais Vitrines em mais Poképaradas.
+DESCRIPTION:Horário: Bônus de terça (dia todo) | Treinadores podem parti
+ cipar de até cinco Vitrines de Poképarada\; mais Vitrines em mais Poké
+ paradas.
 DTSTART;VALUE=DATE:20270216
 DTEND;VALUE=DATE:20270217
 END:VEVENT
@@ -1654,8 +1694,8 @@ BEGIN:VEVENT
 UID:quinta-batalhas-go-2027-02-18@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Quinta de Batalhas GO
-DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia (exceto na semana 
- do GO Tour: Global).
+DESCRIPTION:Horário: Bônus de quinta (dia todo) | Bônus de Liga de Batal
+ ha GO ao longo do dia (exceto na semana do GO Tour: Global).
 DTSTART;VALUE=DATE:20270218
 DTEND;VALUE=DATE:20270219
 END:VEVENT
@@ -1686,7 +1726,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2027-02-21@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 END:VEVENT
@@ -1704,8 +1745,9 @@ BEGIN:VEVENT
 UID:terca-vitrine-2027-02-23@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Terça de Vitrine
-DESCRIPTION:Treinadores podem participar de até cinco Vitrines de Poképar
- ada\; mais Vitrines em mais Poképaradas.
+DESCRIPTION:Horário: Bônus de terça (dia todo) | Treinadores podem parti
+ cipar de até cinco Vitrines de Poképarada\; mais Vitrines em mais Poké
+ paradas.
 DTSTART;VALUE=DATE:20270223
 DTEND;VALUE=DATE:20270224
 END:VEVENT
@@ -1733,8 +1775,8 @@ BEGIN:VEVENT
 UID:quinta-batalhas-go-2027-02-25@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Quinta de Batalhas GO
-DESCRIPTION:Bônus de Liga de Batalha GO ao longo do dia (exceto na semana 
- do GO Tour: Global).
+DESCRIPTION:Horário: Bônus de quinta (dia todo) | Bônus de Liga de Batal
+ ha GO ao longo do dia (exceto na semana do GO Tour: Global).
 DTSTART;VALUE=DATE:20270225
 DTEND;VALUE=DATE:20270226
 END:VEVENT
@@ -1763,7 +1805,8 @@ BEGIN:VEVENT
 UID:domingo-pitoresco-2027-02-28@gonexus
 DTSTAMP:20261208T120000Z
 SUMMARY:Domingo Pitoresco
-DESCRIPTION:Bônus de Pokémon na natureza e nas Rotas.
+DESCRIPTION:Horário: Bônus de domingo (dia todo) | Bônus de Pokémon na 
+ natureza e nas Rotas.
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 END:VEVENT

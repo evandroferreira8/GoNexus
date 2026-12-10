@@ -1127,15 +1127,16 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
   var daysNode=document.getElementById('agDays'),list=document.getElementById('agList');
   var count=document.getElementById('agCount'),search=document.getElementById('agSearch');
   var future=document.getElementById('agFuture'), todayOnly=document.getElementById('agTodayOnly'), clear=document.getElementById('agClear');
-  var categories={natal:'Encontro em Natal',evento:'Evento',atividade:'Atividade especial',destaque:'Grande evento',reide:'Reide',max:'Batalha Max',holofote:'Hora do Holofote',amizade:'Sexta da Amizade',comunidade:'Dia Comunitário',tour:'Pokémon GO Tour'};
+  var categories={natal:'Encontro em Natal',evento:'Evento',atividade:'Atividade especial',destaque:'Grande evento',reide:'Reide',mega:'Megarreide',sombra:'Reide Sombrosa',max:'Batalha Max',holofote:'Hora do Holofote',amizade:'Sexta da Amizade',comunidade:'Dia Comunitário',tour:'Pokémon GO Tour',gbl:'Liga de Batalha GO',vitrine:'Vitrine de Poképarada',rotas:'Rotas e Natureza'};
   var prio={natal:0,destaque:1,comunidade:2,max:3,reide:4,holofote:5,amizade:6,evento:7,tour:1};
   var DEVICE_TZ=(function(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Fortaleza'}catch(_){return 'America/Fortaleza'}})();
   var TZ_KEY='gn-agenda-tz-mode', REMIND_KEY='gn-agenda-reminders-on';
   var tzMode=(function(){try{return localStorage.getItem(TZ_KEY)==='natal'?'natal':'auto'}catch(_){return 'auto'}})();
   var remindersOn=(function(){try{return localStorage.getItem(REMIND_KEY)==='1'}catch(_){return false}})();
   function activeTimeZone(){return tzMode==='natal'?'America/Fortaleza':DEVICE_TZ}
+  function tzCityLabel(tz){return tz==='America/Fortaleza'?'Natal/RN':tz.split('/').pop().replace(/_/g,' ')}
   function syncTzButtons(){
-    var label=tzMode==='natal'?'🕒 Natal/RN (UTC−3)':'🕒 Fuso auto ('+DEVICE_TZ.split('/').pop().replace(/_/g,' ')+')';
+    var label=tzMode==='natal'?'🕒 Natal/RN (UTC−3)':'🕒 Fuso auto ('+tzCityLabel(DEVICE_TZ)+')';
     ['agTzBtn','agMTzBtn'].forEach(function(id){
       var b=document.getElementById(id);if(b){b.textContent=label;b.title='Fuso ativo: '+activeTimeZone()+'. Toque para alternar.'}
     });
@@ -1308,7 +1309,12 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
   }
   function localWhen(e,date){
     if(e.game_time_label)return e.game_time_label;
-    if(e.from&&e.to)return timeLabel(e);
+    if(e.from&&e.to){
+      if(e.start!==e.end&&e.from===e.to){
+        return 'De '+datePt(e.start,{day:'2-digit',month:'2-digit'})+' ('+hourLabel(e.from)+') até '+datePt(e.end,{day:'2-digit',month:'2-digit'})+' ('+hourLabel(e.to)+')';
+      }
+      return timeLabel(e);
+    }
     return 'Horário do jogo a confirmar';
   }
   function meetupUrl(e){
@@ -1559,6 +1565,9 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
     if(e.kind==='destaque')return 'Especial';
     if(e.kind==='max')return 'Batalhas Max';
     if(e.kind==='reide')return 'Reides';
+    if(e.kind==='gbl')return 'Batalhas GO';
+    if(e.kind==='vitrine')return 'Vitrines';
+    if(e.kind==='rotas')return 'Rotas';
     return 'Evento';
   }
   function dayKind(e){return e.routine&&e.kind==='reide'?'reide':e.kind}
@@ -1665,6 +1674,9 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
     if(e.kind==='reide')return 'Reide';
     if(e.kind==='destaque')return 'Dest.';
     if(e.kind==='holofote')return 'Holo';
+    if(e.kind==='gbl')return 'GBL';
+    if(e.kind==='vitrine')return 'Vitrine';
+    if(e.kind==='rotas')return 'Rotas';
     return 'GO';
   }
   function mobileKind(e){return e.kind==='mega'?'reide':e.kind}
@@ -1857,7 +1869,7 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
     var desc='No jogo: '+localWhen(e,e.start)+' | '+e.description+(check?' | '+check:'')+
       (e.location_status==='habitual'?' | Local habitual; confirme antes de sair.':'')+
       (e.source?' | Fonte: '+e.source:'')+(e.campfire?' | Campfire: '+e.campfire:'');
-    var fields=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GO Nexus//Agenda GO//PT-BR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+e.id+'-'+month+'@gonexus','DTSTAMP:'+stamp,'SUMMARY:'+icsEscape(e.title),'DESCRIPTION:'+icsEscape(desc)];
+    var fields=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GO Nexus//Agenda GO//PT-BR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+e.id+'-'+month+'@gonexus','DTSTAMP:'+stamp,'SUMMARY:'+icsEscape(eventTitle(e)),'DESCRIPTION:'+icsEscape(desc)];
     if(e.location)fields.push('LOCATION:'+icsEscape(e.location));
     if(e.from&&e.to){
       fields.push('DTSTART;TZID='+tz+':'+icsDate(e.start)+'T'+e.from.replace(':','')+'00');
@@ -1923,7 +1935,9 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
     return 'go-nexus-agenda-'+dateTag+'-'+scope+(format?'-'+format:'')+'-'+uniqueExportStamp()+'.'+ext;
   }
   function activeTzLabel(){
-    return tzMode==='natal'?'Natal/RN (UTC−3)':'Fuso local · '+DEVICE_TZ.split('/').pop().replace(/_/g,' ');
+    var tz=activeTimeZone();
+    if(tz==='America/Fortaleza')return 'Horário de Natal/RN (UTC−3)';
+    return 'Fuso local · '+tzCityLabel(tz);
   }
   function downloadMyICS(){
     var chosen=selectedMyEvents();
@@ -2032,18 +2046,21 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
   }
   function cardPalette(kind){
     var map={
-      natal:{accent:'#fbbf24',tint:'rgba(251,191,36,.16)',border:'rgba(251,191,36,.42)',text:'#fde68a'},
-      comunidade:{accent:'#34d399',tint:'rgba(52,211,153,.15)',border:'rgba(52,211,153,.42)',text:'#a7f3d0'},
-      amizade:{accent:'#2dd4bf',tint:'rgba(45,212,191,.15)',border:'rgba(45,212,191,.4)',text:'#99f6e4'},
-      reide:{accent:'#a78bfa',tint:'rgba(167,139,250,.17)',border:'rgba(167,139,250,.44)',text:'#ddd6fe'},
-      mega:{accent:'#a78bfa',tint:'rgba(167,139,250,.17)',border:'rgba(167,139,250,.44)',text:'#ddd6fe'},
-      sombra:{accent:'#a78bfa',tint:'rgba(167,139,250,.17)',border:'rgba(167,139,250,.44)',text:'#ddd6fe'},
+      natal:{accent:'#fbbf24',tint:'rgba(251,191,36,.15)',border:'rgba(251,191,36,.44)',text:'#fde68a'},
+      comunidade:{accent:'#34d399',tint:'rgba(52,211,153,.15)',border:'rgba(52,211,153,.44)',text:'#a7f3d0'},
+      amizade:{accent:'#2dd4bf',tint:'rgba(45,212,191,.15)',border:'rgba(45,212,191,.42)',text:'#99f6e4'},
+      reide:{accent:'#a78bfa',tint:'rgba(167,139,250,.17)',border:'rgba(167,139,250,.46)',text:'#ddd6fe'},
+      mega:{accent:'#a78bfa',tint:'rgba(167,139,250,.17)',border:'rgba(167,139,250,.46)',text:'#ddd6fe'},
+      sombra:{accent:'#a78bfa',tint:'rgba(167,139,250,.17)',border:'rgba(167,139,250,.46)',text:'#ddd6fe'},
       max:{accent:'#f472b6',tint:'rgba(244,114,182,.16)',border:'rgba(244,114,182,.44)',text:'#fbcfe8'},
-      holofote:{accent:'#facc15',tint:'rgba(250,204,21,.16)',border:'rgba(250,204,21,.42)',text:'#fef08a'},
-      destaque:{accent:'#fb923c',tint:'rgba(251,146,60,.17)',border:'rgba(251,146,60,.44)',text:'#fed7aa'},
+      holofote:{accent:'#facc15',tint:'rgba(250,204,21,.16)',border:'rgba(250,204,21,.44)',text:'#fef08a'},
+      destaque:{accent:'#fb923c',tint:'rgba(251,146,60,.17)',border:'rgba(251,146,60,.45)',text:'#fed7aa'},
       tour:{accent:'#38bdf8',tint:'rgba(56,189,248,.16)',border:'rgba(56,189,248,.44)',text:'#bae6fd'},
-      evento:{accent:'#60a5fa',tint:'rgba(96,165,250,.16)',border:'rgba(96,165,250,.42)',text:'#bfdbfe'},
-      atividade:{accent:'#38bdf8',tint:'rgba(56,189,248,.16)',border:'rgba(56,189,248,.42)',text:'#bae6fd'}
+      gbl:{accent:'#f87171',tint:'rgba(248,113,113,.16)',border:'rgba(248,113,113,.44)',text:'#fecaca'},
+      vitrine:{accent:'#22d3ee',tint:'rgba(34,211,238,.16)',border:'rgba(34,211,238,.44)',text:'#a5f3fc'},
+      rotas:{accent:'#4ade80',tint:'rgba(74,222,128,.16)',border:'rgba(74,222,128,.44)',text:'#bbf7d0'},
+      evento:{accent:'#38bdf8',tint:'rgba(56,189,248,.15)',border:'rgba(56,189,248,.42)',text:'#bae6fd'},
+      atividade:{accent:'#22d3ee',tint:'rgba(34,211,238,.15)',border:'rgba(34,211,238,.42)',text:'#a5f3fc'}
     };
     return map[kind]||map.evento;
   }
@@ -2067,65 +2084,72 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
     return w;
   }
   function renderMyAgendaCanvas(chosen,format){
-    var width=1080,padX=56,contentW=width-padX*2,headerH=286,footerH=108;
+    var width=1080,padX=56,contentW=width-padX*2,headerH=276,footerH=108;
     var isStory=format==='story',isFeed=format==='feed',isFull=!isStory&&!isFeed;
     var cols=1;
     if(isFeed)cols=chosen.length>12?3:chosen.length>5?2:1;
     if(isStory)cols=chosen.length>18?3:chosen.length>8?2:1;
     var colGap=cols===1?0:cols===2?16:14;
-    var rowGap=cols===1?15:cols===2?15:13;
+    var rowGap=cols===1?16:cols===2?15:13;
     var cardW=(contentW-colGap*(cols-1))/cols;
     var measureCanvas=document.createElement('canvas');
     var mctx=measureCanvas.getContext('2d');
     if(!mctx)return null;
 
-    var cardsMeta=chosen.map(function(e){
-      var pal=cardPalette(e.kind);
-      var cat=(categories[e.kind]||'Evento').toLocaleUpperCase('pt-BR');
-      var place=e.location_short||e.location||'';
-      var campfire=meetupLabelForCard(e);
-      var whereParts=[];
-      if(place&&!campfire)whereParts.push(place);
-      if(campfire)whereParts.push(campfire);
-      var timeText=localWhen(e,e.start);
-      var whereText=whereParts.join(' · ');
-      if(cols===1){
-        var dateW=166,textW=cardW-dateW-54;
-        var showDesc=(isFull||chosen.length<=3)&&e.description;
-        canvasFont(mctx,800,29);
-        var titleLines=measureWrapped(mctx,eventTitle(e),textW,2);
-        canvasFont(mctx,600,21);
-        var timeLines=measureWrapped(mctx,timeText,textW,isFull?3:2);
-        canvasFont(mctx,600,19);
-        var whereLines=whereText?measureWrapped(mctx,whereText,textW,isFull?2:1):[];
-        canvasFont(mctx,500,18);
-        var descLines=showDesc?measureWrapped(mctx,e.description,textW,chosen.length<=2?3:2):[];
-        var bodyH=22+32+titleLines.length*35+10+timeLines.length*26+(whereLines.length?6+whereLines.length*24:0)+(descLines.length?10+descLines.length*24:0)+22;
-        return {e:e,pal:pal,cat:cat,dates:imageDateParts(e),titleLines:titleLines,timeLines:timeLines,whereLines:whereLines,descLines:descLines,naturalH:Math.max(154,bodyH)};
-      }
-      var padInner=cols===2?20:15,innerW=cardW-padInner*2;
-      canvasFont(mctx,800,cols===2?22:18);
-      var tLines=measureWrapped(mctx,eventTitle(e),innerW,2);
-      canvasFont(mctx,600,cols===2?16:14);
-      var metaStr=timeText+(whereText?' · '+whereText:'');
-      var mLines=measureWrapped(mctx,metaStr,innerW,2);
-      return {e:e,pal:pal,cat:cat,dates:imageDateParts(e),titleLines:tLines,metaLines:mLines,naturalH:cols===2?174:150};
-    });
-
     var fixedH=isFeed?1350:isStory?1920:0;
     var usable=fixedH?fixedH-headerH-footerH-32:0;
+    var descMax=isFull?3:(isStory?(chosen.length<=4?3:chosen.length<=7?2:0):(chosen.length<=3?3:chosen.length<=4?1:0));
+
+    function buildSingleMeta(maxDescLines){
+      return chosen.map(function(e){
+        var pal=cardPalette(e.kind);
+        var cat=(categories[e.kind]||'Evento').toLocaleUpperCase('pt-BR');
+        var place=e.location_short||e.location||'';
+        var campfire=meetupLabelForCard(e);
+        var whereParts=[];
+        if(place&&!campfire)whereParts.push(place);
+        if(campfire)whereParts.push(campfire);
+        var timeText=localWhen(e,e.start);
+        var whereText=whereParts.join(' · ');
+        if(cols===1){
+          var dateW=166,textW=cardW-dateW-54;
+          canvasFont(mctx,800,29);
+          var titleLines=measureWrapped(mctx,eventTitle(e),textW,2);
+          canvasFont(mctx,600,21);
+          var timeLines=measureWrapped(mctx,timeText,textW,4);
+          canvasFont(mctx,600,19);
+          var whereLines=whereText?measureWrapped(mctx,whereText,textW,2):[];
+          canvasFont(mctx,500,18);
+          var descLines=(maxDescLines>0&&e.description)?measureWrapped(mctx,e.description,textW,maxDescLines):[];
+          var bodyH=22+32+titleLines.length*35+10+timeLines.length*27+(whereLines.length?6+whereLines.length*24:0)+(descLines.length?10+descLines.length*24:0)+22;
+          return {e:e,pal:pal,cat:cat,dates:imageDateParts(e),titleLines:titleLines,timeLines:timeLines,whereLines:whereLines,descLines:descLines,naturalH:Math.max(154,bodyH)};
+        }
+        var padInner=cols===2?20:15,innerW=cardW-padInner*2;
+        canvasFont(mctx,800,cols===2?22:18);
+        var tLines=measureWrapped(mctx,eventTitle(e),innerW,2);
+        canvasFont(mctx,600,cols===2?16:14);
+        var metaStr=timeText+(whereText?' · '+whereText:'');
+        var mLines=measureWrapped(mctx,metaStr,innerW,2);
+        return {e:e,pal:pal,cat:cat,dates:imageDateParts(e),titleLines:tLines,metaLines:mLines,naturalH:cols===2?176:152};
+      });
+    }
+
+    var cardsMeta=buildSingleMeta(descMax);
+    if(cols===1&&!isFull&&descMax>0){
+      var sumNat=cardsMeta.reduce(function(s,m){return s+m.naturalH},0)+Math.max(0,cardsMeta.length-1)*rowGap;
+      if(sumNat>usable&&descMax>1){
+        descMax=1;cardsMeta=buildSingleMeta(1);
+        sumNat=cardsMeta.reduce(function(s,m){return s+m.naturalH},0)+Math.max(0,cardsMeta.length-1)*rowGap;
+      }
+      if(sumNat>usable){descMax=0;cardsMeta=buildSingleMeta(0)}
+    }
+
     var rows=Math.ceil(cardsMeta.length/cols);
     var gridCardH=0,visibleItems=cardsMeta,omittedCount=0;
 
     if(cols===1){
-      var totalNatural=cardsMeta.reduce(function(sum,m){return sum+m.naturalH},0)+Math.max(0,cardsMeta.length-1)*rowGap;
-      if(!isFull&&totalNatural>usable){
-        var scale=Math.max(.82,(usable-Math.max(0,cardsMeta.length-1)*rowGap)/cardsMeta.reduce(function(s,m){return s+m.naturalH},0));
-        cardsMeta.forEach(function(m){m.drawH=Math.max(122,Math.round(m.naturalH*scale))});
-      }else{
-        cardsMeta.forEach(function(m){m.drawH=m.naturalH});
-      }
-      totalNatural=cardsMeta.reduce(function(sum,m){return sum+m.drawH},0)+Math.max(0,cardsMeta.length-1)*rowGap;
+      cardsMeta.forEach(function(m){m.drawH=m.naturalH});
+      var totalNatural=cardsMeta.reduce(function(sum,m){return sum+m.drawH},0)+Math.max(0,cardsMeta.length-1)*rowGap;
       if(!isFull&&totalNatural>usable){
         var acc=0,fit=[];
         cardsMeta.forEach(function(m){
@@ -2133,9 +2157,18 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
           if(next<=usable-92){acc=next;fit.push(m)}
         });
         if(fit.length<cardsMeta.length){omittedCount=cardsMeta.length-fit.length;visibleItems=fit}
+      }else if(!isFull&&visibleItems.length>1){
+        // Distribui um respiro equilibrado entre os cards quando sobra espaço no Stories/Feed
+        var spare=usable-totalNatural;
+        if(spare>40){
+          var extraPerGap=Math.min(18,Math.floor((spare*0.45)/Math.max(1,visibleItems.length-1)));
+          rowGap+=extraPerGap;
+          var extraPad=Math.min(26,Math.floor((spare*0.35)/visibleItems.length));
+          visibleItems.forEach(function(m){m.drawH+=extraPad;m.padShift=Math.floor(extraPad/2)});
+        }
       }
     }else{
-      var idealH=cols===2?176:152;
+      var idealH=cols===2?178:154;
       var maxFitH=Math.floor((usable-rowGap*(rows-1))/rows);
       gridCardH=maxFitH>=118?Math.min(idealH,maxFitH):124;
       var maxRows=Math.max(1,Math.floor((usable+rowGap)/(gridCardH+rowGap)));
@@ -2156,112 +2189,108 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
     }
 
     var height=isFull?Math.min(12000,headerH+footerH+totalCardsH+36):fixedH;
-    var topY=isFull?headerH+16:headerH+Math.max(16,Math.round((usable-totalCardsH)/2));
+    var topY=isFull?headerH+16:headerH+Math.min(54,Math.max(18,Math.round((usable-totalCardsH)*0.36)));
+    if(!isFull&&visibleItems.length<=2){topY=headerH+Math.max(24,Math.round((usable-totalCardsH)*0.44))}
 
     var canvas=document.createElement('canvas');
     canvas.width=width;canvas.height=height;
     var ctx=canvas.getContext('2d');
     if(!ctx)return null;
 
-    // Fundo noturno refinado (GO Nexus Dark Studio)
+    // Fundo noturno grafite/obsidiana refinado (sem excesso de azul sobre azul)
     var bg=ctx.createLinearGradient(0,0,width,height);
-    bg.addColorStop(0,'#060e1f');bg.addColorStop(.52,'#0c1e3e');bg.addColorStop(1,'#071226');
+    bg.addColorStop(0,'#090d16');bg.addColorStop(.52,'#111827');bg.addColorStop(1,'#090d16');
     ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
 
-    var glowTop=ctx.createRadialGradient(910,120,20,910,120,560);
-    glowTop.addColorStop(0,'rgba(37,99,235,.26)');glowTop.addColorStop(1,'rgba(37,99,235,0)');
-    ctx.fillStyle=glowTop;ctx.fillRect(0,0,width,height);
+    var glowGold=ctx.createRadialGradient(170,80,10,170,80,460);
+    glowGold.addColorStop(0,'rgba(250,204,21,.13)');glowGold.addColorStop(1,'rgba(250,204,21,0)');
+    ctx.fillStyle=glowGold;ctx.fillRect(0,0,width,560);
 
-    var glowGold=ctx.createRadialGradient(130,90,10,130,90,280);
-    glowGold.addColorStop(0,'rgba(250,204,21,.11)');glowGold.addColorStop(1,'rgba(250,204,21,0)');
-    ctx.fillStyle=glowGold;ctx.fillRect(0,0,width,420);
+    var glowTopRight=ctx.createRadialGradient(930,150,20,930,150,520);
+    glowTopRight.addColorStop(0,'rgba(56,189,248,.11)');glowTopRight.addColorStop(1,'rgba(56,189,248,0)');
+    ctx.fillStyle=glowTopRight;ctx.fillRect(0,0,width,height);
 
-    var glowBottom=ctx.createRadialGradient(160,height-140,20,160,height-140,520);
-    glowBottom.addColorStop(0,'rgba(59,130,246,.14)');glowBottom.addColorStop(1,'rgba(59,130,246,0)');
-    ctx.fillStyle=glowBottom;ctx.fillRect(0,Math.max(0,height-680),width,680);
+    var glowBottom=ctx.createRadialGradient(width/2,height-140,20,width/2,height-140,620);
+    glowBottom.addColorStop(0,'rgba(250,204,21,.06)');glowBottom.addColorStop(1,'rgba(250,204,21,0)');
+    ctx.fillStyle=glowBottom;ctx.fillRect(0,Math.max(0,height-640),width,640);
 
-    // Barra superior dupla Cobalt + Vivid Yellow
-    ctx.fillStyle='#2563eb';ctx.fillRect(0,0,width,7);
-    ctx.fillStyle='#facc15';ctx.fillRect(0,7,width,4);
+    // Barra superior dupla Vivid Yellow + Cobalt
+    ctx.fillStyle='#facc15';ctx.fillRect(0,0,width,5);
+    ctx.fillStyle='#2563eb';ctx.fillRect(0,5,width,4);
 
-    // Cabeçalho
-    var pillW=drawPill(ctx,'GO NEXUS  ·  MINHA AGENDA',padX,44,'rgba(250,204,21,.14)','rgba(250,204,21,.42)','#fde047',17,15,7);
-    var fmtTag=isFeed?'FEED 4:5':isStory?'STORIES 9:16':'AGENDA COMPLETA';
-    canvasFont(ctx,700,16);
-    var fmtW=ctx.measureText(fmtTag).width+28;
-    drawPill(ctx,fmtTag,width-padX-fmtW,44,'rgba(148,187,247,.12)','rgba(148,187,247,.28)','#93c5fd',16,14,7);
-    void pillW;
+    // Cabeçalho limpo (sem etiqueta de dimensão "Stories 9:16" na arte)
+    drawPill(ctx,'GO NEXUS  ·  MINHA AGENDA',padX,44,'rgba(250,204,21,.14)','rgba(250,204,21,.45)','#fde047',17,15,7);
 
     ctx.textAlign='left';ctx.textBaseline='alphabetic';
     ctx.fillStyle='#f8fafc';canvasFont(ctx,900,60);
-    ctx.fillText('Minha Agenda GO',padX,150);
+    ctx.fillText('Minha Agenda GO',padX,148);
     ctx.fillStyle='#fde047';canvasFont(ctx,800,31);
-    ctx.fillText(cardSubtitleForSelection(chosen),padX,199);
+    ctx.fillText(cardSubtitleForSelection(chosen),padX,196);
     ctx.fillStyle='#cbd5e1';canvasFont(ctx,600,21);
-    ctx.fillText(chosen.length+' '+(chosen.length===1?'evento selecionado':'eventos selecionados')+'  ·  '+activeTzLabel(),padX,241);
+    ctx.fillText(chosen.length+' '+(chosen.length===1?'evento selecionado':'eventos selecionados')+'  ·  '+activeTzLabel(),padX,237);
 
     var divGrad=ctx.createLinearGradient(padX,0,width-padX,0);
-    divGrad.addColorStop(0,'rgba(250,204,21,.48)');divGrad.addColorStop(.35,'rgba(148,187,247,.25)');divGrad.addColorStop(1,'rgba(148,187,247,.06)');
-    ctx.fillStyle=divGrad;ctx.fillRect(padX,268,contentW,2);
+    divGrad.addColorStop(0,'rgba(250,204,21,.55)');divGrad.addColorStop(.4,'rgba(255,255,255,.16)');divGrad.addColorStop(1,'rgba(255,255,255,.04)');
+    ctx.fillStyle=divGrad;ctx.fillRect(padX,264,contentW,2);
 
     // Cards dos eventos
     if(cols===1){
       var curY=topY;
       visibleItems.forEach(function(item){
-        var ch=item.drawH,x=padX,y=curY,w=contentW,r=22;
+        var ch=item.drawH,x=padX,y=curY,w=contentW,r=22,padShift=item.padShift||0;
         ctx.save();
-        ctx.shadowColor='rgba(2,8,20,.42)';ctx.shadowBlur=22;ctx.shadowOffsetY=8;
+        ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=22;ctx.shadowOffsetY=8;
         roundRectPath(ctx,x,y,w,ch,r);
-        ctx.fillStyle='#102344';ctx.fill();
+        ctx.fillStyle='#161d2c';ctx.fill();
         ctx.restore();
 
         ctx.save();
         roundRectPath(ctx,x,y,w,ch,r);
         ctx.clip();
-        // Coluna esquerda da data
+        // Coluna esquerda da data com contraste grafite + tint sutil da categoria
         var dateW=166;
-        ctx.fillStyle='#16305a';ctx.fillRect(x,y,dateW,ch);
-        ctx.fillStyle='rgba(148,187,247,.16)';ctx.fillRect(x+dateW,y,1,ch);
-        // Faixa de categoria arredondada na borda esquerda
+        ctx.fillStyle='#1d2638';ctx.fillRect(x,y,dateW,ch);
+        ctx.fillStyle=item.pal.tint;ctx.fillRect(x,y,dateW,ch);
+        ctx.fillStyle='rgba(255,255,255,.10)';ctx.fillRect(x+dateW,y,1,ch);
         ctx.fillStyle=item.pal.accent;ctx.fillRect(x,y,8,ch);
         ctx.restore();
 
         roundRectPath(ctx,x,y,w,ch,r);
-        ctx.strokeStyle='rgba(148,187,247,.22)';ctx.lineWidth=1.5;ctx.stroke();
+        ctx.strokeStyle='rgba(255,255,255,.13)';ctx.lineWidth=1.5;ctx.stroke();
 
-        // Texto da data centralizado verticalmente na coluna esquerda
+        // Data à esquerda
         var dateMidY=y+ch/2;
         ctx.textAlign='center';ctx.textBaseline='alphabetic';
         ctx.fillStyle='#ffffff';
         canvasFont(ctx,900,item.dates.day.length>3?35:44);
         ctx.fillText(item.dates.day,x+dateW/2+3,dateMidY-4);
-        ctx.fillStyle='#93c5fd';canvasFont(ctx,800,16);
+        ctx.fillStyle=item.pal.text;canvasFont(ctx,800,15);
         ctx.fillText(item.dates.sub,x+dateW/2+3,dateMidY+25);
 
         // Conteúdo à direita
-        var tx=x+dateW+28,ty=y+20;
+        var tx=x+dateW+28,ty=y+20+padShift;
         drawPill(ctx,item.cat,tx,ty,item.pal.tint,item.pal.border,item.pal.text,14,11,5);
         var titleStartY=ty+54;
-        ctx.textAlign='left';ctx.fillStyle='#f8fafc';
+        ctx.textAlign='left';ctx.fillStyle='#ffffff';
         canvasFont(ctx,800,29);
         item.titleLines.forEach(function(line,idx){
           ctx.fillText(line,tx,titleStartY+idx*35);
         });
         var metaY=titleStartY+(item.titleLines.length-1)*35+34;
-        ctx.fillStyle='#e2e8f0';canvasFont(ctx,600,21);
+        ctx.fillStyle='#f1f5f9';canvasFont(ctx,600,21);
         item.timeLines.forEach(function(line,idx){
-          ctx.fillText(line,tx,metaY+idx*26);
+          ctx.fillText(line,tx,metaY+idx*27);
         });
         if(item.whereLines.length){
-          var whereY=metaY+item.timeLines.length*26+2;
-          ctx.fillStyle='#93c5fd';canvasFont(ctx,600,19);
+          var whereY=metaY+item.timeLines.length*27+2;
+          ctx.fillStyle='#fde68a';canvasFont(ctx,600,19);
           item.whereLines.forEach(function(line,idx){
             ctx.fillText(line,tx,whereY+idx*24);
           });
         }
         if(item.descLines&&item.descLines.length){
-          var descY=metaY+item.timeLines.length*26+(item.whereLines.length?6+item.whereLines.length*24:4)+4;
-          ctx.fillStyle='#94a3b8';canvasFont(ctx,500,18);
+          var descY=metaY+item.timeLines.length*27+(item.whereLines.length?6+item.whereLines.length*24:4)+4;
+          ctx.fillStyle='#9ca3af';canvasFont(ctx,500,18);
           item.descLines.forEach(function(line,idx){
             ctx.fillText(line,tx,descY+idx*24);
           });
@@ -2271,7 +2300,7 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
       if(omittedCount){
         roundRectPath(ctx,padX,curY,contentW,70,18);
         ctx.fillStyle='rgba(250,204,21,.10)';ctx.fill();
-        ctx.strokeStyle='rgba(250,204,21,.35)';ctx.lineWidth=1.5;ctx.stroke();
+        ctx.strokeStyle='rgba(250,204,21,.38)';ctx.lineWidth=1.5;ctx.stroke();
         ctx.textAlign='center';ctx.fillStyle='#fde047';canvasFont(ctx,700,21);
         ctx.fillText('+'+omittedCount+' '+(omittedCount===1?'evento não exibido':'eventos não exibidos')+' neste formato · use "Imagem completa" para listar tudo',width/2,curY+43);
       }
@@ -2281,9 +2310,9 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
         var col=idx%cols,row=Math.floor(idx/cols);
         var x=padX+col*(cardW+colGap),y=topY+row*(gridCardH+rowGap);
         ctx.save();
-        ctx.shadowColor='rgba(2,8,20,.36)';ctx.shadowBlur=16;ctx.shadowOffsetY=6;
+        ctx.shadowColor='rgba(0,0,0,.40)';ctx.shadowBlur=16;ctx.shadowOffsetY=6;
         roundRectPath(ctx,x,y,cardW,gridCardH,radius);
-        ctx.fillStyle='#102344';ctx.fill();
+        ctx.fillStyle='#161d2c';ctx.fill();
         ctx.restore();
 
         ctx.save();
@@ -2293,7 +2322,7 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
         ctx.restore();
 
         roundRectPath(ctx,x,y,cardW,gridCardH,radius);
-        ctx.strokeStyle='rgba(148,187,247,.22)';ctx.lineWidth=1.5;ctx.stroke();
+        ctx.strokeStyle='rgba(255,255,255,.13)';ctx.lineWidth=1.5;ctx.stroke();
 
         var padIn=cols===2?20:15,cx=x+padIn;
         ctx.textAlign='left';ctx.fillStyle='#fde047';
@@ -2305,12 +2334,12 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
         var pw=ctx.measureText(catShort).width+18;
         drawPill(ctx,catShort,x+cardW-padIn-pw,y+14,item.pal.tint,item.pal.border,item.pal.text,cols===2?12:11,9,4);
 
-        ctx.fillStyle='#f8fafc';
+        ctx.fillStyle='#ffffff';
         canvasFont(ctx,800,cols===2?22:18);
         var tStep=cols===2?26:21,tY=y+(cols===2?65:58);
         item.titleLines.forEach(function(line,i){ctx.fillText(line,cx,tY+i*tStep)});
 
-        ctx.fillStyle='#93c5fd';
+        ctx.fillStyle='#cbd5e1';
         canvasFont(ctx,600,cols===2?16:14);
         var mStep=cols===2?20:17;
         var mStart=Math.max(tY+item.titleLines.length*tStep+4,y+gridCardH-14-(item.metaLines.length-1)*mStep);
@@ -2333,9 +2362,9 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
 
     // Rodapé
     var footerY=height-footerH+14;
-    ctx.fillStyle='rgba(148,187,247,.22)';ctx.fillRect(padX,footerY,contentW,1.5);
+    ctx.fillStyle='rgba(255,255,255,.14)';ctx.fillRect(padX,footerY,contentW,1.5);
     ctx.textAlign='left';
-    ctx.fillStyle='#93c5fd';canvasFont(ctx,800,18);
+    ctx.fillStyle='#fde047';canvasFont(ctx,800,18);
     ctx.fillText('SUA PROGRAMAÇÃO, SEU JEITO.',padX,footerY+38);
     ctx.fillStyle='#cbd5e1';canvasFont(ctx,600,17);
     ctx.fillText('evandroferreira8.github.io/GoNexus/agenda.html',padX,footerY+66);
@@ -2439,10 +2468,12 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
   function share(e,button){
     var first=eventMeetups(e,e.start)[0];
     var place=e.location_short||e.location||'';
+    var baseUrl=location.href.split(/[?#]/)[0];
+    var shareUrl=baseUrl+'?dia='+encodeURIComponent(e.start)+'&evento='+encodeURIComponent(e.id);
     var txt=eventTitle(e)+' — '+range(e)+' • Jogo: '+localWhen(e,e.start)+
       (first?' • Check-in Campfire: '+hourLabel(first.from)+(first.location_short?' ('+first.location_short+')':''):'')+
-      (place&&!first?' • '+place:'')+'\nGO Nexus: '+location.href.split('#')[0];
-    if(navigator.share){navigator.share({title:eventTitle(e),text:txt,url:location.href.split('#')[0]}).catch(function(){})}
+      (place&&!first?' • '+place:'')+'\nGO Nexus: '+shareUrl;
+    if(navigator.share){navigator.share({title:eventTitle(e),text:txt,url:shareUrl}).catch(function(){})}
     else if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){button.textContent='Copiado!';setTimeout(function(){button.textContent='Compartilhar'},1800)})}
     else{window.prompt('Copie para compartilhar:',txt)}
   }
@@ -2671,13 +2702,42 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
     var monthEnds=singleEvents.map(function(e){return e.end.slice(0,7)}).concat(seasonDates.map(function(e){return e.end.slice(0,7)}),rotations.map(function(e){return e.end.slice(0,7)}));
     minMonth=monthStarts.concat([month]).sort()[0];
     maxMonth=monthEnds.concat([month]).sort().slice(-1)[0];
+    weeklyRoutines=Array.isArray(doc.weekly_routines)?doc.weekly_routines:[];
+    var params=new URLSearchParams(location.search);
+    var reqDay=params.get('dia')||'';
+    var reqMonth=params.get('mes')||'';
+    var reqEvent=params.get('evento')||'';
+    if(/^\d{4}-\d{2}-\d{2}$/.test(reqDay)){
+      var dMonth=reqDay.slice(0,7);
+      if(dMonth>=minMonth&&dMonth<=maxMonth)month=dMonth;
+    }else if(/^\d{4}-\d{2}$/.test(reqMonth)&&reqMonth>=minMonth&&reqMonth<=maxMonth){
+      month=reqMonth;
+    }
+    data=singleEvents.concat(calendarSeasonEvents(),expandRoutines(weeklyRoutines));
+    if(reqEvent){
+      var hit=data.find(function(x){return x.id===reqEvent})||singleEvents.find(function(x){return x.id===reqEvent})||seasonDates.find(function(x){return x.id===reqEvent});
+      if(hit&&hit.start){
+        var eMonth=hit.start.slice(0,7);
+        if(eMonth>=minMonth&&eMonth<=maxMonth&&eMonth!==month){
+          month=eMonth;
+          data=singleEvents.concat(calendarSeasonEvents(),expandRoutines(weeklyRoutines));
+        }
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(reqDay))reqDay=hit.start;
+      }
+    }
     updateMonthLabels();
     renderSeasonDates();
-    weeklyRoutines=Array.isArray(doc.weekly_routines)?doc.weekly_routines:[];
-    data=singleEvents.concat(calendarSeasonEvents(),expandRoutines(weeklyRoutines));
     loadMyAgenda();
-    weekStart=current.slice(0,7)===month?startWeek(current):firstWeek();
-    weekFocusDay=null;
+    if(/^\d{4}-\d{2}-\d{2}$/.test(reqDay)&&reqDay.slice(0,7)===month){
+      selectedDay=reqDay;
+      weekStart=startWeek(reqDay);
+      weekFocusDay=reqDay;
+      mobileSelected=reqDay;
+      mobileWeek=startWeek(reqDay);
+    }else{
+      weekStart=current.slice(0,7)===month?startWeek(current):firstWeek();
+      weekFocusDay=null;
+    }
     document.getElementById('agPeekDetails').open=Boolean(typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(min-width:901px)').matches);
     if(typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(min-width:901px)').matches)document.getElementById('agLocalPanel').open=true;
     renderLocalExtras();

@@ -218,7 +218,7 @@
   if (!card) return;
 
   const MONTHS_SHORT = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
-  const KIND_SCORE = { destaque: 95, tour: 95, comunidade: 90, max: 85, reide: 80, natal: 70, atividade: 45, evento: 35, previsao: 5 };
+  const KIND_SCORE = { destaque: 95, tour: 95, comunidade: 90, max: 85, reide: 80, holofote: 75, natal: 70, amizade: 60, gbl: 50, vitrine: 45, rotas: 45, atividade: 45, evento: 35, previsao: 5 };
 
   function toISO(d) {
     return d.toISOString().slice(0, 10);
@@ -318,10 +318,18 @@
             ? (displayDow === 6 ? 'NESTE SÁBADO' : displayDow === 0 ? 'NESTE DOMINGO' : 'NESTE FIM DE SEMANA')
             : 'PRÓXIMO FIM DE SEMANA');
 
-      const timeRange = chosen.from && chosen.to ? `${hourLabel(chosen.from)}–${hourLabel(chosen.to)}` : (chosen.game_time_label || 'Horário a confirmar');
+      let timeRange = chosen.game_time_label || 'Horário a confirmar';
+      if (!chosen.game_time_label && chosen.from && chosen.to) {
+        if (chosen.start !== chosen.end && chosen.from === chosen.to) {
+          timeRange = `De ${chosen.start.slice(8, 10)}/${chosen.start.slice(5, 7)} (${hourLabel(chosen.from)}) até ${chosen.end.slice(8, 10)}/${chosen.end.slice(5, 7)} (${hourLabel(chosen.to)})`;
+        } else {
+          timeRange = `${hourLabel(chosen.from)}–${hourLabel(chosen.to)}`;
+        }
+      }
       const fullDateLabel = `${dayNum} ${monthCode.toLowerCase()}`;
       const descSnippet = chosen.description ? ` · ${chosen.description.split('.')[0]}.` : '';
 
+      card.href = `agenda.html?dia=${encodeURIComponent(displayDate)}&evento=${encodeURIComponent(chosen.id)}`;
       document.getElementById('homeWeekendDay').textContent = dayNum;
       document.getElementById('homeWeekendMonth').textContent = monthCode;
       document.getElementById('homeWeekendKicker').textContent = `${weekLabel} · EVENTO NA AGENDA GO`;

@@ -46,6 +46,7 @@ function expandRoutines(rules, month) {
       if (Number(r.weekday) !== wd) continue;
       if (Array.isArray(r.skip_dates) && r.skip_dates.includes(iso)) continue;
       const topic = r.topics && r.topics[iso];
+      const meetups = (topic && Array.isArray(topic.meetups)) ? topic.meetups : [];
       result.push({
         id: `${r.id}-${iso}`,
         title: topic && topic.theme ? `${r.title}: ${topic.theme}` : r.title,
@@ -56,6 +57,7 @@ function expandRoutines(rules, month) {
         to: r.game_to || null,
         game_time_label: r.game_time_label || null,
         location: r.location || null,
+        meetups,
         description: [
           r.description || 'Rotina semanal da comunidade.',
           topic && topic.bonus ? `Bônus: ${topic.bonus}` : ''
@@ -154,9 +156,20 @@ function buildFeed() {
 
   for (const e of allEvents) {
     const descParts = [];
-    if (e.from && e.to) descParts.push(`Horário no jogo: ${e.from}–${e.to}`);
-    else if (e.game_time_label) descParts.push(`Horário: ${e.game_time_label}`);
+    if (e.game_time_label) {
+      descParts.push(`Horário: ${e.game_time_label}`);
+    } else if (e.from && e.to) {
+      if (e.start !== e.end && e.from === e.to) {
+        descParts.push(`Horário no jogo: de ${e.start.slice(8, 10)}/${e.start.slice(5, 7)} (${e.from}) até ${e.end.slice(8, 10)}/${e.end.slice(5, 7)} (${e.to})`);
+      } else {
+        descParts.push(`Horário no jogo: ${e.from}–${e.to}`);
+      }
+    }
     if (e.description) descParts.push(e.description);
+    if (Array.isArray(e.meetups) && e.meetups.length) {
+      const checkins = e.meetups.map(m => `Check-in Campfire: ${m.from || 'a conferir'}${m.location_short || m.location ? ` (${m.location_short || m.location})` : ''}`).join(' | ');
+      descParts.push(checkins);
+    }
     if (e.campfire) descParts.push(`Campfire: ${e.campfire}`);
     if (e.source) descParts.push(`Fonte: ${e.source}`);
 

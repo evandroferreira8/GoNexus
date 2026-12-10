@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gonexus-v3.0.9-shell';
+const CACHE_NAME = 'gonexus-v3.0.10-shell';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -17,6 +17,8 @@ const CORE_ASSETS = [
   './pokedex.html',
   './central-poderes.html',
   './agenda.html',
+  './agenda-depth.css',
+  './agenda-eventos.json',
   './calculadora.html',
   './guia-busca.html',
   './tipagens.html'

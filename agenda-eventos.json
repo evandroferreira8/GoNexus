@@ -815,6 +815,7 @@
       "weekday": 2,
       "title": "Terça de Vitrine",
       "kind": "vitrine",
+      "game_time_label": "Bônus de terça (dia todo)",
       "description": "Treinadores podem participar de até cinco Vitrines de Poképarada; mais Vitrines em mais Poképaradas.",
       "benefits": [
         "Até cinco Vitrines de Poképarada por Treinador",
@@ -829,6 +830,7 @@
       "weekday": 4,
       "title": "Quinta de Batalhas GO",
       "kind": "gbl",
+      "game_time_label": "Bônus de quinta (dia todo)",
       "description": "Bônus de Liga de Batalha GO ao longo do dia (exceto na semana do GO Tour: Global).",
       "benefits": [
         "Até 50 batalhas por dia",
@@ -843,6 +845,7 @@
       "weekday": 0,
       "title": "Domingo Pitoresco",
       "kind": "rotas",
+      "game_time_label": "Bônus de domingo (dia todo)",
       "description": "Bônus de Pokémon na natureza e nas Rotas.",
       "benefits": [
         "Mais Pokémon na natureza e nas Rotas",

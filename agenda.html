@@ -1099,6 +1099,24 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
     </div>
   </div>
 </dialog>
+<dialog class="ag-card-dialog" id="agCardDialog" aria-labelledby="agCardDialogTitle">
+  <div class="ag-card-dialog-head">
+    <span class="ag-card-dialog-kicker" id="agCardDialogKicker">GO NEXUS · PRÉVIA</span>
+    <h2 id="agCardDialogTitle">Seu card está pronto</h2>
+    <p id="agCardDialogSubtitle">Confira a prévia antes de compartilhar ou salvar a imagem.</p>
+    <button type="button" class="ag-gcal-close" id="agCardDialogClose" aria-label="Fechar prévia do card" title="Fechar">×</button>
+  </div>
+  <div class="ag-card-dialog-body">
+    <div class="ag-card-preview-wrap">
+      <img id="agCardPreviewImg" alt="Prévia do card da Minha Agenda GO" hidden>
+    </div>
+    <p class="ag-card-dialog-status" id="agCardDialogStatus" role="status" aria-live="polite"></p>
+  </div>
+  <div class="ag-card-dialog-actions">
+    <button type="button" class="ag-card-dialog-share" id="agCardShareBtn" hidden>Compartilhar</button>
+    <a class="ag-card-dialog-download" id="agCardDownloadBtn" hidden>↓ Baixar PNG</a>
+  </div>
+</dialog>
 <go-nexus-footer></go-nexus-footer>
 <script src="nav.js?v=3.0"></script>
 <script src="theme.js?v=3.0"></script>
@@ -1886,10 +1904,35 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
     a.download=filename;document.body.appendChild(a);a.click();a.remove();
     setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
   }
+  var exportSeq=0, lastExportStamp='';
+  function uniqueExportStamp(){
+    var d=new Date(), pad=function(n){return String(n).padStart(2,'0')};
+    var stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds());
+    if(stamp===lastExportStamp){exportSeq+=1;return stamp+'-'+exportSeq}
+    lastExportStamp=stamp;exportSeq=1;
+    return stamp;
+  }
+  function slugText(s,maxLen){
+    return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,maxLen||34);
+  }
+  function myExportFilename(chosen,format,ext){
+    var first=chosen[0],last=chosen[chosen.length-1];
+    var dateTag=first.start===last.start?first.start:
+      (first.start.slice(0,7)===last.start.slice(0,7)?first.start+'-a-'+last.start.slice(8,10):first.start+'-a-'+last.start);
+    var scope=chosen.length===1?(slugText(eventTitle(first),34)||slugText(first.id,34)||'evento'):chosen.length+'-eventos';
+    return 'go-nexus-agenda-'+dateTag+'-'+scope+(format?'-'+format:'')+'-'+uniqueExportStamp()+'.'+ext;
+  }
+  function activeTzLabel(){
+    return tzMode==='natal'?'Natal/RN (UTC−3)':'Fuso local · '+DEVICE_TZ.split('/').pop().replace(/_/g,' ');
+  }
   function downloadMyICS(){
     var chosen=selectedMyEvents();
     if(!chosen.length)return;
-    downloadICSCollection(chosen,'GO Nexus - Minha Agenda','go-nexus-minha-agenda-'+month+'.ics');
+    var filename=myExportFilename(chosen,'','ics');
+    downloadICSCollection(chosen,'GO Nexus - Minha Agenda',filename);
+    var msg='Calendário baixado: '+filename;
+    document.getElementById('agMyStatus').textContent=msg;
+    document.getElementById('agMMyStatus').textContent=msg;
   }
   function downloadFullICS(scope){
     var events=scope==='month'?data:allAgendaEvents();
@@ -1916,7 +1959,7 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
     }).join('');
     var title='Minha Agenda GO · '+monthLong+' de '+month.slice(0,4);
     var page='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>'+
-      '@page{size:A4;margin:16mm}*{box-sizing:border-box}body{font:14px/1.5 Arial,sans-serif;color:#173252;margin:0}header{padding:0 0 16px;border-bottom:3px solid #245fc4;margin-bottom:18px}header small{font-size:10px;font-weight:800;letter-spacing:.14em;color:#2864bd}h1{font-size:27px;line-height:1.1;margin:7px 0;color:#122b4d}header p{margin:5px 0 0;color:#657b96;font-size:12px}.event{display:grid;grid-template-columns:155px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid #dbe4ef;break-inside:avoid}.date{font-weight:800;color:#245fc4;font-size:12px}.kind{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#50739f;font-weight:800}h2{font-size:16px;margin:4px 0 6px;color:#132f55}p{margin:4px 0;font-size:12px}.source{font-size:10px;color:#67809d;overflow-wrap:anywhere}.footer{margin-top:20px;padding-top:10px;border-top:1px solid #dbe4ef;font-size:10px;color:#71839b}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><header><small>GO NEXUS / AGENDA PESSOAL</small><h1>'+esc(title)+'</h1><p>'+chosen.length+' '+(chosen.length===1?'evento selecionado':'eventos selecionados')+' · Horário local de Natal (UTC−3)</p></header>'+cards+'<div class="footer">Agenda montada no GO Nexus. Confira atualizações e possíveis mudanças na programação oficial.</div><script>window.addEventListener("load",function(){setTimeout(function(){window.print()},350)});<\/script></body></html>';
+      '@page{size:A4;margin:16mm}*{box-sizing:border-box}body{font:14px/1.5 Arial,sans-serif;color:#173252;margin:0}header{padding:0 0 16px;border-bottom:3px solid #245fc4;margin-bottom:18px}header small{font-size:10px;font-weight:800;letter-spacing:.14em;color:#2864bd}h1{font-size:27px;line-height:1.1;margin:7px 0;color:#122b4d}header p{margin:5px 0 0;color:#657b96;font-size:12px}.event{display:grid;grid-template-columns:155px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid #dbe4ef;break-inside:avoid}.date{font-weight:800;color:#245fc4;font-size:12px}.kind{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#50739f;font-weight:800}h2{font-size:16px;margin:4px 0 6px;color:#132f55}p{margin:4px 0;font-size:12px}.source{font-size:10px;color:#67809d;overflow-wrap:anywhere}.footer{margin-top:20px;padding-top:10px;border-top:1px solid #dbe4ef;font-size:10px;color:#71839b}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><header><small>GO NEXUS / AGENDA PESSOAL</small><h1>'+esc(title)+'</h1><p>'+chosen.length+' '+(chosen.length===1?'evento selecionado':'eventos selecionados')+' · '+esc(activeTzLabel())+'</p></header>'+cards+'<div class="footer">Agenda montada no GO Nexus. Confira atualizações e possíveis mudanças na programação oficial.</div><script>window.addEventListener("load",function(){setTimeout(function(){window.print()},350)});<\/script></body></html>';
     printWindow.document.open();printWindow.document.write(page);printWindow.document.close();printWindow.focus();
   }
 
@@ -1930,136 +1973,476 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
     var mobile=window.matchMedia&&window.matchMedia('(max-width:900px)').matches;
     return document.getElementById(mobile?'agMMyImageFormat':'agMyImageFormat').value||'feed';
   }
-  function drawWrapped(ctx,text,x,y,maxWidth,lineHeight,maxLines){
-    var words=String(text||'').split(/\s+/),line='',lines=[];
+  function canvasFont(ctx,weight,size){
+    ctx.font=weight+' '+size+'px Inter,system-ui,-apple-system,"Segoe UI",sans-serif';
+  }
+  function roundRectPath(ctx,x,y,w,h,r){
+    var radius=Math.min(r,w/2,h/2);
+    ctx.beginPath();
+    ctx.moveTo(x+radius,y);
+    ctx.lineTo(x+w-radius,y);
+    ctx.quadraticCurveTo(x+w,y,x+w,y+radius);
+    ctx.lineTo(x+w,y+h-radius);
+    ctx.quadraticCurveTo(x+w,y+h,x+w-radius,y+h);
+    ctx.lineTo(x+radius,y+h);
+    ctx.quadraticCurveTo(x,y+h,x,y+h-radius);
+    ctx.lineTo(x,y+radius);
+    ctx.quadraticCurveTo(x,y,x+radius,y);
+    ctx.closePath();
+  }
+  function measureWrapped(ctx,text,maxWidth,maxLines){
+    var words=String(text||'').trim().split(/\s+/).filter(Boolean),line='',lines=[];
+    if(!words.length)return [];
     words.forEach(function(word){
       var test=line?line+' '+word:word;
       if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test;
     });
     if(line)lines.push(line);
-    var clipped=lines.length>(maxLines||3),limit=maxLines||3;
-    lines.slice(0,limit).forEach(function(row,i){
-      var finalLine=row;
-      if(clipped&&i===limit-1){
-        while(finalLine.length&&ctx.measureText(finalLine+'…').width>maxWidth)finalLine=finalLine.slice(0,-1);
-        finalLine+='…';
-      }
-      ctx.fillText(finalLine,x,y+i*lineHeight);
+    var limit=maxLines||3;
+    if(lines.length<=limit)return lines;
+    var out=lines.slice(0,limit),last=out[limit-1];
+    while(last.length&&ctx.measureText(last+'…').width>maxWidth)last=last.slice(0,-1);
+    out[limit-1]=last+'…';
+    return out;
+  }
+  function imageDateParts(e){
+    var dayA=String(dateNum(e.start)).padStart(2,'0');
+    var monA=datePt(e.start,{month:'short'}).replace('.','').toUpperCase();
+    var wkA=datePt(e.start,{weekday:'short'}).replace('.','').toUpperCase();
+    if(e.start===e.end)return {day:dayA,sub:monA+' · '+wkA,compact:dayA+' '+monA};
+    var dayB=String(dateNum(e.end)).padStart(2,'0');
+    var monB=datePt(e.end,{month:'short'}).replace('.','').toUpperCase();
+    if(monA===monB){
+      return {day:dayA+'–'+dayB,sub:monA+' · PERÍODO',compact:dayA+'–'+dayB+' '+monA};
+    }
+    return {
+      day:dayA+'/'+e.start.slice(5,7),
+      sub:'ATÉ '+dayB+'/'+e.end.slice(5,7),
+      compact:dayA+' '+monA+'–'+dayB+' '+monB
+    };
+  }
+  function meetupLabelForCard(e){
+    var meetups=eventMeetups(e,e.start);
+    if(!meetups.length)return '';
+    var pieces=meetups.slice(0,2).map(function(m){
+      var loc=m.location_short||m.location||'';
+      return hourLabel(m.from)+(loc?' ('+loc+')':'');
     });
-    return Math.min(lines.length,limit);
+    return 'Campfire: '+pieces.join(' · ');
   }
-  function imageDateLabel(e){
-    var first=datePt(e.start,{day:'numeric',month:'short'});
-    if(e.start===e.end)return first;
-    return first+' – '+datePt(e.end,{day:'numeric',month:'short'});
+  function cardPalette(kind){
+    var map={
+      natal:{accent:'#fbbf24',tint:'rgba(251,191,36,.16)',border:'rgba(251,191,36,.42)',text:'#fde68a'},
+      comunidade:{accent:'#34d399',tint:'rgba(52,211,153,.15)',border:'rgba(52,211,153,.42)',text:'#a7f3d0'},
+      amizade:{accent:'#2dd4bf',tint:'rgba(45,212,191,.15)',border:'rgba(45,212,191,.4)',text:'#99f6e4'},
+      reide:{accent:'#a78bfa',tint:'rgba(167,139,250,.17)',border:'rgba(167,139,250,.44)',text:'#ddd6fe'},
+      mega:{accent:'#a78bfa',tint:'rgba(167,139,250,.17)',border:'rgba(167,139,250,.44)',text:'#ddd6fe'},
+      sombra:{accent:'#a78bfa',tint:'rgba(167,139,250,.17)',border:'rgba(167,139,250,.44)',text:'#ddd6fe'},
+      max:{accent:'#f472b6',tint:'rgba(244,114,182,.16)',border:'rgba(244,114,182,.44)',text:'#fbcfe8'},
+      holofote:{accent:'#facc15',tint:'rgba(250,204,21,.16)',border:'rgba(250,204,21,.42)',text:'#fef08a'},
+      destaque:{accent:'#fb923c',tint:'rgba(251,146,60,.17)',border:'rgba(251,146,60,.44)',text:'#fed7aa'},
+      tour:{accent:'#38bdf8',tint:'rgba(56,189,248,.16)',border:'rgba(56,189,248,.44)',text:'#bae6fd'},
+      evento:{accent:'#60a5fa',tint:'rgba(96,165,250,.16)',border:'rgba(96,165,250,.42)',text:'#bfdbfe'},
+      atividade:{accent:'#38bdf8',tint:'rgba(56,189,248,.16)',border:'rgba(56,189,248,.42)',text:'#bae6fd'}
+    };
+    return map[kind]||map.evento;
   }
-  function downloadMyImage(){
-    var chosen=selectedMyEvents();
-    if(!chosen.length)return;
-    var format=imageFormat(),width=1080,headerH=330,footerH=112;
-    var isStory=format==='story',isFeed=format==='feed';
-    var height=isFeed?1350:isStory?1920:headerH+footerH+chosen.length*176+Math.max(0,chosen.length-1)*14;
-    var usable=height-headerH-footerH-36;
+  function cardSubtitleForSelection(chosen){
+    var sameStart=chosen.every(function(e){return e.start===chosen[0].start&&e.end===chosen[0].end});
+    if(sameStart&&chosen[0].start===chosen[0].end){
+      return datePt(chosen[0].start,{weekday:'long',day:'numeric',month:'long'}).toLocaleUpperCase('pt-BR')+' · '+chosen[0].start.slice(0,4);
+    }
+    return monthLong.toLocaleUpperCase('pt-BR')+' '+month.slice(0,4);
+  }
+  function drawPill(ctx,text,x,y,bgColor,borderColor,textColor,fontSize,padX,padY){
+    canvasFont(ctx,800,fontSize);
+    var tw=ctx.measureText(text).width;
+    var w=tw+padX*2,h=fontSize+padY*2;
+    roundRectPath(ctx,x,y,w,h,999);
+    ctx.fillStyle=bgColor;ctx.fill();
+    if(borderColor){ctx.strokeStyle=borderColor;ctx.lineWidth=1.5;ctx.stroke()}
+    ctx.fillStyle=textColor;ctx.textBaseline='middle';ctx.textAlign='left';
+    ctx.fillText(text,x+padX,y+h/2+1);
+    ctx.textBaseline='alphabetic';
+    return w;
+  }
+  function renderMyAgendaCanvas(chosen,format){
+    var width=1080,padX=56,contentW=width-padX*2,headerH=286,footerH=108;
+    var isStory=format==='story',isFeed=format==='feed',isFull=!isStory&&!isFeed;
     var cols=1;
-    if(isFeed)cols=chosen.length>14?3:chosen.length>7?2:1;
-    if(isStory)cols=chosen.length>20?3:chosen.length>10?2:1;
-    var colGap=cols>1?12:14,rowGap=cols>1?12:14;
-    var rows=Math.ceil(chosen.length/cols);
-    var cardH=isFeed||isStory?(usable-rowGap*(rows-1))/rows:176;
-    var cardsH=cardH*rows+rowGap*(rows-1);
-    var top=(isFeed||isStory)?headerH+Math.max(18,(usable-cardsH)/2):headerH;
-    if(!isFeed&&!isStory)height=headerH+footerH+chosen.length*cardH+Math.max(0,chosen.length-1)*rowGap;
-    height=Math.min(height,12000);
+    if(isFeed)cols=chosen.length>12?3:chosen.length>5?2:1;
+    if(isStory)cols=chosen.length>18?3:chosen.length>8?2:1;
+    var colGap=cols===1?0:cols===2?16:14;
+    var rowGap=cols===1?15:cols===2?15:13;
+    var cardW=(contentW-colGap*(cols-1))/cols;
+    var measureCanvas=document.createElement('canvas');
+    var mctx=measureCanvas.getContext('2d');
+    if(!mctx)return null;
+
+    var cardsMeta=chosen.map(function(e){
+      var pal=cardPalette(e.kind);
+      var cat=(categories[e.kind]||'Evento').toLocaleUpperCase('pt-BR');
+      var place=e.location_short||e.location||'';
+      var campfire=meetupLabelForCard(e);
+      var whereParts=[];
+      if(place&&!campfire)whereParts.push(place);
+      if(campfire)whereParts.push(campfire);
+      var timeText=localWhen(e,e.start);
+      var whereText=whereParts.join(' · ');
+      if(cols===1){
+        var dateW=166,textW=cardW-dateW-54;
+        var showDesc=(isFull||chosen.length<=3)&&e.description;
+        canvasFont(mctx,800,29);
+        var titleLines=measureWrapped(mctx,eventTitle(e),textW,2);
+        canvasFont(mctx,600,21);
+        var timeLines=measureWrapped(mctx,timeText,textW,isFull?3:2);
+        canvasFont(mctx,600,19);
+        var whereLines=whereText?measureWrapped(mctx,whereText,textW,isFull?2:1):[];
+        canvasFont(mctx,500,18);
+        var descLines=showDesc?measureWrapped(mctx,e.description,textW,chosen.length<=2?3:2):[];
+        var bodyH=22+32+titleLines.length*35+10+timeLines.length*26+(whereLines.length?6+whereLines.length*24:0)+(descLines.length?10+descLines.length*24:0)+22;
+        return {e:e,pal:pal,cat:cat,dates:imageDateParts(e),titleLines:titleLines,timeLines:timeLines,whereLines:whereLines,descLines:descLines,naturalH:Math.max(154,bodyH)};
+      }
+      var padInner=cols===2?20:15,innerW=cardW-padInner*2;
+      canvasFont(mctx,800,cols===2?22:18);
+      var tLines=measureWrapped(mctx,eventTitle(e),innerW,2);
+      canvasFont(mctx,600,cols===2?16:14);
+      var metaStr=timeText+(whereText?' · '+whereText:'');
+      var mLines=measureWrapped(mctx,metaStr,innerW,2);
+      return {e:e,pal:pal,cat:cat,dates:imageDateParts(e),titleLines:tLines,metaLines:mLines,naturalH:cols===2?174:150};
+    });
+
+    var fixedH=isFeed?1350:isStory?1920:0;
+    var usable=fixedH?fixedH-headerH-footerH-32:0;
+    var rows=Math.ceil(cardsMeta.length/cols);
+    var gridCardH=0,visibleItems=cardsMeta,omittedCount=0;
+
+    if(cols===1){
+      var totalNatural=cardsMeta.reduce(function(sum,m){return sum+m.naturalH},0)+Math.max(0,cardsMeta.length-1)*rowGap;
+      if(!isFull&&totalNatural>usable){
+        var scale=Math.max(.82,(usable-Math.max(0,cardsMeta.length-1)*rowGap)/cardsMeta.reduce(function(s,m){return s+m.naturalH},0));
+        cardsMeta.forEach(function(m){m.drawH=Math.max(122,Math.round(m.naturalH*scale))});
+      }else{
+        cardsMeta.forEach(function(m){m.drawH=m.naturalH});
+      }
+      totalNatural=cardsMeta.reduce(function(sum,m){return sum+m.drawH},0)+Math.max(0,cardsMeta.length-1)*rowGap;
+      if(!isFull&&totalNatural>usable){
+        var acc=0,fit=[];
+        cardsMeta.forEach(function(m){
+          var next=acc+(fit.length?rowGap:0)+m.drawH;
+          if(next<=usable-92){acc=next;fit.push(m)}
+        });
+        if(fit.length<cardsMeta.length){omittedCount=cardsMeta.length-fit.length;visibleItems=fit}
+      }
+    }else{
+      var idealH=cols===2?176:152;
+      var maxFitH=Math.floor((usable-rowGap*(rows-1))/rows);
+      gridCardH=maxFitH>=118?Math.min(idealH,maxFitH):124;
+      var maxRows=Math.max(1,Math.floor((usable+rowGap)/(gridCardH+rowGap)));
+      var maxSlots=cols*maxRows;
+      if(cardsMeta.length>maxSlots){
+        omittedCount=cardsMeta.length-(maxSlots-1);
+        visibleItems=cardsMeta.slice(0,maxSlots-1);
+      }
+    }
+
+    var totalCardsH=0;
+    if(cols===1){
+      totalCardsH=visibleItems.reduce(function(sum,m){return sum+m.drawH},0)+Math.max(0,visibleItems.length-1)*rowGap+(omittedCount?rowGap+74:0);
+    }else{
+      var totalSlots=visibleItems.length+(omittedCount?1:0);
+      var usedRows=Math.ceil(totalSlots/cols);
+      totalCardsH=usedRows*gridCardH+Math.max(0,usedRows-1)*rowGap;
+    }
+
+    var height=isFull?Math.min(12000,headerH+footerH+totalCardsH+36):fixedH;
+    var topY=isFull?headerH+16:headerH+Math.max(16,Math.round((usable-totalCardsH)/2));
+
     var canvas=document.createElement('canvas');
     canvas.width=width;canvas.height=height;
     var ctx=canvas.getContext('2d');
-    if(!ctx)return;
+    if(!ctx)return null;
+
+    // Fundo noturno refinado (GO Nexus Dark Studio)
     var bg=ctx.createLinearGradient(0,0,width,height);
-    bg.addColorStop(0,'#0b1930');bg.addColorStop(.55,'#112e55');bg.addColorStop(1,'#091629');
+    bg.addColorStop(0,'#060e1f');bg.addColorStop(.52,'#0c1e3e');bg.addColorStop(1,'#071226');
     ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
-    ctx.strokeStyle='rgba(177,211,255,.055)';ctx.lineWidth=1;
-    for(var gx=32;gx<width;gx+=48){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,height);ctx.stroke()}
-    for(var gy=32;gy<height;gy+=48){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(width,gy);ctx.stroke()}
-    ctx.fillStyle='#ffd548';ctx.fillRect(54,54,9,34);
+
+    var glowTop=ctx.createRadialGradient(910,120,20,910,120,560);
+    glowTop.addColorStop(0,'rgba(37,99,235,.26)');glowTop.addColorStop(1,'rgba(37,99,235,0)');
+    ctx.fillStyle=glowTop;ctx.fillRect(0,0,width,height);
+
+    var glowGold=ctx.createRadialGradient(130,90,10,130,90,280);
+    glowGold.addColorStop(0,'rgba(250,204,21,.11)');glowGold.addColorStop(1,'rgba(250,204,21,0)');
+    ctx.fillStyle=glowGold;ctx.fillRect(0,0,width,420);
+
+    var glowBottom=ctx.createRadialGradient(160,height-140,20,160,height-140,520);
+    glowBottom.addColorStop(0,'rgba(59,130,246,.14)');glowBottom.addColorStop(1,'rgba(59,130,246,0)');
+    ctx.fillStyle=glowBottom;ctx.fillRect(0,Math.max(0,height-680),width,680);
+
+    // Barra superior dupla Cobalt + Vivid Yellow
+    ctx.fillStyle='#2563eb';ctx.fillRect(0,0,width,7);
+    ctx.fillStyle='#facc15';ctx.fillRect(0,7,width,4);
+
+    // Cabeçalho
+    var pillW=drawPill(ctx,'GO NEXUS  ·  MINHA AGENDA',padX,44,'rgba(250,204,21,.14)','rgba(250,204,21,.42)','#fde047',17,15,7);
+    var fmtTag=isFeed?'FEED 4:5':isStory?'STORIES 9:16':'AGENDA COMPLETA';
+    canvasFont(ctx,700,16);
+    var fmtW=ctx.measureText(fmtTag).width+28;
+    drawPill(ctx,fmtTag,width-padX-fmtW,44,'rgba(148,187,247,.12)','rgba(148,187,247,.28)','#93c5fd',16,14,7);
+    void pillW;
+
     ctx.textAlign='left';ctx.textBaseline='alphabetic';
-    ctx.fillStyle='#a9c8f5';ctx.font='800 23px Arial,sans-serif';
-    ctx.fillText('GO NEXUS  /  MINHA AGENDA',84,80);
-    ctx.fillStyle='#ffffff';ctx.font='900 66px Arial,sans-serif';
-    ctx.fillText('Minha Agenda GO',54,174);
-    ctx.fillStyle='#ffd548';ctx.font='900 38px Arial,sans-serif';
-    ctx.fillText(monthLong.toLocaleUpperCase('pt-BR')+' '+month.slice(0,4),56,229);
-    ctx.fillStyle='#c8d9ef';ctx.font='600 23px Arial,sans-serif';
-    ctx.fillText(chosen.length+' '+(chosen.length===1?'evento selecionado':'eventos selecionados')+'  ·  Horário de Natal (UTC−3)',56,278);
-    ctx.strokeStyle='rgba(196,218,247,.32)';ctx.beginPath();ctx.moveTo(54,304);ctx.lineTo(1026,304);ctx.stroke();
-    var kinds={natal:'#e5ad38',comunidade:'#35ad89',amizade:'#25a18b',reide:'#9980e6',max:'#e36bb4',holofote:'#e7ae49',mega:'#9d85e9',destaque:'#f08a4d',evento:'#4b91df'};
-    chosen.forEach(function(e,index){
-      var col=index%cols,row=Math.floor(index/cols);
-      var x=54+col*( (972-colGap*(cols-1))/cols + colGap),y=top+row*(cardH+rowGap);
-      var w=(972-colGap*(cols-1))/cols;
-      if(y+cardH>height-footerH)return;
-      var accent=kinds[e.kind]||'#4b91df';
-      ctx.fillStyle='rgba(2,10,23,.24)';ctx.fillRect(x+4,y+5,w,cardH);
-      ctx.fillStyle='#f6f8fc';ctx.fillRect(x,y,w,cardH);
-      if(cols===1){
-        ctx.fillStyle=accent;ctx.fillRect(x,y,10,cardH);
-        var dateWidth=175;
-        ctx.fillStyle='#e8eff9';ctx.fillRect(x+10,y,dateWidth,cardH);
-        ctx.fillStyle='#214d83';ctx.font='900 '+(cardH<115?'25':'31')+'px Arial,sans-serif';
-        drawWrapped(ctx,imageDateLabel(e),x+30,y+Math.min(56,cardH*.42),dateWidth-42,35,2);
-        ctx.fillStyle=accent;ctx.font='800 '+(cardH<115?'15':'18')+'px Arial,sans-serif';
-        drawWrapped(ctx,categories[e.kind]||'Evento',x+30,y+cardH-18,dateWidth-42,22,1);
-        var tx=x+dateWidth+42,tw=w-dateWidth-74;
-        var titleSize=cardH<110?27:cardH<145?31:36;
-        ctx.fillStyle='#132f55';ctx.font='900 '+titleSize+'px Arial,sans-serif';
-        var titleLines=drawWrapped(ctx,eventTitle(e),tx,y+Math.min(52,cardH*.37),tw,Math.min(39,cardH*.3),cardH<110?1:2);
-        var metaY=y+Math.min(cardH-16,Math.max(76,48+titleLines*Math.min(39,cardH*.3)));
-        ctx.fillStyle='#536b89';ctx.font='700 '+(cardH<110?17:20)+'px Arial,sans-serif';
-        var place=e.location_short||e.location||'';
-        drawWrapped(ctx,localWhen(e,e.start)+(place?'  ·  '+place:''),tx,metaY,tw,25,cardH<120?1:2);
-      }else{
-        ctx.fillStyle=accent;ctx.fillRect(x,y,w,7);
-        var compact=cardH<92;
-        ctx.fillStyle='#35618f';ctx.font='800 '+(compact?13:16)+'px Arial,sans-serif';
-        drawWrapped(ctx,imageDateLabel(e),x+15,y+(compact?25:29),w-30,18,1);
-        ctx.fillStyle=accent;ctx.font='800 '+(compact?10:13)+'px Arial,sans-serif';
-        ctx.fillText((categories[e.kind]||'Evento').toLocaleUpperCase('pt-BR'),x+15,y+(compact?40:49));
-        ctx.fillStyle='#132f55';ctx.font='900 '+(compact?17:22)+'px Arial,sans-serif';
-        drawWrapped(ctx,eventTitle(e),x+15,y+(compact?59:76),w-30,compact?19:25,compact?1:2);
-        if(!compact){
-          var smallPlace=e.location_short||e.location||'';
-          ctx.fillStyle='#536b89';ctx.font='700 15px Arial,sans-serif';
-          drawWrapped(ctx,localWhen(e,e.start)+(smallPlace?' · '+smallPlace:''),x+15,y+cardH-10,w-30,18,1);
+    ctx.fillStyle='#f8fafc';canvasFont(ctx,900,60);
+    ctx.fillText('Minha Agenda GO',padX,150);
+    ctx.fillStyle='#fde047';canvasFont(ctx,800,31);
+    ctx.fillText(cardSubtitleForSelection(chosen),padX,199);
+    ctx.fillStyle='#cbd5e1';canvasFont(ctx,600,21);
+    ctx.fillText(chosen.length+' '+(chosen.length===1?'evento selecionado':'eventos selecionados')+'  ·  '+activeTzLabel(),padX,241);
+
+    var divGrad=ctx.createLinearGradient(padX,0,width-padX,0);
+    divGrad.addColorStop(0,'rgba(250,204,21,.48)');divGrad.addColorStop(.35,'rgba(148,187,247,.25)');divGrad.addColorStop(1,'rgba(148,187,247,.06)');
+    ctx.fillStyle=divGrad;ctx.fillRect(padX,268,contentW,2);
+
+    // Cards dos eventos
+    if(cols===1){
+      var curY=topY;
+      visibleItems.forEach(function(item){
+        var ch=item.drawH,x=padX,y=curY,w=contentW,r=22;
+        ctx.save();
+        ctx.shadowColor='rgba(2,8,20,.42)';ctx.shadowBlur=22;ctx.shadowOffsetY=8;
+        roundRectPath(ctx,x,y,w,ch,r);
+        ctx.fillStyle='#102344';ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        roundRectPath(ctx,x,y,w,ch,r);
+        ctx.clip();
+        // Coluna esquerda da data
+        var dateW=166;
+        ctx.fillStyle='#16305a';ctx.fillRect(x,y,dateW,ch);
+        ctx.fillStyle='rgba(148,187,247,.16)';ctx.fillRect(x+dateW,y,1,ch);
+        // Faixa de categoria arredondada na borda esquerda
+        ctx.fillStyle=item.pal.accent;ctx.fillRect(x,y,8,ch);
+        ctx.restore();
+
+        roundRectPath(ctx,x,y,w,ch,r);
+        ctx.strokeStyle='rgba(148,187,247,.22)';ctx.lineWidth=1.5;ctx.stroke();
+
+        // Texto da data centralizado verticalmente na coluna esquerda
+        var dateMidY=y+ch/2;
+        ctx.textAlign='center';ctx.textBaseline='alphabetic';
+        ctx.fillStyle='#ffffff';
+        canvasFont(ctx,900,item.dates.day.length>3?35:44);
+        ctx.fillText(item.dates.day,x+dateW/2+3,dateMidY-4);
+        ctx.fillStyle='#93c5fd';canvasFont(ctx,800,16);
+        ctx.fillText(item.dates.sub,x+dateW/2+3,dateMidY+25);
+
+        // Conteúdo à direita
+        var tx=x+dateW+28,ty=y+20;
+        drawPill(ctx,item.cat,tx,ty,item.pal.tint,item.pal.border,item.pal.text,14,11,5);
+        var titleStartY=ty+54;
+        ctx.textAlign='left';ctx.fillStyle='#f8fafc';
+        canvasFont(ctx,800,29);
+        item.titleLines.forEach(function(line,idx){
+          ctx.fillText(line,tx,titleStartY+idx*35);
+        });
+        var metaY=titleStartY+(item.titleLines.length-1)*35+34;
+        ctx.fillStyle='#e2e8f0';canvasFont(ctx,600,21);
+        item.timeLines.forEach(function(line,idx){
+          ctx.fillText(line,tx,metaY+idx*26);
+        });
+        if(item.whereLines.length){
+          var whereY=metaY+item.timeLines.length*26+2;
+          ctx.fillStyle='#93c5fd';canvasFont(ctx,600,19);
+          item.whereLines.forEach(function(line,idx){
+            ctx.fillText(line,tx,whereY+idx*24);
+          });
         }
+        if(item.descLines&&item.descLines.length){
+          var descY=metaY+item.timeLines.length*26+(item.whereLines.length?6+item.whereLines.length*24:4)+4;
+          ctx.fillStyle='#94a3b8';canvasFont(ctx,500,18);
+          item.descLines.forEach(function(line,idx){
+            ctx.fillText(line,tx,descY+idx*24);
+          });
+        }
+        curY+=ch+rowGap;
+      });
+      if(omittedCount){
+        roundRectPath(ctx,padX,curY,contentW,70,18);
+        ctx.fillStyle='rgba(250,204,21,.10)';ctx.fill();
+        ctx.strokeStyle='rgba(250,204,21,.35)';ctx.lineWidth=1.5;ctx.stroke();
+        ctx.textAlign='center';ctx.fillStyle='#fde047';canvasFont(ctx,700,21);
+        ctx.fillText('+'+omittedCount+' '+(omittedCount===1?'evento não exibido':'eventos não exibidos')+' neste formato · use "Imagem completa" para listar tudo',width/2,curY+43);
       }
+    }else{
+      var radius=cols===2?18:16;
+      visibleItems.forEach(function(item,idx){
+        var col=idx%cols,row=Math.floor(idx/cols);
+        var x=padX+col*(cardW+colGap),y=topY+row*(gridCardH+rowGap);
+        ctx.save();
+        ctx.shadowColor='rgba(2,8,20,.36)';ctx.shadowBlur=16;ctx.shadowOffsetY=6;
+        roundRectPath(ctx,x,y,cardW,gridCardH,radius);
+        ctx.fillStyle='#102344';ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        roundRectPath(ctx,x,y,cardW,gridCardH,radius);
+        ctx.clip();
+        ctx.fillStyle=item.pal.accent;ctx.fillRect(x,y,cardW,6);
+        ctx.restore();
+
+        roundRectPath(ctx,x,y,cardW,gridCardH,radius);
+        ctx.strokeStyle='rgba(148,187,247,.22)';ctx.lineWidth=1.5;ctx.stroke();
+
+        var padIn=cols===2?20:15,cx=x+padIn;
+        ctx.textAlign='left';ctx.fillStyle='#fde047';
+        canvasFont(ctx,800,cols===2?16:14);
+        ctx.fillText(item.dates.compact,cx,y+30);
+
+        var catShort=cols===3&&item.cat.length>14?item.cat.slice(0,13)+'…':item.cat;
+        canvasFont(ctx,800,cols===2?12:11);
+        var pw=ctx.measureText(catShort).width+18;
+        drawPill(ctx,catShort,x+cardW-padIn-pw,y+14,item.pal.tint,item.pal.border,item.pal.text,cols===2?12:11,9,4);
+
+        ctx.fillStyle='#f8fafc';
+        canvasFont(ctx,800,cols===2?22:18);
+        var tStep=cols===2?26:21,tY=y+(cols===2?65:58);
+        item.titleLines.forEach(function(line,i){ctx.fillText(line,cx,tY+i*tStep)});
+
+        ctx.fillStyle='#93c5fd';
+        canvasFont(ctx,600,cols===2?16:14);
+        var mStep=cols===2?20:17;
+        var mStart=Math.max(tY+item.titleLines.length*tStep+4,y+gridCardH-14-(item.metaLines.length-1)*mStep);
+        if(mStart+((item.metaLines.length-1)*mStep)>y+gridCardH-10)mStart=y+gridCardH-12-(item.metaLines.length-1)*mStep;
+        item.metaLines.forEach(function(line,i){ctx.fillText(line,cx,mStart+i*mStep)});
+      });
+      if(omittedCount){
+        var slot=visibleItems.length,oCol=slot%cols,oRow=Math.floor(slot/cols);
+        var ox=padX+oCol*(cardW+colGap),oy=topY+oRow*(gridCardH+rowGap);
+        roundRectPath(ctx,ox,oy,cardW,gridCardH,radius);
+        ctx.fillStyle='rgba(250,204,21,.10)';ctx.fill();
+        ctx.strokeStyle='rgba(250,204,21,.38)';ctx.lineWidth=1.5;ctx.stroke();
+        ctx.textAlign='center';
+        ctx.fillStyle='#fde047';canvasFont(ctx,900,cols===2?28:22);
+        ctx.fillText('+'+omittedCount+' '+(omittedCount===1?'evento':'eventos'),ox+cardW/2,oy+gridCardH/2-4);
+        ctx.fillStyle='#cbd5e1';canvasFont(ctx,600,cols===2?16:13);
+        ctx.fillText('Use "Imagem completa"',ox+cardW/2,oy+gridCardH/2+24);
+      }
+    }
+
+    // Rodapé
+    var footerY=height-footerH+14;
+    ctx.fillStyle='rgba(148,187,247,.22)';ctx.fillRect(padX,footerY,contentW,1.5);
+    ctx.textAlign='left';
+    ctx.fillStyle='#93c5fd';canvasFont(ctx,800,18);
+    ctx.fillText('SUA PROGRAMAÇÃO, SEU JEITO.',padX,footerY+38);
+    ctx.fillStyle='#cbd5e1';canvasFont(ctx,600,17);
+    ctx.fillText('evandroferreira8.github.io/GoNexus/agenda.html',padX,footerY+66);
+
+    ctx.textAlign='right';
+    ctx.fillStyle='#ffffff';canvasFont(ctx,900,28);
+    ctx.fillText('GO NEXUS',width-padX,footerY+48);
+    ctx.fillStyle='#facc15';
+    ctx.fillRect(width-padX-48,footerY+58,48,5);
+
+    return {canvas:canvas,omittedCount:omittedCount};
+  }
+  var cardDialog=document.getElementById('agCardDialog');
+  var cardDialogImg=document.getElementById('agCardPreviewImg');
+  var cardDialogStatus=document.getElementById('agCardDialogStatus');
+  var cardDialogShare=document.getElementById('agCardShareBtn');
+  var cardDialogDownload=document.getElementById('agCardDownloadBtn');
+  var cardState={url:'',file:null,filename:'',trigger:null};
+  function closeCardDialog(){
+    if(!cardDialog)return;
+    if(typeof cardDialog.close==='function'&&cardDialog.open)cardDialog.close();
+    else cardDialog.removeAttribute('open');
+  }
+  if(cardDialog){
+    document.getElementById('agCardDialogClose').addEventListener('click',closeCardDialog);
+    cardDialog.addEventListener('click',function(ev){if(ev.target===cardDialog)closeCardDialog()});
+    cardDialog.addEventListener('close',function(){if(cardState.trigger&&cardState.trigger.focus)cardState.trigger.focus()});
+    cardDialogShare.addEventListener('click',function(){
+      if(!cardState.file||!navigator.share)return;
+      navigator.share({
+        files:[cardState.file],
+        title:'Minha Agenda GO · GO Nexus',
+        text:'Minha programação de Pokémon GO no GO Nexus: https://evandroferreira8.github.io/GoNexus/agenda.html'
+      }).catch(function(err){
+        if(err&&err.name!=='AbortError'){
+          cardDialogStatus.textContent='Não foi possível abrir o compartilhamento. Use "Baixar PNG" para salvar e enviar.';
+        }
+      });
     });
-    var footerY=height-footerH+20;
-    ctx.strokeStyle='rgba(196,218,247,.32)';ctx.beginPath();ctx.moveTo(54,footerY);ctx.lineTo(1026,footerY);ctx.stroke();
-    ctx.fillStyle='#a9c8f5';ctx.font='800 20px Arial,sans-serif';
-    ctx.fillText('SUA PROGRAMAÇÃO, SEU JEITO.',54,footerY+42);
-    ctx.textAlign='right';ctx.fillStyle='#ffffff';ctx.font='900 28px Arial,sans-serif';
-    ctx.fillText('GO NEXUS',1026,footerY+43);
-    canvas.toBlob(function(blob){
-      if(!blob){
+    cardDialogDownload.addEventListener('click',function(){
+      var msg='Card salvo como '+cardState.filename+'.';
+      document.getElementById('agMyStatus').textContent=msg;
+      document.getElementById('agMMyStatus').textContent=msg;
+    });
+  }
+  function downloadMyImage(triggerEl){
+    var chosen=selectedMyEvents();
+    if(!chosen.length)return;
+    var format=imageFormat();
+    var ready=(document.fonts&&document.fonts.ready)?Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,600)})]):Promise.resolve();
+    ready.then(function(){
+      var rendered=renderMyAgendaCanvas(chosen,format);
+      if(!rendered){
         document.getElementById('agMyStatus').textContent='Não foi possível gerar a imagem neste navegador.';
         document.getElementById('agMMyStatus').textContent='Não foi possível gerar a imagem neste navegador.';
         return;
       }
-      var a=document.createElement('a'),url=URL.createObjectURL(blob);
-      a.href=url;a.download='go-nexus-minha-agenda-'+month+'-'+format+'.png';
-      document.body.appendChild(a);a.click();a.remove();
-      setTimeout(function(){URL.revokeObjectURL(url)},3000);
-      var msg='Imagem PNG gerada · '+(format==='feed'?'Feed 4:5':format==='story'?'Stories 9:16':'imagem completa')+'.';
-      document.getElementById('agMyStatus').textContent=msg;
-      document.getElementById('agMMyStatus').textContent=msg;
-    },'image/png');
+      rendered.canvas.toBlob(function(blob){
+        if(!blob){
+          document.getElementById('agMyStatus').textContent='Não foi possível gerar a imagem neste navegador.';
+          document.getElementById('agMMyStatus').textContent='Não foi possível gerar a imagem neste navegador.';
+          return;
+        }
+        if(cardState.url)URL.revokeObjectURL(cardState.url);
+        var filename=myExportFilename(chosen,format,'png');
+        var url=URL.createObjectURL(blob);
+        var file=typeof File==='function'?new File([blob],filename,{type:'image/png'}):null;
+        cardState={url:url,file:file,filename:filename,trigger:triggerEl||document.activeElement};
+
+        var fmtLabel=format==='feed'?'Feed 4:5':format==='story'?'Stories 9:16':'Imagem completa';
+        var note=rendered.omittedCount?
+          ' ('+rendered.omittedCount+' evento(s) fora deste formato; mude para "Imagem completa" para incluir todos).' : '';
+        var statusMsg='Arquivo: '+filename+' · '+fmtLabel+note;
+
+        if(cardDialog&&cardDialogImg&&cardDialogDownload){
+          cardDialogImg.src=url;
+          cardDialogImg.alt='Minha Agenda GO — '+chosen.length+' evento(s) em '+fmtLabel;
+          cardDialogImg.hidden=false;
+          cardDialogDownload.href=url;
+          cardDialogDownload.download=filename;
+          cardDialogDownload.hidden=false;
+          var canNativeShare=Boolean(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}));
+          cardDialogShare.hidden=!canNativeShare;
+          document.getElementById('agCardDialogKicker').textContent='GO NEXUS · '+fmtLabel.toUpperCase();
+          document.getElementById('agCardDialogTitle').textContent='Seu card está pronto';
+          document.getElementById('agCardDialogSubtitle').textContent=chosen.length+' '+(chosen.length===1?'evento selecionado':'eventos selecionados')+' · '+activeTzLabel();
+          cardDialogStatus.textContent=statusMsg;
+          if(typeof cardDialog.showModal==='function')cardDialog.showModal();
+          else cardDialog.setAttribute('open','');
+        }else{
+          var a=document.createElement('a');a.href=url;a.download=filename;
+          document.body.appendChild(a);a.click();a.remove();
+        }
+        var barMsg='Card PNG pronto ('+fmtLabel+'): '+filename;
+        document.getElementById('agMyStatus').textContent=barMsg;
+        document.getElementById('agMMyStatus').textContent=barMsg;
+      },'image/png');
+    });
   }
 
   function share(e,button){
     var first=eventMeetups(e,e.start)[0];
-    var txt=e.title+' — '+range(e)+' • Jogo: '+localWhen(e,e.start)+
-      (first?' • Check-in Campfire: '+hourLabel(first.from):'')+
-      (e.location?' • '+e.location:'')+'\nGO Nexus: '+location.href.split('#')[0];
-    if(navigator.share){navigator.share({title:e.title,text:txt,url:location.href.split('#')[0]}).catch(function(){})}
+    var place=e.location_short||e.location||'';
+    var txt=eventTitle(e)+' — '+range(e)+' • Jogo: '+localWhen(e,e.start)+
+      (first?' • Check-in Campfire: '+hourLabel(first.from)+(first.location_short?' ('+first.location_short+')':''):'')+
+      (place&&!first?' • '+place:'')+'\nGO Nexus: '+location.href.split('#')[0];
+    if(navigator.share){navigator.share({title:eventTitle(e),text:txt,url:location.href.split('#')[0]}).catch(function(){})}
     else if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){button.textContent='Copiado!';setTimeout(function(){button.textContent='Compartilhar'},1800)})}
     else{window.prompt('Copie para compartilhar:',txt)}
   }
@@ -2251,8 +2634,8 @@ html[data-theme="dark"] .agenda-page .ag-m-ufrn{background:#162a48;color:#fde047
   }
   document.getElementById('agMyPDF').addEventListener('click',downloadMyPDF);
   document.getElementById('agMMyPDF').addEventListener('click',downloadMyPDF);
-  document.getElementById('agMyImage').addEventListener('click',downloadMyImage);
-  document.getElementById('agMMyImage').addEventListener('click',downloadMyImage);
+  document.getElementById('agMyImage').addEventListener('click',function(){downloadMyImage(this)});
+  document.getElementById('agMMyImage').addEventListener('click',function(){downloadMyImage(this)});
   document.getElementById('agMyImageFormat').addEventListener('change',syncImageFormat);
   document.getElementById('agMMyImageFormat').addEventListener('change',syncImageFormat);
   document.getElementById('agS25List').addEventListener('click',function(ev){
